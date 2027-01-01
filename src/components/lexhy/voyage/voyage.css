@@ -463,6 +463,10 @@
 .voyage [data-run="curated-circle-experience"] img[alt="Two businesswomen discussing documents at a conference table in a bright refined office"] {
   filter: saturate(0.8) sepia(0.06) brightness(1) contrast(1.03);
 }
+.voyage .voyage-card img[alt="Two businesswomen discussing documents at a conference table in a bright refined office"] {
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
 .voyage [data-run="curated-circle-experience"] img[alt="Close-up of hands gently breaking fresh bread, with no face shown"],
 .voyage [data-run="curated-circle-experience"] img[alt="Grapes, strawberries and bread on sharing boards beside fine glassware on a marble table"] {
   filter: saturate(0.55) sepia(0.08) brightness(0.96) contrast(1.03);
