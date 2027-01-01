@@ -9,13 +9,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "An invitation-only relationship network for private wealth and private markets. Curated Circles, carefully chosen and cultivated over time.",
+          "An invitation-only network for wealth, finance and investment professionals. You steward business transfer and private markets; LEXHY connects you with peers and independent expertise.",
       },
       { property: "og:title", content: "LEXHY | Your network is your currency." },
       {
         property: "og:description",
         content:
-          "Time. Curation. Network. A circle cultivated with care. Smarter minds. Sovereign AI. Strictly by invitation.",
+          "You steward business transfer and private markets. Connect with wealth, finance and investment professionals. Smarter minds. Sovereign AI. Strictly by invitation.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

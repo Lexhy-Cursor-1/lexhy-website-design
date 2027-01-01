@@ -163,7 +163,7 @@ function contextPassage(group: "readiness" | "jurisdictions" | "substance"): Sce
     },
     substance: {
       label: "Family-office substance", kicker: "Singapore · Governance & reporting", title: "Presence is more than an address.",
-      content: <><p className="voyage-line">Local presence. Governance. Cross-border reporting.</p><p className="voyage-aside">Singapore family offices face notification and reporting obligations. Fund tax incentives have separate staffing, spending and investment conditions.</p><p className="voyage-note">MAS · PwC · OECD. Not Lexhy membership requirements. Detailed rules, dates and thresholds in sources.</p></>,
+      content: <><p className="voyage-line">You steward across borders. Local presence and governance matter.</p><p className="voyage-aside">Singapore family offices face notification and reporting obligations. Fund tax incentives have separate staffing, spending and investment conditions.</p><p className="voyage-note">MAS · PwC · OECD. Not Lexhy membership requirements. Detailed rules, dates and thresholds in sources.</p></>,
     },
   };
   const passage = passages[group];
@@ -177,7 +177,7 @@ const inheritanceScenes: Scene[] = [
       <p className="voyage-line">US$5.8 trillion in estimated family wealth transfer across APAC, 2023–2030.</p>
       <p className="voyage-aside">About 85% of APAC companies are family-owned. Yet only 26% of surveyed Asian family-business respondents have a fully developed succession plan.</p>
       <p className="voyage-aside">In Singapore, 28% of family-business respondents target outside investment or private equity. Ownership, leadership and cross-border reporting belong in the same conversation.</p>
-      <p className="voyage-line">LEXHY connects private-market professionals with independent legal and tax expertise. Preserve trust. Prepare the next generation.</p>
+      <p className="voyage-line">You steward business transfer and private markets. LEXHY connects you with peers and independent legal and tax expertise.</p>
       <p className="voyage-note">McKinsey 2024 · Russell Reynolds 2021 · Sun Life 2026 · Deloitte 2025. Different populations and periods; sources below. Local rules vary. No guaranteed outcomes.</p>
       <StewardshipEvidence />
     </Statement>,
@@ -185,8 +185,8 @@ const inheritanceScenes: Scene[] = [
   {
     label: "Continuity and lawful structures", place: PLACES.away, className: "scene-centre scene-long",
     content: <Statement kicker="Business continuity · Independent local advice" title="Preserve purpose. Respect rights.">
-      <p className="voyage-line">Ownership. Leadership. Shared responsibilities.</p>
-      <p className="voyage-aside">Consider how an enterprise is owned and led as generations change. Structures need local review and respect for family rights.</p>
+      <p className="voyage-line">You steward continuity through changes in ownership and leadership.</p>
+      <p className="voyage-aside">Bring family intentions and business responsibilities into one view. Structures need local review and respect for family rights.</p>
       <p className="voyage-note">Planning options and historical examples in sources—not guaranteed outcomes. Lexhy connects; independent firms advise.</p>
       <StewardshipEvidence />
     </Statement>,
@@ -202,9 +202,9 @@ export const homeScenes: Scene[] = [
     className: "scene-centre",
     content: (
       <Statement kicker="Private wealth · Private markets" title="Your network is your currency.">
-        <p className="voyage-line">Privately held businesses. Heritage keepers.</p>
+        <p className="voyage-line">For wealth, finance and investment professionals.</p>
         <p className="voyage-stat"><CountUp value={5.8} prefix="US$" suffix=" trillion" decimals={1} /><span>Estimated APAC family wealth transfer, 2023–2030. A generational shift in risk and opportunity.</span></p>
-        <p className="voyage-aside">LEXHY is the network for private market professionals who steward this change across time zones and perspectives, preserving trust, shared values and relationships.</p>
+        <p className="voyage-aside">You steward business transfer and private markets. LEXHY connects you across time zones and perspectives as you preserve trust, shared values and relationships.</p>
         <p className="voyage-line">About <CountUp value={85} suffix="%" /> of APAC companies owned by a family group.</p>
         <p className="voyage-note"><a href={stewardshipSources.transfer} target="_blank" rel="noopener noreferrer">McKinsey · 2024 transfer estimate</a> · <a href={stewardshipSources.familyLandscape} target="_blank" rel="noopener noreferrer">Russell Reynolds · 2021 ownership estimate</a></p>
       </Statement>
@@ -221,7 +221,7 @@ export const homeScenes: Scene[] = [
         <p className="voyage-stat"><CountUp value={2} prefix="~US$" suffix=" trillion" /><span>Almost US$2 trillion in combined revenue from Asia-based firms in the global top 750 family businesses.</span></p>
         <p className="voyage-note">Russell Reynolds · 2021 historical benchmark · over 20% of the ranked cohort</p>
         <p className="voyage-aside">Nishiyama Onsen Keiunkan traces its roots to 705. After 52 generations of family operation, outside leadership took charge in 2017.</p>
-        <p className="voyage-aside">Kongō Gumi’s craft dates to 578; its modern company was established in 2006. Purpose can endure as leadership and ownership evolve.</p>
+        <p className="voyage-aside">Kongō Gumi’s craft dates to 578; its modern company was established in 2006. You steward the next chapter of privately held businesses and their heritage.</p>
         <StewardshipEvidence />
       </Statement>
     ),
@@ -232,8 +232,8 @@ export const homeScenes: Scene[] = [
     className: "scene-centre scene-long",
     content: (
       <Statement kicker="APAC · Legal & tax minds" title="Speed of judgment, your moat.">
-        <p className="voyage-line">Latest legal and tax updates. Human expertise supported by AI-enabled operations.</p>
-        <p className="voyage-aside">Free 30-minute scoping calls with Lexhy network firms help frame your question. Collaborative workspaces organise documents and shared context.</p>
+        <p className="voyage-line">You weigh risk, capital and continuity. Bring current legal and tax context into your judgment.</p>
+        <p className="voyage-aside">Latest legal and tax updates. Free 30-minute scoping calls with Lexhy network firms. Collaborative workspaces and human expertise supported by AI-enabled operations.</p>
         <div className="voyage-actions"><JudgmentDetails /></div>
         <p className="voyage-note">Lexhy connects you; the law firm provides advice. You retain the decision.</p>
       </Statement>
@@ -252,8 +252,8 @@ export const homeScenes: Scene[] = [
         <div>
           <p className="voyage-kicker">Release 1 · Collaborative workspaces</p>
           <h2>A shared view.<br />A clear next step.</h2>
-          <p className="voyage-line">Documents, context and permissions in one workspace.</p>
-          <p className="voyage-aside">A project timeline. A shared checklist. A team moving together.</p>
+          <p className="voyage-line">You coordinate the transfer. Keep documents, context and permissions in one workspace.</p>
+          <p className="voyage-aside">A project timeline. A shared checklist. Your team moving together.</p>
         </div>
         <figure className="voyage-phone">
           <PhoneMockup step={6} />
@@ -362,7 +362,7 @@ export const homeScenes: Scene[] = [
         <p className="voyage-note">Deloitte Private · November 2025 · 116 Singapore respondents · intentions, not completed deals</p>
         <p className="voyage-aside">24% seek more non-family management ownership. 15% look to go public; 4% expect to sell the business.</p>
         <p className="voyage-aside">Asian private wealth is projected at US$99 trillion by 2029. PwC projects private markets at 59.5% of APAC asset and wealth management revenues by 2030.</p>
-        <p className="voyage-aside">Businesses of interest: construction, manufacturing and precision engineering, alongside energy and infrastructure.</p>
+        <p className="voyage-aside">You steward capital through changing ownership. Businesses of interest include construction, manufacturing, precision engineering, energy and infrastructure.</p>
         <StewardshipEvidence />
       </Statement>
     ),
