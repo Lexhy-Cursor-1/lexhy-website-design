@@ -114,8 +114,8 @@ function ClientDemo() {
               {full ? <X size={18} /> : <Maximize2 size={17} />}
             </button>
           </div>
-          <iframe ref={frame} title="LEXHY client app demonstration" src="/client-demo.html" />
-          <p className="mockup-disclaimer">Existing client demonstration · sample data throughout</p>
+          <iframe ref={frame} title="LEXHY matter portal demonstration" src="/client-demo.html" />
+          <p className="mockup-disclaimer">Matter portal demonstration · sample data throughout</p>
           {full && (
             <button className="button button-outline" onClick={() => setFull(false)}>
               Close demonstration

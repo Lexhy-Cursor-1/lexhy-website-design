@@ -21,7 +21,7 @@ const pillars = [
   {
     title: "Reach",
     kicker: "Cross-border reach",
-    line: "Work with selected counsel when clients need cross-border support.",
+    line: "Work with carefully selected counsel on cross-border matters.",
     image: singapore.url,
     alt: "Singapore’s Marina Bay skyline lit at night",
     width: 1400,
@@ -30,7 +30,7 @@ const pillars = [
   {
     title: "Continuity",
     kicker: "Shared continuity",
-    line: "Keep client context across matters, subject to permissions and professional duties.",
+    line: "Keep relevant context across matters, subject to permissions and professional duties.",
     image: laptop.url,
     alt: "An open laptop on a wooden table by a window",
     width: 1067,
@@ -47,7 +47,7 @@ export const firmScenes: Scene[] = [
       <div className="voyage-intro-copy">
         <p className="voyage-kicker">For lawyers and law firms · By invitation</p>
         <h1>Independent by design. Connected by invitation.</h1>
-        <p className="voyage-line">Your identity, clients and independence remain yours.</p>
+        <p className="voyage-line">Your identity, relationships and independence remain yours.</p>
       </div>
     ),
   },
@@ -58,7 +58,7 @@ export const firmScenes: Scene[] = [
     content: (
       <Statement
         kicker="A considered network"
-        title="Built for enduring client relationships across borders."
+        title="Carefully selected minds. Enduring relationships across borders."
       >
         <p className="voyage-line">
           An invitation-only network for established, AI-fluent firms across Asia-Pacific.
@@ -90,7 +90,7 @@ export const firmScenes: Scene[] = [
               text: "Technology and operational support for onboarding, referrals and collaboration between firms.",
             },
             {
-              title: "Continuity for clients.",
+              title: "Continuity across matters.",
               text: "Relevant context can move with an instructed matter, subject to appropriate permissions and controls.",
             },
           ]}
@@ -112,7 +112,7 @@ export const firmScenes: Scene[] = [
             },
             {
               title: "Your firm remains independent.",
-              text: "It retains its clients, identity, licences and legal practice.",
+              text: "It retains its relationships, identity, licences and legal practice.",
             },
             {
               title: "Your firm remains responsible.",

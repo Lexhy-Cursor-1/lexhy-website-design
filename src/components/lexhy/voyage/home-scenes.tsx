@@ -48,7 +48,7 @@ import { PLACES } from "./timeline";
 
 const pillars = [
   { title: "Time", line: "Make room for what matters.", place: PLACES.right },
-  { title: "Clients", line: "See the person, not just the matter.", place: PLACES.left },
+  { title: "Curation", line: "Carefully chosen. Cultivated over time.", place: PLACES.left },
   { title: "Network", line: "Turn proximity into possibility.", place: PLACES.low },
 ];
 
@@ -521,11 +521,11 @@ export const homeScenes: Scene[] = [
   ...photoPassage("judgement-apac", ["Classical inscription", "Singapore River", "Prambanan", "Kyoto"]),
   ...pillars.map(({ title, line, place }, i): Scene => ({
     label: title,
-    place: title === "Clients" ? {
+    place: title === "Curation" ? {
       wide: { ...place.wide, assembly: 8, turn: 0, pitch: 0, labels: 0, focus: -1 },
       tall: { ...place.tall, assembly: 8, turn: 0, pitch: 0, labels: 0, focus: -1 },
     } : place,
-    className: `scene-pillar scene-${title.toLowerCase()}`,
+    className: `scene-pillar scene-${title === "Curation" ? "clients" : title.toLowerCase()}`,
     content: (
       <>
         <p className="voyage-kicker">Your performance engine · 0{i + 1}</p>
@@ -575,7 +575,7 @@ export const homeScenes: Scene[] = [
         <Index
           items={[
             { title: "Time for better judgement." },
-            { title: "Deeper client relationships." },
+            { title: "Curated Circles. Cultivated with care." },
             { title: "A curated network. New possibilities." },
           ]}
         />
