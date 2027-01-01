@@ -450,12 +450,22 @@ export const homeScenes: Scene[] = [
           ))}
         </ul>
         {i === 2 ? (
+          <div className="voyage-actions">
           <a
             className="voyage-button"
             href="mailto:contact@lexhygroup.com?subject=Founding%20member%20waitlist"
           >
             Join the founding waitlist <ArrowUpRight size={15} />
           </a>
+          <a
+            className="voyage-button"
+            href="https://wa.me/6597265330?text=Hello%2C%20I%20would%20like%20to%20join%20the%20Lexhy%20founding-member%20waitlist."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Join via WhatsApp <ArrowUpRight size={15} />
+          </a>
+          </div>
         ) : (
           <Link to="/how-it-works" hash="walkthrough" className="voyage-button">
             Explore {tier.name} <ArrowUpRight size={15} />
@@ -537,6 +547,14 @@ export const homeScenes: Scene[] = [
             href="mailto:contact@lexhygroup.com?subject=Founding%20member%20waitlist"
           >
             Join the founding waitlist <ArrowUpRight size={15} />
+          </a>
+          <a
+            className="voyage-button is-brass"
+            href="https://wa.me/6597265330?text=Hello%2C%20I%20would%20like%20to%20join%20the%20Lexhy%20founding-member%20waitlist."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Join via WhatsApp <ArrowUpRight size={15} />
           </a>
         </div>
       </Statement>
