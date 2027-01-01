@@ -7,12 +7,30 @@ describe("Lexhy L slice assemblies", () => {
       const closed = sliceLayout(i, 0);
       expect(doorSliceAt(i, 0)).toEqual(closed);
       const open = doorSliceAt(i, 1);
-      expect(open.y).toBe(closed.y);
-      expect(open.z).toBe(closed.z);
       expect(open.scale).toBe(1);
-      expect(Math.abs(open.x)).toBeCloseTo(Math.abs(closed.x) + 0.42);
-      expect(open.ry).toBe((i % 2 === 0 ? -1 : 1) * 0.72);
+      expect(open.ry).toBe((i % 2 === 0 ? -1 : 1) * 1.05);
+      for (const t of [0.15, 0.35, 0.65, 1]) {
+        const leaf = doorSliceAt(i, t);
+        const next = doorSliceAt((i + 2) % SLICE_COUNT, t);
+        const nextBase = sliceLayout((i + 2) % SLICE_COUNT, 0);
+        expect(Math.hypot(leaf.x - next.x, leaf.y - next.y, leaf.z - next.z))
+          .toBeCloseTo(Math.abs(closed.z - nextBase.z));
+        expect([leaf.rx, leaf.ry, leaf.rz, leaf.scale]).toEqual([next.rx, next.ry, next.rz, next.scale]);
+      }
     }
+  });
+  it("unlocks in distinct release, counter-turn and unfold stages", () => {
+    const released = doorSliceAt(0, 0.15);
+    expect(released.x).toBeLessThan(sliceLayout(0, 0).x);
+    expect(released.ry).toBe(0);
+    expect(released.rz).toBe(0);
+    const turned = doorSliceAt(0, 0.4);
+    expect(turned.rz).toBeLessThan(0);
+    expect(turned.ry).toBe(0);
+    expect(doorSliceAt(0, 0.75).ry).toBeLessThan(0);
+    expect(doorSliceAt(1, 0.75).ry).toBeGreaterThan(0);
+    expect(doorSliceAt(0, -1)).toEqual(sliceLayout(0, 0));
+    expect(doorSliceAt(0, 2)).toEqual(doorSliceAt(0, 1));
   });
   it("keeps eight plates aligned as two original L silhouettes", () => {
     expect(SLICE_COUNT).toBe(8);

@@ -40,8 +40,8 @@ const at = (x: number, y: number, s: number, extra: Partial<Pose> = {}): Place =
 
 export const PLACES = {
   openingDoor: {
-    wide: at(0, -1.25, 0.9, { assembly: 0, gate: 0.45, turn: 0, yaw: 0, camY: 0, ground: 0, connections: 0 }),
-    tall: at(0, -1.3, 0.6, { assembly: 0, gate: 0.45, turn: 0, yaw: 0, camY: 0, ground: 0, connections: 0 }),
+    wide: at(0, -1.25, 0.9, { assembly: 0, gate: 0, turn: 0, yaw: 0, camY: 0, ground: 0, connections: 0 }),
+    tall: at(0, -1.3, 0.6, { assembly: 0, gate: 0, turn: 0, yaw: 0, camY: 0, ground: 0, connections: 0 }),
   },
   hero: { wide: at(-2.05, -0.62, 0.9, { labels: 1 }), tall: at(0, -0.1, 0.57, { labels: 1 }) },
   right: {

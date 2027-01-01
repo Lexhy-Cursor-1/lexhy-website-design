@@ -3,13 +3,31 @@ export const SLICE_COUNT = 8;
 export const LOGO_DESIGNS = ["mark", "circle", "gate", "pinwheel", "diamond", "weave", "chevron", "helix", "relationship"] as const;
 export type SlicePose = { x: number; y: number; z: number; rx: number; ry: number; rz: number; scale: number };
 
-/** Open the two complete L silhouettes, never separate their depth layers. */
+/** Release, counter-turn and unfold two rigid L leaves like a precision puzzle. */
 export function doorSliceAt(index: number, opening: number): SlicePose {
   const base = sliceLayout(index, 0);
   const side = index % 2 === 0 ? -1 : 1;
   const t = Math.min(1, Math.max(0, opening));
   if (t === 0) return base;
-  return { ...base, x: base.x + side * t * 0.42, ry: side * t * 0.72 };
+  const phase = (start: number, end: number) => {
+    const p = Math.min(1, Math.max(0, (t - start) / (end - start)));
+    return p * p * (3 - 2 * p);
+  };
+  const release = phase(0, 0.28);
+  const turn = phase(0.16, 0.58);
+  const unfold = phase(0.4, 1);
+  const rz = turn === 0 ? 0 : side * Math.PI / 8 * turn * (1 - unfold * 0.6);
+  const ry = unfold === 0 ? 0 : side * 1.05 * unfold;
+  // Transform the depth stack as one rigid leaf, not eight loose fragments.
+  const depthX = Math.sin(ry) * base.z;
+  return {
+    ...base,
+    x: base.x + side * (0.08 * release + 0.54 * unfold) + depthX * Math.cos(rz),
+    y: base.y + side * 0.1 * turn * (1 - unfold) + depthX * Math.sin(rz),
+    z: base.z * Math.cos(ry) + 0.12 * release - 0.4 * unfold,
+    ry,
+    rz,
+  };
 }
 
 export function sliceLayout(index: number, design: number): SlicePose {
