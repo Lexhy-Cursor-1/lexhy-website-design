@@ -29,12 +29,6 @@ import type { Scene } from "./journey";
 import { Index, PictureCard, Statement } from "./parts";
 import { PLACES } from "./timeline";
 
-const pillars = [
-  { title: "Time", line: "Free 30-minute scoping calls with Lexhy network firms.", place: PLACES.right },
-  { title: "Curation", line: "Curated Circle networking events and member discovery swipes.", place: PLACES.left },
-  { title: "Network", line: "Opt-in geolocation to discover nearby members.", place: PLACES.low },
-];
-
 const worlds = [
   { title: "Shared planning", kicker: "", line: "", image: sharedPlanning.url, alt: "Hands arranging coloured notes together around a shared workspace table", width: 900, height: 1200 },
   { title: "Founding invitation", kicker: "", line: "", image: foundingInvitation.url, alt: "Blank invitation card and envelope on a soft neutral surface", width: 900, height: 1200 },
@@ -84,34 +78,6 @@ function photoPassage(run: string, titles: string[]): Scene[] {
     content: <PictureCard {...world} index={i + 1} quiet />,
   }));
 }
-
-const releaseOne = [
-  {
-    title: "Circles",
-    kicker: "Curated Circles",
-    line: "Curated Circle networking events and member discovery swipes. Invitation-only.",
-  },
-  {
-    title: "Nearby",
-    kicker: "Members near me",
-    line: "Opt-in geolocation to find nearby members. You control location sharing.",
-  },
-  {
-    title: "Ask Lexhy",
-    kicker: "Private AI",
-    line: "Human expertise supported by AI-enabled operations. Private Lexhy AI, hosted in Singapore.",
-  },
-  {
-    title: "Lawyer calls",
-    kicker: "Release 1 · Top lawyers on demand",
-    line: "Access top lawyers on demand through Lexhy network firms. Free 30-minute scoping calls on Microsoft Teams, subject to firm availability.",
-  },
-  {
-    title: "Matching",
-    kicker: "AI firm matching",
-    line: "Match with a Lexhy network firm by topic and country.",
-  },
-];
 
 const releaseTwo = [
   { title: "Southeast Asian languages", text: "Regional languages with AI Singapore’s SEA-LION." },
@@ -209,6 +175,7 @@ export const homeScenes: Scene[] = [
   opening,
   {
     label: "Your network",
+    anchors: ["thesis"],
     place: PLACES.away,
     className: "scene-centre",
     content: (
@@ -233,34 +200,13 @@ export const homeScenes: Scene[] = [
     ),
   },
   ...photoPassage("judgement-context", ["Considered work", "Measured thinking", "Considered curation"]),
-  ...pillars.map(({ title, line, place }, i): Scene => ({
-    label: title,
-    place: title === "Curation" ? {
-      wide: { ...place.wide, assembly: 8, turn: 0, pitch: 0, labels: 0, focus: -1 },
-      tall: { ...place.tall, assembly: 8, turn: 0, pitch: 0, labels: 0, focus: -1 },
-    } : place,
-    className: `scene-pillar scene-${title === "Curation" ? "clients" : title.toLowerCase()}`,
+  {
+    label: "Workspaces",
+    tone: "paper",
+    hold: 1,
+    place: PLACES.away,
+    className: "scene-workspace",
     content: (
-      <>
-        <p className="voyage-kicker">Release 1 · 0{i + 1}</p>
-        <h2>{title}</h2>
-        <p className="voyage-line">{line}</p>
-      </>
-    ),
-  })),
-  ...[
-    { title: "Updates", line: "Latest legal and tax updates. General information, not personalised advice.", assembly: 4, place: PLACES.right, className: "scene-time" },
-    { title: "Workspaces", line: "Collaborative workspaces for documents, context and permissions.", assembly: 5, place: PLACES.left, className: "scene-clients" },
-    { title: "Expertise", line: "Human expertise supported by AI-enabled operations.", assembly: 6, place: PLACES.right, className: "scene-time" },
-  ].map(({ title, line, assembly, place, className }): Scene => ({
-    label: title,
-    ...(title === "Workspaces" ? { tone: "paper" as const, hold: 1 } : {}),
-    place: title === "Workspaces" ? PLACES.away : {
-      wide: { ...place.wide, assembly, yaw: 0, turn: 0, pitch: 0, labels: 0, focus: -1 },
-      tall: { ...place.tall, assembly, yaw: 0, turn: 0, pitch: 0, labels: 0, focus: -1 },
-    },
-    className: title === "Workspaces" ? "scene-workspace" : `scene-pillar ${className}`,
-    content: title === "Workspaces" ? (
       <div className="voyage-split" data-fit>
         <div>
           <p className="voyage-kicker">Release 1 · Collaborative workspaces</p>
@@ -273,14 +219,8 @@ export const homeScenes: Scene[] = [
           <figcaption>Workspace concept · illustrative timeline and sample checklist, not live data</figcaption>
         </figure>
       </div>
-    ) : (
-      <>
-        <p className="voyage-kicker">Release 1 · Member features</p>
-        <h2>{title}</h2>
-        <p className="voyage-line">{line}</p>
-      </>
     ),
-  })),
+  },
   {
     label: "Local time",
     place: PLACES.under,
@@ -288,24 +228,6 @@ export const homeScenes: Scene[] = [
     content: (
       <Statement kicker="Available across time and geography" title="Human judgment in your local time.">
         <Clocks />
-      </Statement>
-    ),
-  },
-  {
-    label: "Why Lexhy",
-    place: PLACES.away,
-    tone: "paper",
-    anchors: ["thesis"],
-    className: "scene-centre",
-    content: (
-      <Statement kicker="Release 1 · Member features" title="What membership includes.">
-        <Index
-          items={[
-            { title: "Access to top lawyers on demand. Free 30-minute scoping calls with Lexhy network firms." },
-            { title: "Curated Circle networking events, swipes and opt-in geolocation." },
-            { title: "Latest legal and tax updates, collaborative workspaces and human expertise supported by AI-enabled operations." },
-          ]}
-        />
       </Statement>
     ),
   },
@@ -358,23 +280,6 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
-  ...releaseOne.slice(0, 1).map((feature): Scene => ({
-    label: feature.kicker,
-    place: PLACES.away,
-    className: "scene-centre",
-    content: <Statement kicker={feature.kicker} title={feature.title}><p className="voyage-line">{feature.line}</p></Statement>,
-  })),
-  {
-    label: "A closer circle",
-    place: PLACES.away,
-    className: "scene-centre",
-    content: (
-      <Statement kicker="Release 1 · Curated Circles" title="Networking events. Member swipes.">
-        <p className="voyage-line">Curated Circle networking events and member discovery swipes within the invitation-only community.</p>
-        <p className="voyage-note">Illustrative shared interests, not photographs of Lexhy members or organised events.</p>
-      </Statement>
-    ),
-  },
   ...photoPassage("curated-circle-experience", ["Yacht deck", "Shared tradition", "Golf", "Tennis"]),
   ...[
     { label: "Swipe right", title: "A shared interest.", line: "Discover members by interest. Explore location, education and shared connections. Swipe right to show interest.", step: 7 },
@@ -398,12 +303,6 @@ export const homeScenes: Scene[] = [
         </figure>
       </div>
     ),
-  })),
-  ...releaseOne.slice(1).map((feature): Scene => ({
-    label: feature.kicker,
-    place: PLACES.away,
-    className: "scene-centre",
-    content: <Statement kicker={feature.kicker} title={feature.title}><p className="voyage-line">{feature.line}</p></Statement>,
   })),
   ...photoPassage("industry-interest", ["Solar energy", "Precision", "Wind energy"]),
   {

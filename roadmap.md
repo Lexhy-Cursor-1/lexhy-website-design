@@ -1,5 +1,7 @@
 # Lexhy current work
 
+- [x] Remove 12 repetitive text-only home summaries; retain all 19 photos, four phones, pricing, key statements and feature-list access; verified phone and desktop navigation.
+
 - [x] Expand interest-based swipe and match illustrations with Ski, Golf, Private markets, Predictive markets, sample location/education, map and connected members; verified phone and desktop.
 
 - [x] Overlay member and independent network-lawyer locations on the same phone map illustration; verified distinct markers, legends, sample-data notices and phone/desktop fit.
