@@ -44,7 +44,7 @@
   --warm-border: oklch(0.84 0.027 85);
   --brass-light: oklch(0.79 0.069 85);
   --graph-background: oklch(0.285 0.039 173);
-  --scene-photo-grade: grayscale(1) sepia(0.22) saturate(0.65) contrast(0.9) brightness(1.08);
+  --scene-photo-grade: grayscale(0.3) sepia(0.12) saturate(0.8) contrast(0.96) brightness(1.03);
   --shadow-luxe: 0 20px 55px color-mix(in oklab, var(--primary) 12%, transparent);
   --on-green-body: oklch(0.80329389 0.01491574 169.13607);
   --on-green-label: oklch(0.75547504 0.05252989 172.36774);
