@@ -151,19 +151,11 @@ const opening: Scene = {
   ),
 };
 
-function contextPassage(group: "readiness" | "jurisdictions" | "substance"): Scene[] {
+function contextPassage(group: "readiness"): Scene[] {
   const passages = {
     readiness: {
       label: "Legal preparation", kicker: "Wealth transfer · Legal readiness", title: "Intent needs a plan.",
       content: <><p className="voyage-stat"><CountUp value={37} suffix="%" /><span>Have a formal plan covering all their wealth, supported by experts.</span></p><p className="voyage-aside">38% say spouses and 55% say children are only partly aware or unaware of transfer plans. Map assets, ownership and geography; bring the family into the conversation.</p><p className="voyage-note">HSBC · December 2026 · 3,085 current owners globally, not APAC-only. Communication gaps are not measured losses. Survey definition in sources.</p></>,
-    },
-    jurisdictions: {
-      label: "Jurisdiction benchmarks", kicker: "APAC · Inheritance & tax", title: "One region. Different rules.",
-      content: <><p className="voyage-stat"><CountUp value={55} suffix="%" /><span>Japan’s top marginal inheritance-tax rate—not a flat estate charge.</span></p><p className="voyage-aside">South Korea: 50% top marginal rate. Taiwan: 20% top estate-tax rate. Deductions, residence and assets matter. Singapore and Hong Kong abolished estate duty; obligations elsewhere may remain.</p><p className="voyage-note">Published tax-authority benchmarks · checked 1 January 2027. Thresholds and caveats in sources.</p></>,
-    },
-    substance: {
-      label: "Family-office substance", kicker: "Singapore · Governance & reporting", title: "Presence is more than an address.",
-      content: <><p className="voyage-line">You steward across borders. Local presence and governance matter.</p><p className="voyage-aside">Singapore family offices face notification and reporting obligations. Fund tax incentives have separate staffing, spending and investment conditions.</p><p className="voyage-note">MAS · PwC · OECD. Not Lexhy membership requirements. Detailed rules, dates and thresholds in sources.</p></>,
     },
   };
   const passage = passages[group];
@@ -173,12 +165,29 @@ function contextPassage(group: "readiness" | "jurisdictions" | "substance"): Sce
 const inheritanceScenes: Scene[] = [
   {
     label: "APAC overview", place: PLACES.away, className: "scene-centre scene-long",
-    content: <Statement kicker="APAC · Capital, continuity & governance" title="Think in generations.">
-      <p className="voyage-line">US$5.8 trillion in estimated family wealth transfer across APAC, 2023–2030.</p>
-      <p className="voyage-aside">About 85% of APAC companies are family-owned. Yet only 26% of surveyed Asian family-business respondents have a fully developed succession plan.</p>
-      <p className="voyage-aside">In Singapore, 28% of family-business respondents target outside investment or private equity. Ownership, leadership and cross-border reporting belong in the same conversation.</p>
+    content: <Statement kicker="APAC · Wealth transfer" title="Think in generations.">
+      <p className="voyage-stat"><CountUp value={5.8} prefix="US$" suffix=" trillion" decimals={1} /><span>Estimated family wealth transfer across APAC, 2023–2030.</span></p>
+      <p className="voyage-line">You steward the transition. Trust and relationships carry across generations.</p>
+      <p className="voyage-note">McKinsey · 2024 estimate, not a completed transfer.</p>
+      <StewardshipEvidence />
+    </Statement>,
+  },
+  {
+    label: "Ownership and readiness", place: PLACES.away, className: "scene-centre scene-long",
+    content: <Statement kicker="APAC · Family enterprise" title="Ownership needs continuity.">
+      <p className="voyage-line">About 85% of APAC companies are family-owned.</p>
+      <p className="voyage-aside">Only 26% of surveyed Asian family-business respondents have a fully developed succession plan.</p>
+      <p className="voyage-line">You bring ownership, leadership and family intentions into one conversation.</p>
+      <p className="voyage-note">Russell Reynolds 2021 · Sun Life 2026. Different populations and periods.</p>
+      <StewardshipEvidence />
+    </Statement>,
+  },
+  {
+    label: "Capital and connections", place: PLACES.away, className: "scene-centre scene-long",
+    content: <Statement kicker="Singapore · Private markets" title="Capital needs connection.">
+      <p className="voyage-stat"><CountUp value={28} suffix="%" /><span>Of Singapore family-business respondents target outside investment or private equity.</span></p>
       <p className="voyage-line">You steward business transfer and private markets. LEXHY connects you with peers and independent legal and tax expertise.</p>
-      <p className="voyage-note">McKinsey 2024 · Russell Reynolds 2021 · Sun Life 2026 · Deloitte 2025. Different populations and periods; sources below. Local rules vary. No guaranteed outcomes.</p>
+      <p className="voyage-note">Deloitte Private · November 2025 · 116 Singapore respondents. Intentions, not completed deals.</p>
       <StewardshipEvidence />
     </Statement>,
   },
@@ -239,7 +248,6 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
-  ...contextPassage("jurisdictions"),
   ...photoPassage("industry-interest", ["Construction", "Manufacturing", "Precision"]),
   ...inheritanceScenes,
   {
@@ -368,7 +376,6 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
-  ...contextPassage("substance"),
   {
     label: "Membership",
     place: PLACES.aside,
