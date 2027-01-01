@@ -504,5 +504,45 @@
   "licence": "Pexels License — https://www.pexels.com/license/ — free commercial website use and modification.",
   "screening": "Source page and Pexels commercial-use licence checked 1 January 2027. Downloaded photograph visually inspected: no identifiable people, visible logos, named venue, event or artwork. Object/nature detail used illustratively, without endorsement. Not a blanket legal-clearance guarantee.",
   "adaptation": "Cropped to 900 × 1200, WebP compressed and shared warm muted colour treatment applied."
+},
+{
+  "pointer": "src/assets/bonsai-curation.webp.asset.json",
+  "current_url": "/__l5e/assets-v1/dbf41a59-c84a-44cf-a106-932ed56498dd/bonsai-curation.webp",
+  "original_source": "https://www.pexels.com/photo/bonsai-tree-in-pot-16365467/",
+  "photographer": "Nguyen Huy",
+  "licence": "Pexels License — free commercial website use; retain restrictions",
+  "licence_url": "https://www.pexels.com/license/",
+  "rights_review": "Source page and Pexels commercial-use guidance checked 2027-01-01. Enlarged photograph and final crop screened: no identifiable people, visible trademarks, event branding or prominent artwork. Generic object details or natural coastline; illustrative use only, no endorsement or access claims. Not blanket legal clearance.",
+  "adaptations": "Cropped to 900 × 1200, compressed as WebP; shared natural-colour site treatment."
+},
+{
+  "pointer": "src/assets/mechanical-precision.webp.asset.json",
+  "current_url": "/__l5e/assets-v1/c5a8a57a-c103-4e12-9f59-299868a826a9/mechanical-precision.webp",
+  "original_source": "https://www.pexels.com/photo/close-up-of-intricate-metal-gears-and-cogs-28390683/",
+  "photographer": "Олександр К",
+  "licence": "Pexels License — free commercial website use; retain restrictions",
+  "licence_url": "https://www.pexels.com/license/",
+  "rights_review": "Source page and Pexels commercial-use guidance checked 2027-01-01. Enlarged photograph and final crop screened: no identifiable people, visible trademarks, event branding or prominent artwork. Generic object details or natural coastline; illustrative use only, no endorsement or access claims. Not blanket legal clearance.",
+  "adaptations": "Cropped to 900 × 1200, compressed as WebP; shared natural-colour site treatment."
+},
+{
+  "pointer": "src/assets/tennis-court-detail.webp.asset.json",
+  "current_url": "/__l5e/assets-v1/7921f5da-a856-4a20-87bf-5d7306cd7624/tennis-court-detail.webp",
+  "original_source": "https://www.pexels.com/photo/tennis-ball-on-court-11929057/",
+  "photographer": "Olga Kobylko",
+  "licence": "Pexels License — free commercial website use; retain restrictions",
+  "licence_url": "https://www.pexels.com/license/",
+  "rights_review": "Source page and Pexels commercial-use guidance checked 2027-01-01. Enlarged photograph and final crop screened: no identifiable people, visible trademarks, event branding or prominent artwork. Generic object details or natural coastline; illustrative use only, no endorsement or access claims. Not blanket legal clearance.",
+  "adaptations": "Cropped to 900 × 1200, compressed as WebP; shared natural-colour site treatment."
+},
+{
+  "pointer": "src/assets/northland-coast.webp.asset.json",
+  "current_url": "/__l5e/assets-v1/c2cfc3d0-891f-45ec-9224-49660ca51762/northland-coast.webp",
+  "original_source": "https://www.pexels.com/photo/aerial-view-of-langs-beach-new-zealand-shoreline-32947334/",
+  "photographer": "Ollie Craig",
+  "licence": "Pexels License — free commercial website use; retain restrictions",
+  "licence_url": "https://www.pexels.com/license/",
+  "rights_review": "Source page and Pexels commercial-use guidance checked 2027-01-01. Enlarged photograph and final crop screened: no identifiable people, visible trademarks, event branding or prominent artwork. Generic object details or natural coastline; illustrative use only, no endorsement or access claims. Not blanket legal clearance.",
+  "adaptations": "Cropped to 900 × 1200, compressed as WebP; shared natural-colour site treatment."
 }
 ]

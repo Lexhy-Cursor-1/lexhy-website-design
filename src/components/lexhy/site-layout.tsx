@@ -130,6 +130,30 @@ export function SiteFooter() {
                   <a href="https://www.pexels.com/license/">Pexels License</a>. Cropped and colour-treated. Illustrative only; no affiliation or access implied.
                 </p>
               </section>
+              <section className="member-detail-group">
+                <h3>Considered curation</h3>
+                <p className="member-detail-note"><a href="https://www.pexels.com/photo/bonsai-tree-in-pot-16365467/">Nguyen Huy via Pexels</a>,{" "}
+                  <a href="https://www.pexels.com/license/">Pexels License</a>. Cropped and colour-treated. Illustrative only; no endorsement, partnership or access implied.
+                </p>
+              </section>
+              <section className="member-detail-group">
+                <h3>Precision engineering</h3>
+                <p className="member-detail-note"><a href="https://www.pexels.com/photo/close-up-of-intricate-metal-gears-and-cogs-28390683/">Олександр К via Pexels</a>,{" "}
+                  <a href="https://www.pexels.com/license/">Pexels License</a>. Cropped and colour-treated. Illustrative only; no endorsement, partnership or access implied.
+                </p>
+              </section>
+              <section className="member-detail-group">
+                <h3>Tennis details</h3>
+                <p className="member-detail-note"><a href="https://www.pexels.com/photo/tennis-ball-on-court-11929057/">Olga Kobylko via Pexels</a>,{" "}
+                  <a href="https://www.pexels.com/license/">Pexels License</a>. Cropped and colour-treated. Illustrative only; no endorsement, partnership or access implied.
+                </p>
+              </section>
+              <section className="member-detail-group">
+                <h3>Northland coast</h3>
+                <p className="member-detail-note"><a href="https://www.pexels.com/photo/aerial-view-of-langs-beach-new-zealand-shoreline-32947334/">Ollie Craig via Pexels</a>,{" "}
+                  <a href="https://www.pexels.com/license/">Pexels License</a>. Cropped and colour-treated. Illustrative only; no endorsement, partnership or access implied.
+                </p>
+              </section>
             </DialogContent>
           </Dialog>
         </div>

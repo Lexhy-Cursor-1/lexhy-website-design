@@ -9,6 +9,10 @@ import notebook from "@/assets/notebook-detail.webp.asset.json";
 import solarPanels from "@/assets/solar-panel-detail.webp.asset.json";
 import travel from "@/assets/travel-above-clouds.webp.asset.json";
 import golf from "@/assets/golf-ball-detail.webp.asset.json";
+import bonsai from "@/assets/bonsai-curation.webp.asset.json";
+import mechanism from "@/assets/mechanical-precision.webp.asset.json";
+import tennis from "@/assets/tennis-court-detail.webp.asset.json";
+import coast from "@/assets/northland-coast.webp.asset.json";
 
 import newZealand from "@/assets/milford-heritage.webp.asset.json";
 import { MoreDialogs } from "../more-dialogs";
@@ -25,6 +29,10 @@ const pillars = [
 ];
 
 const worlds = [
+  { title: "Considered curation", kicker: "", line: "", image: bonsai.url, alt: "Small bonsai tree in a plain ceramic pot with natural green leaves", width: 900, height: 1200 },
+  { title: "Precision", kicker: "", line: "", image: mechanism.url, alt: "Close-up of unbranded silver and gold mechanical gears", width: 900, height: 1200 },
+  { title: "Tennis", kicker: "", line: "", image: tennis.url, alt: "Unbranded tennis ball beside geometric lines on a green and clay-coloured court", width: 900, height: 1200 },
+  { title: "Northland coast", kicker: "", line: "", image: coast.url, alt: "Aerial view of waves meeting the natural shoreline at Langs Beach in New Zealand", width: 900, height: 1200 },
   { title: "Considered work", kicker: "", line: "", image: notebook.url, alt: "Open notebook and fountain pen in soft natural light", width: 900, height: 1200 },
   { title: "Solar energy", kicker: "", line: "", image: solarPanels.url, alt: "Unbranded solar panels with precise blue geometric cells", width: 900, height: 1200 },
   { title: "Across borders", kicker: "", line: "", image: travel.url, alt: "Unbranded aircraft wing above clouds in a deep blue sky", width: 900, height: 1200 },
@@ -222,7 +230,7 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
-  ...photoPassage("judgement-context", ["Considered work"]),
+  ...photoPassage("judgement-context", ["Considered work", "Precision"]),
   ...pillars.map(({ title, line, place }, i): Scene => ({
     label: title,
     place: title === "Curation" ? {
@@ -351,7 +359,7 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
-  ...photoPassage("curated-circle-experience", ["North Indian dining", "Kaiseki", "Shared tradition", "Golf"]),
+  ...photoPassage("curated-circle-experience", ["Considered curation", "North Indian dining", "Kaiseki", "Shared tradition", "Golf", "Tennis"]),
   ...releaseOne.slice(1).map((feature): Scene => ({
     label: feature.kicker,
     place: PLACES.away,
@@ -454,7 +462,7 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
-  ...photoPassage("apac-destinations", ["Across borders", "New Zealand"]),
+  ...photoPassage("apac-destinations", ["Across borders", "Northland coast", "New Zealand"]),
   {
     label: "Release 2",
     place: PLACES.away,

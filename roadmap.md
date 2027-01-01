@@ -50,3 +50,5 @@
 
 - [x] Explicitly list scoping calls, Circle events, trackers, swipes, geolocation, legal/tax updates, workspaces and human expertise with AI-enabled operations.
 - [x] Owner confirmed the new member capabilities as Release 1; update and verify the full information view.
+
+- [x] Add four screened commercial-use photographs for curation, precision, tennis and the New Zealand coast; verified matching frames, natural colour, nearby-only loading and credits on phone and desktop.
