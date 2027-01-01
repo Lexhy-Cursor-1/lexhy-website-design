@@ -228,6 +228,7 @@
 /* Giant statements */
 .voyage-statement {
   display: flex;
+  flex-shrink: 0;
   flex-direction: column;
   align-items: center;
   gap: 16px;
@@ -730,6 +731,17 @@ html:not([data-voyage-tone]) body:has(.voyage:not(.is-still)) {
 
 /* Upright screens */
 @media (max-aspect-ratio: 9/10) {
+  .voyage-scene > [data-fit] {
+    flex-shrink: 0;
+  }
+  .voyage .scene-above-network {
+    justify-content: flex-start;
+    padding-top: calc(var(--header-h) + 20px);
+    padding-bottom: 30svh;
+  }
+  .voyage .scene-above-network .voyage-statement h2 {
+    font-size: clamp(30px, min(9vw, 6.2svh), 52px);
+  }
   .voyage .voyage-wordmark {
     left: var(--pad);
     right: auto;

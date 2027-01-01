@@ -12,7 +12,7 @@ import {
 import { LexhyMark } from "../brand";
 import type { NetworkScene } from "./network-scene";
 import { SceneNear } from "./parts";
-import { buildPoses, clamp01, poseAt, smooth, type Placement } from "./timeline";
+import { buildPoses, clamp01, PLACES, poseAt, smooth, type Placement } from "./timeline";
 
 export type Scene = {
   /** short name shown in the status line */
@@ -123,7 +123,7 @@ export function Journey({ scenes, label }: { scenes: Scene[]; label: string }) {
         const style = window.getComputedStyle(block);
         const room =
           block.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
-        const height = element.offsetHeight;
+        const height = Math.max(element.offsetHeight, element.scrollHeight);
         if (height > room) element.style.setProperty("zoom", Math.max(0.55, room / height).toFixed(3));
       });
     };
@@ -136,6 +136,12 @@ export function Journey({ scenes, label }: { scenes: Scene[]; label: string }) {
       if (portrait && view.clientHeight < 740) {
         pose.s *= 0.76;
         pose.y += 0.28 * clamp01(1 - s);
+      }
+      const activeScene = scenes[Math.round(s)];
+      const belowWords = activeScene?.place === PLACES.below;
+      if (portrait && belowWords) {
+        pose.s *= 0.75;
+        pose.y -= 0.5;
       }
 
       if (!still) {
@@ -203,6 +209,16 @@ export function Journey({ scenes, label }: { scenes: Scene[]; label: string }) {
         if (progress) progress.style.transform = `translateY(${(s / Math.max(1, last)) * 500}%)`;
         voyage.dataset["sceneProgress"] = (s / Math.max(1, last)).toFixed(3);
       }
+
+      // Give statement scenes a separate lower visual area, including while
+      // their words are moving. The network must never cover a reading target.
+      let networkTop = 0;
+      if (!still && belowWords) {
+        const block = blocks[Math.round(s)];
+        const words = block?.querySelector<HTMLElement>("[data-fit]");
+        if (words) networkTop = Math.max(0, words.getBoundingClientRect().bottom - view.getBoundingClientRect().top + 16);
+      }
+      surface.style.clipPath = `inset(${networkTop.toFixed(1)}px 0 0)`;
 
       if (!network) return;
       const points = network.render(pose, clock, drag.current.yaw, drag.current.pitch);
@@ -285,6 +301,7 @@ export function Journey({ scenes, label }: { scenes: Scene[]; label: string }) {
       delete tone["voyageTone"];
       delete voyage.dataset["sceneProgress"];
       delete voyage.dataset["sceneReady"];
+      surface.style.removeProperty("clip-path");
       [...blocks, ...labels, ...sheets, ...photos, ...fits].forEach((element) =>
         element.removeAttribute("style"),
       );
@@ -401,6 +418,7 @@ export function Journey({ scenes, label }: { scenes: Scene[]; label: string }) {
                 scene.className,
                 scene.tone === "paper" ? "tone-paper" : "",
                 scene.run ? "is-card" : "",
+                scene.place === PLACES.below ? "scene-above-network" : "",
                 i === 0 ? "is-first is-current" : "",
               ]
                 .filter(Boolean)
