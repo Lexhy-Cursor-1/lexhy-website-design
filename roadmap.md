@@ -52,3 +52,5 @@
 - [x] Owner confirmed the new member capabilities as Release 1; update and verify the full information view.
 
 - [x] Add four screened commercial-use photographs for curation, precision, tennis and the New Zealand coast; verified matching frames, natural colour, nearby-only loading and credits on phone and desktop.
+
+- [x] Expand each active photo passage to three to five screened commercial-use photographs; verified counts 3/5/3/4, frames, colour, credits and nearby-only loading on phone and desktop.

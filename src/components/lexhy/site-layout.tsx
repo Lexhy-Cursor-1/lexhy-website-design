@@ -83,6 +83,24 @@ export function SiteFooter() {
               <DialogTitle className="more-dialog-title">Photography credits</DialogTitle>
               <DialogDescription>Photograph sources, licences and usage notices.</DialogDescription>
               <section className="member-detail-group">
+                <h3>Measured thinking</h3>
+                <p className="member-detail-note"><a href="https://www.pexels.com/photo/a-graph-paper-beside-a-ruler-and-compass-5412196/">kaboompics via Pexels</a>,{" "}
+                  <a href="https://www.pexels.com/license/">Pexels License</a>. Cropped and colour-treated. Illustrative only; no endorsement implied.
+                </p>
+              </section>
+              <section className="member-detail-group">
+                <h3>Wind energy</h3>
+                <p className="member-detail-note"><a href="https://www.pexels.com/photo/aerial-view-of-wind-turbines-16312100/">Radoslaw Sikorski via Pexels</a>,{" "}
+                  <a href="https://www.pexels.com/license/">Pexels License</a>. Cropped and colour-treated. Illustrative industry interest, not a Lexhy project or partnership.
+                </p>
+              </section>
+              <section className="member-detail-group">
+                <h3>Australian coast</h3>
+                <p className="member-detail-note"><a href="https://www.pexels.com/photo/an-aerial-shot-of-a-beautiful-shore-10916345/">Danilo Riba via Pexels</a>,{" "}
+                  <a href="https://www.pexels.com/license/">Pexels License</a>. Cropped and colour-treated. Illustrative only; no affiliation or access implied.
+                </p>
+              </section>
+              <section className="member-detail-group">
                 <h3>Work and reflection</h3>
                 <p className="member-detail-note"><a href="https://www.pexels.com/photo/fountain-pen-on-top-of-open-notebook-273015/">Pixabay via Pexels</a>,{" "}
                   <a href="https://www.pexels.com/license/">Pexels License</a>. Cropped and colour-treated. Illustrative only; no endorsement implied.
