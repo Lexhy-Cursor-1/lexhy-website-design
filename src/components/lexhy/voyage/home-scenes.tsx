@@ -2,8 +2,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Check, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
-import northIndianMeal from "@/assets/north-indian-sharing.webp.asset.json";
-import kaiseki from "@/assets/japanese-kaiseki.webp.asset.json";
 import teaCeremony from "@/assets/tea-ceremony-pots.webp.asset.json";
 import notebook from "@/assets/notebook-detail.webp.asset.json";
 import solarPanels from "@/assets/solar-panel-detail.webp.asset.json";
@@ -51,24 +49,6 @@ const worlds = [
     alt: "Traditional Chinese clay tea pot and glass tea cups arranged on a woven mat",
     width: 2400,
     height: 3086,
-  },
-  {
-    title: "North Indian dining",
-    kicker: "",
-    line: "",
-    image: northIndianMeal.url,
-    alt: "North Indian dal and naan served in ornate brass bowls on an engraved platter",
-    width: 2800,
-    height: 2100,
-  },
-  {
-    title: "Kaiseki",
-    kicker: "",
-    line: "",
-    image: kaiseki.url,
-    alt: "Japanese kaiseki appetisers arranged in delicate ceramic bowls and dishes on a warm-toned tray",
-    width: 2800,
-    height: 1867,
   },
   {
     title: "New Zealand",
@@ -365,7 +345,7 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
-  ...photoPassage("curated-circle-experience", ["North Indian dining", "Kaiseki", "Shared tradition", "Golf", "Tennis"]),
+  ...photoPassage("curated-circle-experience", ["Shared tradition", "Golf", "Tennis"]),
   ...releaseOne.slice(1).map((feature): Scene => ({
     label: feature.kicker,
     place: PLACES.away,

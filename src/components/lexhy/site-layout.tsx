@@ -125,18 +125,6 @@ export function SiteFooter() {
                 </p>
               </section>
               <section className="member-detail-group">
-                <h3>North Indian dining</h3>
-                <p className="member-detail-note"><a href="https://www.pexels.com/photo/traditional-indian-thali-with-dal-and-naan-33430559/">Anil Sharma via Pexels</a>,{" "}
-                  <a href="https://www.pexels.com/license/">Pexels License</a>. Cropped and colour-treated. Illustrative only; no affiliation or access implied.
-                </p>
-              </section>
-              <section className="member-detail-group">
-                <h3>Japanese kaiseki</h3>
-                <p className="member-detail-note"><a href="https://www.pexels.com/photo/traditional-japanese-kaiseki-cuisine-in-chiba-32027904/">Gu Ko via Pexels</a>,{" "}
-                  <a href="https://www.pexels.com/license/">Pexels License</a>. Cropped and colour-treated. Illustrative only; no affiliation or access implied.
-                </p>
-              </section>
-              <section className="member-detail-group">
                 <h3>Tea ceremony details</h3>
                 <p className="member-detail-note"><a href="https://www.pexels.com/photo/traditional-chinese-tea-ceremony-setup-37411382/">Li Chunyu via Pexels</a>,{" "}
                   <a href="https://www.pexels.com/license/">Pexels License</a>. Cropped and colour-treated. Illustrative only; no affiliation or access implied.
