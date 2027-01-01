@@ -88,7 +88,7 @@ export function SiteFooter() {
               </section>
               <section className="member-detail-group">
                 <h3>Waitlist, geolocation and calls</h3>
-                <p className="member-detail-note"><a href="https://www.pexels.com/photo/envelope-and-paper-sheet-5706021/">Invitation stationery · kaboompics</a>; <a href="https://www.pexels.com/photo/a-black-smartphone-with-blank-screen-on-gray-surface-6373187/">Mobile connections · KATRIN BOLOVTSOVA</a>; <a href="https://www.pexels.com/photo/high-quality-black-earphones-on-white-background-29128040/">Call audio · Swamy K</a>, via Pexels under the <a href="https://www.pexels.com/license/">Pexels License</a>. Cropped and colour-treated. Illustrative objects, not actual member invitations, live geolocation or lawyer calls; no product endorsement implied.</p>
+                <p className="member-detail-note"><a href="https://www.pexels.com/photo/envelope-and-paper-sheet-5706021/">Invitation stationery · kaboompics</a>; <a href="https://www.pexels.com/photo/a-marbled-table-with-black-smartphone-beside-writing-materials-6373190/">Marble desk and mobile · KATRIN BOLOVTSOVA</a>; <a href="https://www.pexels.com/photo/vintage-telephones-on-a-table-19504831/">Classic telephone detail · tu nguyen</a>, via Pexels under the <a href="https://www.pexels.com/license/">Pexels License</a>. Cropped and colour-treated. Illustrative objects, not actual member invitations, live geolocation or lawyer calls; no product endorsement implied.</p>
               </section>
               <section className="member-detail-group">
                 <h3>Private aviation</h3>

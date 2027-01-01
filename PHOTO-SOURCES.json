@@ -627,5 +627,25 @@
     "licence_url": "https://www.pexels.com/license/",
     "rights_review": "Source and licence checked 2027-01-01. Final crop reviewed: non-identifiable hands, generic table and notes; no faces, visible brands or identifiable artwork. Used illustratively, not as Lexhy members or endorsement. No independent model/property release supplied; not blanket legal clearance.",
     "adaptations": "Cropped to 900 \u00d7 1200 to exclude the phone at the left edge, compressed as WebP; shared natural-colour grade."
+  },
+  {
+    "pointer": "src/assets/marble-mobile.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/ec545149-3364-4e6b-84a5-5797f44ba593/marble-mobile.webp",
+    "original_source": "https://www.pexels.com/photo/a-marbled-table-with-black-smartphone-beside-writing-materials-6373190/",
+    "photographer": "KATRIN BOLOVTSOVA",
+    "licence": "Pexels License \u2014 free commercial website use and modification; retain restrictions",
+    "licence_url": "https://www.pexels.com/license/",
+    "rights_review": "Source and licence checked 2027-01-01. Final crop inspected: generic furnishing and unbranded objects, no identifiable people or prominent protected artwork; telephone crop excludes decorative wall sculpture. Used illustratively, not endorsement or live member activity. No independent property release supplied; not blanket legal clearance.",
+    "adaptations": "Cropped to 900 \u00d7 1200, compressed as WebP; shared natural-colour treatment."
+  },
+  {
+    "pointer": "src/assets/private-call-detail.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/6e6dd6cf-4a58-4a4a-9482-c871189a6691/private-call-detail.webp",
+    "original_source": "https://www.pexels.com/photo/vintage-telephones-on-a-table-19504831/",
+    "photographer": "tu nguyen",
+    "licence": "Pexels License \u2014 free commercial website use and modification; retain restrictions",
+    "licence_url": "https://www.pexels.com/license/",
+    "rights_review": "Source and licence checked 2027-01-01. Final crop inspected: generic furnishing and unbranded objects, no identifiable people or prominent protected artwork; telephone crop excludes decorative wall sculpture. Used illustratively, not endorsement or live member activity. No independent property release supplied; not blanket legal clearance.",
+    "adaptations": "Cropped to 900 \u00d7 1200, compressed as WebP; shared natural-colour treatment."
   }
 ]

@@ -17,8 +17,8 @@ import australianCoast from "@/assets/australian-shoreline.webp.asset.json";
 import jetCabin from "@/assets/private-jet-cabin.webp.asset.json";
 import yachtDeck from "@/assets/whitsunday-yacht-deck.webp.asset.json";
 import foundingInvitation from "@/assets/founding-invitation.webp.asset.json";
-import nearbyMobile from "@/assets/nearby-mobile.webp.asset.json";
-import callAudio from "@/assets/lawyer-call-audio.webp.asset.json";
+import nearbyMobile from "@/assets/marble-mobile.webp.asset.json";
+import callAudio from "@/assets/private-call-detail.webp.asset.json";
 import sharedPlanning from "@/assets/shared-planning.webp.asset.json";
 
 import newZealand from "@/assets/milford-heritage.webp.asset.json";
@@ -38,8 +38,8 @@ const pillars = [
 const worlds = [
   { title: "Shared planning", kicker: "", line: "", image: sharedPlanning.url, alt: "Hands arranging coloured notes together around a shared workspace table", width: 900, height: 1200 },
   { title: "Founding invitation", kicker: "", line: "", image: foundingInvitation.url, alt: "Blank invitation card and envelope on a soft neutral surface", width: 900, height: 1200 },
-  { title: "Nearby connections", kicker: "", line: "", image: nearbyMobile.url, alt: "Unbranded smartphone with a blank screen on a neutral surface", width: 900, height: 1200 },
-  { title: "Lawyer-call audio", kicker: "", line: "", image: callAudio.url, alt: "Unbranded black earphones on a pale surface", width: 900, height: 1200 },
+  { title: "Nearby connections", kicker: "", line: "", image: nearbyMobile.url, alt: "Smartphone beside a black journal on a veined marble table", width: 900, height: 1200 },
+  { title: "Lawyer-call audio", kicker: "", line: "", image: callAudio.url, alt: "Classic forest-green telephone on a dark leather desk", width: 900, height: 1200 },
   { title: "Private aviation", kicker: "", line: "", image: jetCabin.url, alt: "Unbranded private jet cabin with cream leather seating and natural light", width: 900, height: 1200 },
   { title: "Yacht deck", kicker: "", line: "", image: yachtDeck.url, alt: "Unbranded yacht deck with teak furniture overlooking the Whitsunday waters in Australia", width: 900, height: 1200 },
   { title: "Measured thinking", kicker: "", line: "", image: drafting.url, alt: "Unbranded compass and drafting tools beside graph paper on a pale green surface", width: 900, height: 1200 },
