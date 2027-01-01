@@ -476,6 +476,14 @@
   height: 64svh;
   margin-top: 0;
 }
+/* Keep the whole aircraft visible rather than cropping its wings on phones. */
+.voyage-card-quiet:has(img[alt="Bombardier Global 8000 banking in flight above Farnborough"]) {
+  width: min(90vw, 1200px, 96svh);
+}
+.voyage .voyage-card-quiet img[alt="Bombardier Global 8000 banking in flight above Farnborough"] {
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
 /* The action passage fills more of the stage; keep the athletes in frame. */
 .voyage [data-run="release-two-pursuits"] .voyage-card-quiet {
   width: min(90vw, 1400px);
