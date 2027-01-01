@@ -83,6 +83,18 @@ export function SiteFooter() {
               <DialogTitle className="more-dialog-title">Photography credits</DialogTitle>
               <DialogDescription>Photograph sources, licences and usage notices.</DialogDescription>
               <section className="member-detail-group">
+                <h3>Private aviation</h3>
+                <p className="member-detail-note"><a href="https://www.pexels.com/photo/luxurious-furniture-in-private-jet-14914173/">Katie Cerami via Pexels</a>,{" "}
+                  <a href="https://www.pexels.com/license/">Pexels License</a>. Cropped and colour-treated. Illustrative only; no aircraft ownership, operator endorsement, partnership or travel entitlement implied.
+                </p>
+              </section>
+              <section className="member-detail-group">
+                <h3>Yacht deck</h3>
+                <p className="member-detail-note"><a href="https://www.pexels.com/photo/luxurious-yacht-deck-overlooking-whitsunday-waters-40548274/">Kate Branch via Pexels</a>,{" "}
+                  <a href="https://www.pexels.com/license/">Pexels License</a>. Cropped and colour-treated. Illustrative only; no vessel ownership, charter entitlement, partnership or endorsement implied.
+                </p>
+              </section>
+              <section className="member-detail-group">
                 <h3>Measured thinking</h3>
                 <p className="member-detail-note"><a href="https://www.pexels.com/photo/a-graph-paper-beside-a-ruler-and-compass-5412196/">kaboompics via Pexels</a>,{" "}
                   <a href="https://www.pexels.com/license/">Pexels License</a>. Cropped and colour-treated. Illustrative only; no endorsement implied.

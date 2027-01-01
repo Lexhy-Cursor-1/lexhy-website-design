@@ -14,6 +14,8 @@ import coast from "@/assets/northland-coast.webp.asset.json";
 import drafting from "@/assets/drafting-precision.webp.asset.json";
 import wind from "@/assets/wind-energy-detail.webp.asset.json";
 import australianCoast from "@/assets/australian-shoreline.webp.asset.json";
+import jetCabin from "@/assets/private-jet-cabin.webp.asset.json";
+import yachtDeck from "@/assets/whitsunday-yacht-deck.webp.asset.json";
 
 import newZealand from "@/assets/milford-heritage.webp.asset.json";
 import { MoreDialogs } from "../more-dialogs";
@@ -30,6 +32,8 @@ const pillars = [
 ];
 
 const worlds = [
+  { title: "Private aviation", kicker: "", line: "", image: jetCabin.url, alt: "Unbranded private jet cabin with cream leather seating and natural light", width: 900, height: 1200 },
+  { title: "Yacht deck", kicker: "", line: "", image: yachtDeck.url, alt: "Unbranded yacht deck with teak furniture overlooking the Whitsunday waters in Australia", width: 900, height: 1200 },
   { title: "Measured thinking", kicker: "", line: "", image: drafting.url, alt: "Unbranded compass and drafting tools beside graph paper on a pale green surface", width: 900, height: 1200 },
   { title: "Wind energy", kicker: "", line: "", image: wind.url, alt: "Wind turbines above open green fields beneath a soft blue sky", width: 900, height: 1200 },
   { title: "Australian coast", kicker: "", line: "", image: australianCoast.url, alt: "Turquoise waves along a natural Australian shoreline", width: 900, height: 1200 },
@@ -345,7 +349,7 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
-  ...photoPassage("curated-circle-experience", ["Shared tradition", "Golf", "Tennis"]),
+  ...photoPassage("curated-circle-experience", ["Yacht deck", "Shared tradition", "Golf", "Tennis"]),
   ...releaseOne.slice(1).map((feature): Scene => ({
     label: feature.kicker,
     place: PLACES.away,
@@ -448,7 +452,7 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
-  ...photoPassage("apac-destinations", ["Across borders", "Australian coast", "Northland coast", "New Zealand"]),
+  ...photoPassage("apac-destinations", ["Private aviation", "Across borders", "Australian coast", "Northland coast", "New Zealand"]),
   {
     label: "Release 2",
     place: PLACES.away,

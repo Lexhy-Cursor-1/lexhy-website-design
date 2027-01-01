@@ -574,5 +574,25 @@
   "licence_url": "https://www.pexels.com/license/",
   "rights_review": "Source and licence checked 2027-01-01. Enlarged final crop inspected: no identifiable people, visible trademarks, event branding or prominent artwork. Generic objects or natural scenery used illustratively, without endorsement or access claims. Not blanket legal clearance.",
   "adaptations": "Cropped to 900 × 1200 and compressed as WebP; shared natural-colour treatment."
+},
+{
+  "pointer": "src/assets/private-jet-cabin.webp.asset.json",
+  "current_url": "/__l5e/assets-v1/9645b51b-e532-4480-ae4d-cb64263a76d7/private-jet-cabin.webp",
+  "original_source": "https://www.pexels.com/photo/luxurious-furniture-in-private-jet-14914173/",
+  "photographer": "Katie Cerami",
+  "licence": "Pexels License \u2014 free commercial website use and modification; retain restrictions",
+  "licence_url": "https://www.pexels.com/license/",
+  "rights_review": "Source and Pexels licence checked 2027-01-01. Enlarged photograph and crop screened: no identifiable people, visible trademarks, aircraft/vessel name, event branding or prominent artwork. Unbranded furnishing detail used illustratively, without ownership, access, partnership or endorsement claims. No independent property release supplied; not blanket legal clearance.",
+  "adaptations": "Cropped to 900 \u00d7 1200, compressed as WebP; shared natural-colour grade."
+},
+{
+  "pointer": "src/assets/whitsunday-yacht-deck.webp.asset.json",
+  "current_url": "/__l5e/assets-v1/779b9488-d02b-489c-93c1-8977110531f1/whitsunday-yacht-deck.webp",
+  "original_source": "https://www.pexels.com/photo/luxurious-yacht-deck-overlooking-whitsunday-waters-40548274/",
+  "photographer": "Kate Branch",
+  "licence": "Pexels License \u2014 free commercial website use and modification; retain restrictions",
+  "licence_url": "https://www.pexels.com/license/",
+  "rights_review": "Source and Pexels licence checked 2027-01-01. Enlarged photograph and crop screened: no identifiable people, visible trademarks, aircraft/vessel name, event branding or prominent artwork. Unbranded furnishing detail used illustratively, without ownership, access, partnership or endorsement claims. No independent property release supplied; not blanket legal clearance.",
+  "adaptations": "Cropped to 900 \u00d7 1200, compressed as WebP; shared natural-colour grade."
 }
 ]
