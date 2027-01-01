@@ -6,7 +6,7 @@ import businessConference from "@/assets/business-conference.webp.asset.json";
 import businessWomen from "@/assets/women-business-discussion.webp.asset.json";
 import womanGolf from "@/assets/woman-golf-swing.webp.asset.json";
 import breakingBread from "@/assets/breaking-bread.webp.asset.json";
-import sharedFruit from "@/assets/shared-fruit.webp.asset.json";
+import kaiseki from "@/assets/japanese-kaiseki.webp.asset.json";
 import pilatesStudio from "@/assets/luxe-pilates-studio.webp.asset.json";
 import golfCourse from "@/assets/coastal-golf-course.webp.asset.json";
 import changiAirport from "@/assets/changi-airport.webp.asset.json";
@@ -126,13 +126,13 @@ const worlds = [
     height: 1600,
   },
   {
-    title: "Shared fruit",
+    title: "Kaiseki",
     kicker: "",
     line: "",
-    image: sharedFruit.url,
-    alt: "Grapes, strawberries and bread on sharing boards beside fine glassware on a marble table",
-    width: 1869,
-    height: 2800,
+    image: kaiseki.url,
+    alt: "Japanese kaiseki appetisers arranged in delicate ceramic bowls and dishes on a warm-toned tray",
+    width: 2800,
+    height: 1867,
   },
   {
     title: "Growth",
@@ -650,7 +650,7 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
-  ...photoPassage("curated-circle-experience", ["Shared culture", "Breaking bread", "Shared fruit", "Shared tradition", "Shared perspectives", "Pilates studio", "Golf", "Golf together"]),
+  ...photoPassage("curated-circle-experience", ["Shared culture", "Breaking bread", "Kaiseki", "Shared tradition", "Shared perspectives", "Pilates studio", "Golf", "Golf together"]),
   ...releaseOne.slice(1).map((feature, i): Scene => ({
     label: feature.kicker,
     place: PLACES.under,
