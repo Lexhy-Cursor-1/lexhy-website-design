@@ -1,5 +1,8 @@
 # Lexhy current work
 
+- [x] Remove repeated hotel photographs from the Curated Circle passage and replace the poor-quality conversation image.
+- [x] Verify the distinct business photographs on phone and desktop.
+
 - [x] Replace Raffles Place with real ancient Prambanan temple photography.
 - [x] Verify the heritage replacement on phone and desktop.
 

@@ -2,7 +2,8 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Check, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
-import galleryPeople from "@/assets/gallery-conversation.webp.asset.json";
+import businessConference from "@/assets/business-conference.webp.asset.json";
+import businessLounge from "@/assets/business-lounge-discussion.webp.asset.json";
 import teaCeremony from "@/assets/shared-tea-ceremony.webp.asset.json";
 import hotelConversation from "@/assets/hotel-conversation.webp.asset.json";
 import engineers from "@/assets/engineering-together.webp.asset.json";
@@ -75,22 +76,13 @@ const worlds = [
     height: 1306,
   },
   {
-    title: "Shared table",
-    kicker: "",
-    line: "",
-    image: hotelConversation.url,
-    alt: "Three professionals reviewing documents in a refined wood-panelled hotel lounge",
-    width: 1600,
-    height: 1067,
-  },
-  {
     title: "Shared culture",
     kicker: "",
     line: "",
-    image: galleryPeople.url,
-    alt: "Two people talking together beside photographs at a gallery",
-    width: 1600,
-    height: 1224,
+    image: businessConference.url,
+    alt: "Four suited professionals in discussion around a table in a refined contemporary meeting space",
+    width: 2800,
+    height: 1575,
   },
   {
     title: "Children",
@@ -114,10 +106,10 @@ const worlds = [
     title: "Shared perspectives",
     kicker: "",
     line: "",
-    image: hotelConversation.url,
-    alt: "Three professionals, including a woman wearing a headscarf, discussing documents in an elegant wood-panelled hotel lounge",
-    width: 1600,
-    height: 1067,
+    image: businessLounge.url,
+    alt: "Two business professionals reviewing a tablet in a warm wood-and-brick lounge",
+    width: 2800,
+    height: 1867,
   },
   {
     title: "Growth",
@@ -602,7 +594,7 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
-  ...photoPassage("curated-circle-experience", ["Shared culture", "Shared tradition", "Shared table", "Shared perspectives"]),
+  ...photoPassage("curated-circle-experience", ["Shared culture", "Shared tradition", "Shared perspectives"]),
   ...releaseOne.slice(1).map((feature, i): Scene => ({
     label: feature.kicker,
     place: PLACES.under,

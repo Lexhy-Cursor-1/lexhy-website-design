@@ -454,6 +454,10 @@
   filter: saturate(0.8) sepia(0.1) brightness(0.98) contrast(1.02);
   object-position: 53% center;
 }
+.voyage [data-run="curated-circle-experience"] img[alt="Four suited professionals in discussion around a table in a refined contemporary meeting space"],
+.voyage [data-run="curated-circle-experience"] img[alt="Two business professionals reviewing a tablet in a warm wood-and-brick lounge"] {
+  filter: saturate(0.8) sepia(0.06) brightness(1) contrast(1.03);
+}
 
 /* Unlabelled editorial scenes: the image, not a category name, leads. */
 .voyage-scene.is-card:has(.voyage-card-quiet) {
