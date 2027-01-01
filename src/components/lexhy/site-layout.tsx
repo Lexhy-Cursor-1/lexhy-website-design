@@ -83,6 +83,30 @@ export function SiteFooter() {
               <DialogTitle className="more-dialog-title">Photography credits</DialogTitle>
               <DialogDescription>Photograph sources, licences and usage notices.</DialogDescription>
               <section className="member-detail-group">
+                <h3>Work and reflection</h3>
+                <p className="member-detail-note"><a href="https://www.pexels.com/photo/fountain-pen-on-top-of-open-notebook-273015/">Pixabay via Pexels</a>,{" "}
+                  <a href="https://www.pexels.com/license/">Pexels License</a>. Cropped and colour-treated. Illustrative only; no endorsement implied.
+                </p>
+              </section>
+              <section className="member-detail-group">
+                <h3>Solar energy</h3>
+                <p className="member-detail-note"><a href="https://www.pexels.com/photo/close-up-of-solar-panels-18523430/">Budget Bizar via Pexels</a>,{" "}
+                  <a href="https://www.pexels.com/license/">Pexels License</a>. Cropped and colour-treated. Illustrative industry interest, not a Lexhy project or partnership.
+                </p>
+              </section>
+              <section className="member-detail-group">
+                <h3>Travel above the clouds</h3>
+                <p className="member-detail-note"><a href="https://www.pexels.com/photo/view-of-an-airplane-wing-12536160/">Francesco Ungaro via Pexels</a>,{" "}
+                  <a href="https://www.pexels.com/license/">Pexels License</a>. Cropped and colour-treated. Illustrative only; no airline affiliation or travel entitlement implied.
+                </p>
+              </section>
+              <section className="member-detail-group">
+                <h3>Golf details</h3>
+                <p className="member-detail-note"><a href="https://www.pexels.com/photo/close-up-photo-of-golf-ball-5487300/">Jurie Maree via Pexels</a>,{" "}
+                  <a href="https://www.pexels.com/license/">Pexels License</a>. Cropped and colour-treated. Illustrative shared interest, not an organised event or club partnership.
+                </p>
+              </section>
+              <section className="member-detail-group">
                 <h3>North Indian dining</h3>
                 <p className="member-detail-note"><a href="https://www.pexels.com/photo/traditional-indian-thali-with-dal-and-naan-33430559/">Anil Sharma via Pexels</a>,{" "}
                   <a href="https://www.pexels.com/license/">Pexels License</a>. Cropped and colour-treated. Illustrative only; no affiliation or access implied.

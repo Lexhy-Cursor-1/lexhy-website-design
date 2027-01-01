@@ -5,7 +5,10 @@ import { useEffect, useState } from "react";
 import northIndianMeal from "@/assets/north-indian-sharing.webp.asset.json";
 import kaiseki from "@/assets/japanese-kaiseki.webp.asset.json";
 import teaCeremony from "@/assets/tea-ceremony-pots.webp.asset.json";
-import hands from "@/assets/phone-on-desk.webp.asset.json";
+import notebook from "@/assets/notebook-detail.webp.asset.json";
+import solarPanels from "@/assets/solar-panel-detail.webp.asset.json";
+import travel from "@/assets/travel-above-clouds.webp.asset.json";
+import golf from "@/assets/golf-ball-detail.webp.asset.json";
 
 import newZealand from "@/assets/milford-heritage.webp.asset.json";
 import { MoreDialogs } from "../more-dialogs";
@@ -22,6 +25,10 @@ const pillars = [
 ];
 
 const worlds = [
+  { title: "Considered work", kicker: "", line: "", image: notebook.url, alt: "Open notebook and fountain pen in soft natural light", width: 900, height: 1200 },
+  { title: "Solar energy", kicker: "", line: "", image: solarPanels.url, alt: "Unbranded solar panels with precise blue geometric cells", width: 900, height: 1200 },
+  { title: "Across borders", kicker: "", line: "", image: travel.url, alt: "Unbranded aircraft wing above clouds in a deep blue sky", width: 900, height: 1200 },
+  { title: "Golf", kicker: "", line: "", image: golf.url, alt: "Unbranded golf ball on a wooden tee against a dark background", width: 900, height: 1200 },
   {
     title: "Shared tradition",
     kicker: "",
@@ -215,6 +222,7 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
+  ...photoPassage("judgement-context", ["Considered work"]),
   ...pillars.map(({ title, line, place }, i): Scene => ({
     label: title,
     place: title === "Curation" ? {
@@ -343,13 +351,14 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
-  ...photoPassage("curated-circle-experience", ["North Indian dining", "Kaiseki", "Shared tradition"]),
+  ...photoPassage("curated-circle-experience", ["North Indian dining", "Kaiseki", "Shared tradition", "Golf"]),
   ...releaseOne.slice(1).map((feature): Scene => ({
     label: feature.kicker,
     place: PLACES.away,
     className: "scene-centre",
     content: <Statement kicker={feature.kicker} title={feature.title}><p className="voyage-line">{feature.line}</p></Statement>,
   })),
+  ...photoPassage("industry-interest", ["Solar energy"]),
   {
     label: "Membership",
     place: PLACES.aside,
@@ -445,7 +454,7 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
-  ...photoPassage("apac-destinations", ["New Zealand"]),
+  ...photoPassage("apac-destinations", ["Across borders", "New Zealand"]),
   {
     label: "Release 2",
     place: PLACES.away,

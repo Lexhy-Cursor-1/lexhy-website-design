@@ -468,5 +468,41 @@
     "licence": "Pexels License — https://www.pexels.com/license/ — free royalty-free commercial website use and modification; no restaurant affiliation or dining entitlement implied.",
     "photographer": "Anil Sharma",
     "note": "Illustrative North Indian sharing spread, not an advertised set meal for two."
-  }
+  },
+{
+  "pointer": "src/assets/notebook-detail.webp.asset.json",
+  "current_url": "/__l5e/assets-v1/b816f976-feb0-4bbd-bb5d-792ea45d98bf/notebook-detail.webp",
+  "original_source": "https://www.pexels.com/photo/fountain-pen-on-top-of-open-notebook-273015/",
+  "photographer": "Pixabay",
+  "licence": "Pexels License — https://www.pexels.com/license/ — free commercial website use and modification.",
+  "screening": "Source page and Pexels commercial-use licence checked 1 January 2027. Downloaded photograph visually inspected: no identifiable people, visible logos, named venue, event or artwork. Object/nature detail used illustratively, without endorsement. Not a blanket legal-clearance guarantee.",
+  "adaptation": "Cropped to 900 × 1200, WebP compressed and shared warm muted colour treatment applied."
+},
+{
+  "pointer": "src/assets/solar-panel-detail.webp.asset.json",
+  "current_url": "/__l5e/assets-v1/aa007af8-c5ca-44b5-b80a-e9d8f59f3342/solar-panel-detail.webp",
+  "original_source": "https://www.pexels.com/photo/close-up-of-solar-panels-18523430/",
+  "photographer": "Budget Bizar",
+  "licence": "Pexels License — https://www.pexels.com/license/ — free commercial website use and modification.",
+  "screening": "Source page and Pexels commercial-use licence checked 1 January 2027. Downloaded photograph visually inspected: no identifiable people, visible logos, named venue, event or artwork. Object/nature detail used illustratively, without endorsement. Not a blanket legal-clearance guarantee.",
+  "adaptation": "Cropped to 900 × 1200, WebP compressed and shared warm muted colour treatment applied."
+},
+{
+  "pointer": "src/assets/travel-above-clouds.webp.asset.json",
+  "current_url": "/__l5e/assets-v1/4f9cdc08-9cdc-45eb-a310-e82b367b74be/travel-above-clouds.webp",
+  "original_source": "https://www.pexels.com/photo/view-of-an-airplane-wing-12536160/",
+  "photographer": "Francesco Ungaro",
+  "licence": "Pexels License — https://www.pexels.com/license/ — free commercial website use and modification.",
+  "screening": "Source page and Pexels commercial-use licence checked 1 January 2027. Downloaded photograph visually inspected: no identifiable people, visible logos, named venue, event or artwork. Object/nature detail used illustratively, without endorsement. Not a blanket legal-clearance guarantee.",
+  "adaptation": "Cropped to 900 × 1200, WebP compressed and shared warm muted colour treatment applied."
+},
+{
+  "pointer": "src/assets/golf-ball-detail.webp.asset.json",
+  "current_url": "/__l5e/assets-v1/b7300005-3b26-4e93-8968-d03dfeaeb5fe/golf-ball-detail.webp",
+  "original_source": "https://www.pexels.com/photo/close-up-photo-of-golf-ball-5487300/",
+  "photographer": "Jurie Maree",
+  "licence": "Pexels License — https://www.pexels.com/license/ — free commercial website use and modification.",
+  "screening": "Source page and Pexels commercial-use licence checked 1 January 2027. Downloaded photograph visually inspected: no identifiable people, visible logos, named venue, event or artwork. Object/nature detail used illustratively, without endorsement. Not a blanket legal-clearance guarantee.",
+  "adaptation": "Cropped to 900 × 1200, WebP compressed and shared warm muted colour treatment applied."
+}
 ]
