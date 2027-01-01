@@ -1,5 +1,7 @@
 # Lexhy current work
 
+- [x] Remove photos with unclear separate-use permissions across all journeys; retain feature text and update credits; verified phone and desktop. Four low-risk, documented Pexels food/teaware/natural-landscape photos remain; no claim of blanket legal clearance.
+
 - [x] Trim 17 less relevant photographs (50 → 33 on home); verify key features, nearby-only image loading and consistent frames on phone and desktop.
 
 - [x] Replace the hands-breaking-bread photograph with a royalty-free North Indian sharing spread in ornate brass tableware; verify matching frames and colour on phone and desktop.
@@ -8,7 +10,7 @@
 
 - [x] Add medical cold-chain photography to the industry passage and verify it on phone and desktop.
 
-- [ ] Replace Singapore F1 racing-car photograph with spectators in a luxury private viewing area; racing-car image omitted from the streamlined journey; a hospitality replacement still awaits a suitable commercially licensed photograph from the owner.
+- [x] Omit Singapore F1 photographs; no replacement under the owner’s permission-first removal rule.
 
 - [x] Add and verify data centre, solar energy, hospitality and infrastructure photographs in the private-market passage.
 

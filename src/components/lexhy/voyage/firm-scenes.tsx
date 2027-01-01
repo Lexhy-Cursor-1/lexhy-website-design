@@ -1,11 +1,8 @@
 // The law firm page as a journey.
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import library from "@/assets/seoul-library.webp.asset.json";
-import singapore from "@/assets/singapore-marina-bay-night.webp.asset.json";
-import laptop from "@/assets/laptop-by-window.webp.asset.json";
 import type { Scene } from "./journey";
-import { Index, PictureCard, Statement } from "./parts";
+import { Index, Statement } from "./parts";
 import { PLACES } from "./timeline";
 
 const pillars = [
@@ -13,28 +10,16 @@ const pillars = [
     title: "Selected",
     kicker: "Selected practitioners",
     line: "Experienced firms, admitted against defined standards. By invitation only.",
-    image: library.url,
-    alt: "Towering book-filled shelves beneath the glass roof of Starfield Library in Seoul",
-    width: 2400,
-    height: 3607,
   },
   {
     title: "Reach",
     kicker: "Cross-border reach",
     line: "Work with carefully selected counsel on cross-border matters.",
-    image: singapore.url,
-    alt: "Singapore’s Marina Bay skyline lit at night",
-    width: 1400,
-    height: 787,
   },
   {
     title: "Continuity",
     kicker: "Shared continuity",
     line: "Keep relevant context across matters, subject to permissions and professional duties.",
-    image: laptop.url,
-    alt: "An open laptop on a wooden table by a window",
-    width: 1067,
-    height: 1600,
   },
 ];
 
@@ -66,11 +51,11 @@ export const firmScenes: Scene[] = [
       </Statement>
     ),
   },
-  ...pillars.map((pillar, i): Scene => ({
+  ...pillars.map((pillar): Scene => ({
     label: pillar.kicker,
-    place: PLACES.under,
-    run: "pillars",
-    content: <PictureCard {...pillar} index={i + 1} />,
+    place: PLACES.away,
+    className: "scene-centre",
+    content: <Statement kicker={pillar.kicker} title={pillar.title}><p className="voyage-line">{pillar.line}</p></Statement>,
   })),
   {
     label: "What Lexhy brings",

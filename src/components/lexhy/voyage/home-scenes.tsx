@@ -2,39 +2,12 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Check, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
-import businessConference from "@/assets/business-conference.webp.asset.json";
-import australianOpen from "@/assets/australian-open.webp.asset.json";
-import dataCentre from "@/assets/data-centre.webp.asset.json";
-import solarEnergy from "@/assets/solar-energy.webp.asset.json";
-import hospitality from "@/assets/hospitality.webp.asset.json";
-import portInfrastructure from "@/assets/port-infrastructure.webp.asset.json";
-import medicalColdChain from "@/assets/medical-cold-chain.webp.asset.json";
-import womanGolf from "@/assets/woman-golf-swing.webp.asset.json";
 import northIndianMeal from "@/assets/north-indian-sharing.webp.asset.json";
 import kaiseki from "@/assets/japanese-kaiseki.webp.asset.json";
-import pilatesStudio from "@/assets/luxe-pilates-studio.webp.asset.json";
-import changiAirport from "@/assets/changi-airport.webp.asset.json";
 import teaCeremony from "@/assets/tea-ceremony-pots.webp.asset.json";
-import hotelConversation from "@/assets/hotel-conversation.webp.asset.json";
-import singapore from "@/assets/singapore-marina-bay-night.webp.asset.json";
 import hands from "@/assets/phone-on-desk.webp.asset.json";
-import laptop from "@/assets/laptop-by-window.webp.asset.json";
 
-import baliHome from "@/assets/bali-home-view.webp.asset.json";
-import galleryAtrium from "@/assets/national-gallery-atrium.webp.asset.json";
-import rocket from "@/assets/falcon-launch.webp.asset.json";
-import luxuryCar from "@/assets/luxury-car.webp.asset.json";
-import privateJet from "@/assets/aviation-runway.webp.asset.json";
-import tianjinLibrary from "@/assets/tianjin-library.webp.asset.json";
-import seoulLibrary from "@/assets/seoul-library.webp.asset.json";
-import philanthropy from "@/assets/planting-together.webp.asset.json";
-import borobudur from "@/assets/borobudur-heritage.webp.asset.json";
-import australia from "@/assets/sydney-opera-heritage.webp.asset.json";
 import newZealand from "@/assets/milford-heritage.webp.asset.json";
-import children from "@/assets/children-hands-planting.webp.asset.json";
-import transformation from "@/assets/technical-design-hands.webp.asset.json";
-import climbing from "@/assets/cliff-overhang-climbing.webp.asset.json";
-import marina from "@/assets/superyacht-marina.webp.asset.json";
 import { MoreDialogs } from "../more-dialogs";
 import { FeatureCatalogue, JudgmentDetails } from "../member-details";
 import { PhoneMockup } from "../phone-mockup";
@@ -50,92 +23,6 @@ const pillars = [
 
 const worlds = [
   {
-    title: "Rocket launch", kicker: "", line: "", image: rocket.url,
-    alt: "A rocket ascending through bright exhaust and clouds during launch",
-    width: 1500, height: 2000,
-  },
-  {
-    title: "Luxury car", kicker: "", line: "", image: luxuryCar.url,
-    alt: "A silver luxury saloon parked on an urban street",
-    width: 2800, height: 1752,
-  },
-  {
-    title: "Private jet", kicker: "", line: "", image: privateJet.url,
-    alt: "A private jet on an airport runway with mountains beyond",
-    width: 1800, height: 1200,
-  },
-  {
-    title: "Tianjin library", kicker: "", line: "", image: tianjinLibrary.url,
-    alt: "Sweeping curved bookshelves inside Tianjin Binhai Library in China",
-    width: 2400, height: 3600,
-  },
-  {
-    title: "Seoul library", kicker: "", line: "", image: seoulLibrary.url,
-    alt: "Towering book-filled shelves beneath the glass roof of Starfield Library in Seoul",
-    width: 2400, height: 3607,
-  },
-  {
-    title: "Data centres", kicker: "", line: "", image: dataCentre.url,
-    alt: "Server racks and active equipment inside a modern data centre",
-    width: 2400, height: 1597,
-  },
-  {
-    title: "Solar energy", kicker: "", line: "", image: solarEnergy.url,
-    alt: "An aerial view of a large solar energy farm across a rural landscape",
-    width: 2400, height: 1350,
-  },
-  {
-    title: "Hospitality", kicker: "", line: "", image: hospitality.url,
-    alt: "Warm illuminated architecture and stone columns in a contemporary Tokyo hotel lobby",
-    width: 2400, height: 3600,
-  },
-  {
-    title: "Infrastructure", kicker: "", line: "", image: portInfrastructure.url,
-    alt: "Cargo ships and maritime infrastructure in Singapore harbour",
-    width: 2400, height: 1537,
-  },
-  {
-    title: "Medical cold chain", kicker: "", line: "", image: medicalColdChain.url,
-    alt: "A healthcare worker placing vaccine packages into a medical freezer",
-    width: 2400, height: 2006,
-  },
-  {
-    title: "Bali home",
-    kicker: "",
-    line: "",
-    image: baliHome.url,
-    alt: "A luxury Bali villa with an infinity pool overlooking lush greenery at sunset",
-    width: 2800,
-    height: 1867,
-  },
-  {
-    title: "Gallery atrium",
-    kicker: "",
-    line: "",
-    image: galleryAtrium.url,
-    alt: "The light-filled atrium and glass roof of National Gallery Singapore",
-    width: 2800,
-    height: 1882,
-  },
-  {
-    title: "Shared culture",
-    kicker: "",
-    line: "",
-    image: businessConference.url,
-    alt: "Four suited professionals in discussion around a table in a refined contemporary meeting space",
-    width: 2800,
-    height: 1575,
-  },
-  {
-    title: "Children",
-    kicker: "",
-    line: "",
-    image: children.url,
-    alt: "Close-up of a child’s hands planting seeds in soil, with no face shown",
-    width: 1800,
-    height: 1200,
-  },
-  {
     title: "Shared tradition",
     kicker: "",
     line: "",
@@ -143,15 +30,6 @@ const worlds = [
     alt: "Traditional Chinese clay tea pot and glass tea cups arranged on a woven mat",
     width: 2400,
     height: 3086,
-  },
-  {
-    title: "Australian Open",
-    kicker: "",
-    line: "",
-    image: australianOpen.url,
-    alt: "Australian Open tennis match in a packed Rod Laver Arena in Melbourne",
-    width: 2800,
-    height: 2100,
   },
   {
     title: "North Indian dining",
@@ -172,78 +50,6 @@ const worlds = [
     height: 1867,
   },
   {
-    title: "Pilates studio",
-    kicker: "",
-    line: "",
-    image: pilatesStudio.url,
-    alt: "Wooden Pilates reformers in a warm ivory studio with sculptural columns and concealed lighting",
-    width: 2400,
-    height: 1600,
-  },
-  {
-    title: "Airport",
-    kicker: "",
-    line: "",
-    image: changiAirport.url,
-    alt: "Jewel Changi Airport’s indoor waterfall beneath a geometric glass roof and lush gardens in Singapore",
-    width: 2400,
-    height: 3600,
-  },
-  {
-    title: "Golf together",
-    kicker: "",
-    line: "",
-    image: womanGolf.url,
-    alt: "A woman golfer following through on her swing on a tree-lined green course",
-    width: 2400,
-    height: 3598,
-  },
-  {
-    title: "Business transformation",
-    kicker: "",
-    line: "",
-    image: transformation.url,
-    alt: "Hands developing a detailed technical drawing with a pen on architectural plans",
-    width: 1800,
-    height: 1200,
-  },
-  {
-    title: "Borobudur",
-    kicker: "",
-    line: "",
-    image: borobudur.url,
-    alt: "Ancient stone stupas at Borobudur with misty mountains in Java, Indonesia",
-    width: 1800,
-    height: 1200,
-  },
-  {
-    title: "Philanthropy",
-    kicker: "Philanthropy",
-    line: "Purpose that connects.",
-    image: philanthropy.url,
-    alt: "A group of adults planting a young tree together outdoors",
-    width: 1800,
-    height: 2700,
-  },
-  {
-    title: "Australia",
-    kicker: "",
-    line: "",
-    image: australia.url,
-    alt: "The sculptural shells of Sydney Opera House beside the harbour in Australia",
-    width: 1800,
-    height: 1200,
-  },
-  {
-    title: "Yacht marina",
-    kicker: "",
-    line: "",
-    image: marina.url,
-    alt: "A large dark-hulled superyacht with white decks moored beside a marina quay",
-    width: 1600,
-    height: 1067,
-  },
-  {
     title: "New Zealand",
     kicker: "",
     line: "",
@@ -251,15 +57,6 @@ const worlds = [
     alt: "Forested cliffs and still waters at Milford Sound in Te Wahipounamu, New Zealand",
     width: 1800,
     height: 1200,
-  },
-  {
-    title: "Cliff climbing",
-    kicker: "",
-    line: "",
-    image: climbing.url,
-    alt: "A climber gripping an overhanging rock face above a mountain valley",
-    width: 1800,
-    height: 1233,
   },
 ];
 
@@ -280,46 +77,26 @@ const releaseOne = [
     title: "Circles",
     kicker: "Curated Circles",
     line: "Curated Circle networking events and member discovery swipes. Invitation-only.",
-    image: hotelConversation.url,
-    alt: "Three professionals reviewing documents in a refined wood-panelled hotel lounge",
-    width: 1600,
-    height: 1067,
   },
   {
     title: "Nearby",
     kicker: "Members near me",
     line: "Opt-in geolocation to find nearby members. You control location sharing.",
-    image: singapore.url,
-    alt: "Singapore’s Marina Bay skyline lit at night",
-    width: 1400,
-    height: 787,
   },
   {
     title: "Ask Lexhy",
     kicker: "Private AI",
     line: "Human expertise supported by AI-enabled operations. Private Lexhy AI, hosted in Singapore.",
-    image: hands.url,
-    alt: "A hand on a phone resting on a laptop at a wooden desk",
-    width: 1400,
-    height: 933,
   },
   {
     title: "Lawyer calls",
     kicker: "Release 1 · Top lawyers on demand",
     line: "Access top lawyers on demand through Lexhy network firms. Free 30-minute scoping calls on Microsoft Teams, subject to firm availability.",
-    image: laptop.url,
-    alt: "An open laptop on a wooden table by a window",
-    width: 1067,
-    height: 1600,
   },
   {
     title: "Matching",
     kicker: "AI firm matching",
     line: "Match with a Lexhy network firm by topic and country.",
-    image: tianjinLibrary.url,
-    alt: "Sweeping curved bookshelves inside Tianjin Binhai Library in China",
-    width: 2400,
-    height: 3600,
   },
 ];
 
@@ -425,7 +202,6 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
-  ...photoPassage("network-currency-luxury", ["Philanthropy", "Bali home", "Gallery atrium", "Yacht marina"]),
   {
     label: "Your judgement",
     place: PLACES.away,
@@ -439,7 +215,6 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
-  ...photoPassage("judgement-apac", ["Rocket launch", "Luxury car", "Private jet", "Tianjin library", "Seoul library"]),
   ...pillars.map(({ title, line, place }, i): Scene => ({
     label: title,
     place: title === "Curation" ? {
@@ -474,7 +249,6 @@ export const homeScenes: Scene[] = [
       </>
     ),
   })),
-  ...photoPassage("performance-growth", ["Children"]),
   {
     label: "Local time",
     place: PLACES.under,
@@ -503,8 +277,6 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
-  ...photoPassage("judgement-craft", ["Business transformation"]),
-  ...photoPassage("airport-connections", ["Airport"]),
   {
     label: "Nearby",
     hold: 1,
@@ -554,11 +326,11 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
-  ...releaseOne.slice(0, 1).map((feature, i): Scene => ({
+  ...releaseOne.slice(0, 1).map((feature): Scene => ({
     label: feature.kicker,
-    place: PLACES.under,
-    run: "release",
-    content: <PictureCard {...feature} index={i + 1} />,
+    place: PLACES.away,
+    className: "scene-centre",
+    content: <Statement kicker={feature.kicker} title={feature.title}><p className="voyage-line">{feature.line}</p></Statement>,
   })),
   {
     label: "A closer circle",
@@ -571,12 +343,12 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
-  ...photoPassage("curated-circle-experience", ["Shared culture", "North Indian dining", "Kaiseki", "Shared tradition", "Australian Open", "Pilates studio", "Golf together"]),
-  ...releaseOne.slice(1).map((feature, i): Scene => ({
+  ...photoPassage("curated-circle-experience", ["North Indian dining", "Kaiseki", "Shared tradition"]),
+  ...releaseOne.slice(1).map((feature): Scene => ({
     label: feature.kicker,
-    place: PLACES.under,
-    run: "release",
-    content: <PictureCard {...feature} index={i + 2} />,
+    place: PLACES.away,
+    className: "scene-centre",
+    content: <Statement kicker={feature.kicker} title={feature.title}><p className="voyage-line">{feature.line}</p></Statement>,
   })),
   {
     label: "Membership",
@@ -636,7 +408,6 @@ export const homeScenes: Scene[] = [
       </article>
     ),
   })),
-  ...photoPassage("network-as-capital-opportunity", ["Data centres", "Solar energy", "Hospitality", "Infrastructure", "Medical cold chain"]),
   {
     label: "For law firms",
     place: PLACES.beside,
@@ -674,8 +445,7 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
-  ...photoPassage("apac-destinations", ["Borobudur", "Australia", "New Zealand"]),
-  ...photoPassage("release-two-pursuits", ["Cliff climbing"]),
+  ...photoPassage("apac-destinations", ["New Zealand"]),
   {
     label: "Release 2",
     place: PLACES.away,

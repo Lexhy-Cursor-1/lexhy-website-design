@@ -83,33 +83,28 @@ export function SiteFooter() {
               <DialogTitle className="more-dialog-title">Photography credits</DialogTitle>
               <DialogDescription>Photograph sources, licences and usage notices.</DialogDescription>
               <section className="member-detail-group">
-                <h3>Tianjin Binhai Library</h3>
-                <p className="member-detail-note">
-                  <a href="https://www.pexels.com/photo/futuristic-library-architecture-with-curved-shelves-39613289/">mingche lee via Pexels</a>,{" "}
-                  <a href="https://www.pexels.com/license/">Pexels License</a>. No library affiliation, endorsement or access implied.
+                <h3>North Indian dining</h3>
+                <p className="member-detail-note"><a href="https://www.pexels.com/photo/traditional-indian-thali-with-dal-and-naan-33430559/">Anil Sharma via Pexels</a>,{" "}
+                  <a href="https://www.pexels.com/license/">Pexels License</a>. Cropped and colour-treated. Illustrative only; no affiliation or access implied.
                 </p>
               </section>
               <section className="member-detail-group">
-                <h3>Starfield Library, Seoul</h3>
-                <p className="member-detail-note">
-                  <a href="https://www.pexels.com/photo/starfield-library-in-seoul-19223746/">Ben Cheung via Pexels</a>,{" "}
-                  <a href="https://www.pexels.com/license/">Pexels License</a>. No library affiliation, endorsement or access implied.
+                <h3>Japanese kaiseki</h3>
+                <p className="member-detail-note"><a href="https://www.pexels.com/photo/traditional-japanese-kaiseki-cuisine-in-chiba-32027904/">Gu Ko via Pexels</a>,{" "}
+                  <a href="https://www.pexels.com/license/">Pexels License</a>. Cropped and colour-treated. Illustrative only; no affiliation or access implied.
                 </p>
               </section>
               <section className="member-detail-group">
-                <h3>National Gallery Singapore</h3>
-                <p className="member-detail-note"><a href="https://www.pexels.com/photo/national-gallery-singapore-neoclassical-architecture-37730427/">Kee Mee via Pexels</a>,{" "}
-            <a href="https://www.pexels.com/license/">Pexels License</a>. No gallery affiliation or endorsement implied.</p>
+                <h3>Tea ceremony details</h3>
+                <p className="member-detail-note"><a href="https://www.pexels.com/photo/traditional-chinese-tea-ceremony-setup-37411382/">Li Chunyu via Pexels</a>,{" "}
+                  <a href="https://www.pexels.com/license/">Pexels License</a>. Cropped and colour-treated. Illustrative only; no affiliation or access implied.
+                </p>
               </section>
               <section className="member-detail-group">
-                <h3>Singapore Grand Prix</h3>
-                <p className="member-detail-note"><a href="https://www.pexels.com/photo/formula-1-race-car-on-singapore-track-41005154/">Max Zhang via Pexels</a>,{" "}
-            <a href="https://www.pexels.com/license/">Pexels License</a>. No affiliation with Formula 1, teams or sponsors. No event access implied.</p>
-              </section>
-              <section className="member-detail-group">
-                <h3>Australian Open</h3>
-                <p className="member-detail-note"><a href="https://commons.wikimedia.org/wiki/File:Rod_Laver_Arena_Melbourne_Park_Australian_Open_2023_quarter_final.jpg">Gracchus250 via Wikimedia Commons</a>,{" "}
-            <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Resized and colour-treated; adapted photograph under the same licence. No tournament affiliation, player endorsement or event access implied.</p>
+                <h3>Milford Sound</h3>
+                <p className="member-detail-note"><a href="https://www.pexels.com/photo/stunning-milford-sound-landscape-in-new-zealand-38127742/">Tom Macret via Pexels</a>,{" "}
+                  <a href="https://www.pexels.com/license/">Pexels License</a>. Cropped and colour-treated. Illustrative only; no affiliation or access implied.
+                </p>
               </section>
             </DialogContent>
           </Dialog>
