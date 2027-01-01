@@ -5,16 +5,13 @@ import type { Pose } from "./timeline";
 import { LOGO_DESIGNS, SLICE_COUNT, doorSliceAt, sliceAt, sliceLayout } from "./logo-slices";
 
 const STAGE = 0x0f231d;
-const BRASS = 0xd9bb7e;
 const IVORY = 0xf4ecda;
 const WATER = 0x0d241b;
 const FLOOR = -2.15;
 
-export type ScreenPoint = { x: number; y: number };
-
 export type NetworkScene = {
   resize: (width: number, height: number) => void;
-  render: (pose: Pose, time: number, dragYaw: number, dragPitch: number) => ScreenPoint[];
+  render: (pose: Pose, time: number, dragYaw: number, dragPitch: number) => void;
   dispose: () => void;
 };
 
@@ -81,15 +78,12 @@ export function createNetworkScene(canvas: HTMLCanvasElement): NetworkScene {
   pool.position.set(0, 5, 1.5);
   scene.add(key, front, rim, pool, pool.target);
 
-  const brass = new THREE.MeshStandardMaterial({ color: BRASS, metalness: 0.65, roughness: 0.5 });
   const logoFace = new THREE.MeshStandardMaterial({ color: IVORY, metalness: 0, roughness: 0.84 });
   const logoEdge = new THREE.MeshStandardMaterial({ color: 0x243a34, metalness: 0.25, roughness: 0.65 });
-  const ivory = new THREE.MeshStandardMaterial({ color: IVORY, metalness: 0.25, roughness: 0.4 });
 
   const network = new THREE.Group();
   const emblem = new THREE.Group();
-  const cloud = new THREE.Group();
-  network.add(emblem, cloud);
+  network.add(emblem);
   scene.add(network);
 
   // The Lexhy silhouette is itself the threshold: no separate decorative frame.
@@ -117,33 +111,7 @@ export function createNetworkScene(canvas: HTMLCanvasElement): NetworkScene {
     slices.push(mesh);
   }
 
-  // Key nodes: curated members, nearby, legal and tax minds, sovereign AI.
-  const keyPositions = [
-    new THREE.Vector3(-1.85, 0.9, 0.35),
-    new THREE.Vector3(1.8, 1.05, -0.35),
-    new THREE.Vector3(1.75, -0.85, 0.55),
-    new THREE.Vector3(-1.75, -0.9, -0.35),
-  ];
-  const haloGeometry = new THREE.TorusGeometry(0.25, 0.009, 8, 48);
-  const nodeGeometry = new THREE.SphereGeometry(0.085, 24, 12);
-  const halos: THREE.Mesh[] = [];
-  const nodes: THREE.Mesh[] = [];
-  keyPositions.forEach((position) => {
-    const node = new THREE.Mesh(nodeGeometry, ivory);
-    node.position.copy(position);
-    node.castShadow = true;
-    const halo = new THREE.Mesh(haloGeometry, new THREE.MeshBasicMaterial({ color: IVORY, transparent: true, opacity: 0.22 }));
-    halo.position.copy(position);
-    const control = position.clone().multiplyScalar(0.5);
-    control.z -= 0.9;
-    const curve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(0, 0, -0.25), control, position);
-    const link = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, 0.009, 6), brass);
-    cloud.add(node, halo, link);
-    nodes.push(node);
-    halos.push(halo);
-  });
-
-  // Still water with slow ripples.
+  // Plain ground beneath the clean Lexhy mark.
   const waterMaterial = new THREE.MeshStandardMaterial({
     color: WATER,
     roughness: 0.75,
@@ -155,29 +123,14 @@ export function createNetworkScene(canvas: HTMLCanvasElement): NetworkScene {
   water.position.y = FLOOR;
   water.receiveShadow = true;
   scene.add(water);
-  const ringGeometry = new THREE.RingGeometry(0.992, 1, 128);
-  ringGeometry.rotateX(-Math.PI / 2);
-  const ripples = Array.from({ length: 6 }, (_, i) => {
-    const material = new THREE.MeshBasicMaterial({ color: IVORY, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 - i, polygonOffsetUnits: -1 - i });
-    const ring = new THREE.Mesh(ringGeometry, material);
-    ring.position.y = FLOOR + 0.01;
-    scene.add(ring);
-    return { ring, material };
-  });
-
-  const size = { width: 1, height: 1 };
-  const parentRotation = new THREE.Quaternion();
-  const projected = new THREE.Vector3();
 
   return {
     resize(width, height) {
-      size.width = width;
-      size.height = height;
       renderer.setSize(width, height, false);
       camera.aspect = width / Math.max(1, height);
       camera.updateProjectionMatrix();
     },
-    render(pose, time, dragYaw, dragPitch) {
+    render(pose, _time, dragYaw, dragPitch) {
       camera.position.set(0, pose.camY, 8.5);
       camera.lookAt(0, -0.15, 0);
       network.position.set(pose.x, pose.y, 0);
@@ -198,40 +151,13 @@ export function createNetworkScene(canvas: HTMLCanvasElement): NetworkScene {
       canvas.dataset["logoDesign"] = LOGO_DESIGNS[Math.round(pose.assembly)] ?? "mark";
       canvas.dataset["logoSlices"] = String(slices.length);
       canvas.dataset["doorOpening"] = (pose.assembly === 0 && pose.connections === 0 ? pose.gate : 0).toFixed(3);
-      cloud.visible = pose.connections > 0.01;
-      canvas.dataset["connectionsVisible"] = String(cloud.visible);
-      cloud.rotation.set(pose.pitch + dragPitch * 0.6, pose.yaw + dragYaw * 0.7, 0);
+      canvas.dataset["connectionsVisible"] = "false";
       pool.position.x = pose.x;
       pool.target.position.set(pose.x, FLOOR, 0);
 
       waterMaterial.opacity = pose.ground;
       water.visible = pose.ground > 0.01;
-      ripples.forEach(({ ring, material }, i) => {
-        const phase = (time * 0.035 + i / ripples.length) % 1;
-        ring.position.x = pose.x;
-        ring.scale.setScalar((0.8 + phase * 6) * Math.max(0.6, pose.s));
-        material.opacity = 0.17 * Math.sin(phase * Math.PI) * pose.ground;
-        ring.visible = water.visible;
-      });
-
-      cloud.updateWorldMatrix(true, false);
-      cloud.getWorldQuaternion(parentRotation).invert().multiply(camera.quaternion);
-      halos.forEach((halo, i) => {
-        const active = pose.focus === 4 || pose.focus === i;
-        halo.quaternion.copy(parentRotation);
-        halo.scale.setScalar(active ? 1.25 : 0.8);
-        (nodes[i] as THREE.Mesh).scale.setScalar(active ? 1.3 : 1);
-      });
-
       renderer.render(scene, camera);
-
-      return nodes.map((node) => {
-        node.getWorldPosition(projected).project(camera);
-        return {
-          x: ((projected.x + 1) / 2) * size.width,
-          y: ((1 - projected.y) / 2) * size.height,
-        };
-      });
     },
     dispose() {
       scene.traverse((object) => {

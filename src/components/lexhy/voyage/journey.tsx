@@ -35,8 +35,6 @@ export type Scene = {
  * cannot hold every full-size photograph of a long journey in memory at once. */
 const PHOTO_REACH = 2;
 
-const nodeNames = ["Curated members", "Nearby connections", "Legal & tax minds", "Sovereign AI"];
-
 /** A pinned full-screen stage: scrolling travels through the scenes. */
 export function Journey({ scenes, label }: { scenes: Scene[]; label: string }) {
   const root = useRef<HTMLElement>(null);
@@ -80,7 +78,6 @@ export function Journey({ scenes, label }: { scenes: Scene[]; label: string }) {
     const all = <T extends HTMLElement>(selector: string) =>
       Array.from(view.querySelectorAll<T>(selector));
     const blocks = all<HTMLElement>("[data-scene]");
-    const labels = all<HTMLElement>("[data-node]");
     const sheets = all<HTMLElement>("[data-paper]");
     const photos = all<HTMLElement>("[data-photo]");
     const fits = all<HTMLElement>("[data-fit]");
@@ -226,17 +223,7 @@ export function Journey({ scenes, label }: { scenes: Scene[]; label: string }) {
       surface.style.clipPath = `inset(${networkTop.toFixed(1)}px 0 0)`;
 
       if (!network) return;
-      const points = network.render(pose, clock, drag.current.yaw, drag.current.pitch);
-      const labelled = still ? 1 : pose.labels;
-      points.forEach((point, i) => {
-        const name = labels[i];
-        if (!name) return;
-        const shown = pose.focus === -1 || pose.focus === 4 || pose.focus === i;
-        name.style.opacity = (shown ? labelled : 0).toFixed(3);
-        const half = name.offsetWidth / 2;
-        const x = Math.min(view.clientWidth - half - 8, Math.max(half + 8, point.x));
-        name.style.transform = `translate3d(${(x - half).toFixed(1)}px, ${(point.y + 20).toFixed(1)}px, 0)`;
-      });
+      network.render(pose, clock, drag.current.yaw, drag.current.pitch);
       voyage.dataset["sceneReady"] = "true";
     };
 
@@ -307,7 +294,7 @@ export function Journey({ scenes, label }: { scenes: Scene[]; label: string }) {
       delete voyage.dataset["sceneProgress"];
       delete voyage.dataset["sceneReady"];
       surface.style.removeProperty("clip-path");
-      [...blocks, ...labels, ...sheets, ...photos, ...fits].forEach((element) =>
+      [...blocks, ...sheets, ...photos, ...fits].forEach((element) =>
         element.removeAttribute("style"),
       );
       blocks.forEach((block) => {
@@ -408,13 +395,6 @@ export function Journey({ scenes, label }: { scenes: Scene[]; label: string }) {
         />
         <div className="voyage-fallback" aria-hidden="true">
           <LexhyMark />
-        </div>
-        <div className="voyage-labels" aria-hidden="true">
-          {nodeNames.map((name) => (
-            <span data-node key={name}>
-              {name}
-            </span>
-          ))}
         </div>
 
         <div className="voyage-scenes">
