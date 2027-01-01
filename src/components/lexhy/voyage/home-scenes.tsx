@@ -5,6 +5,10 @@ import { useEffect, useState } from "react";
 import businessConference from "@/assets/business-conference.webp.asset.json";
 import singaporeF1 from "@/assets/singapore-grand-prix.webp.asset.json";
 import australianOpen from "@/assets/australian-open.webp.asset.json";
+import dataCentre from "@/assets/data-centre.webp.asset.json";
+import solarEnergy from "@/assets/solar-energy.webp.asset.json";
+import hospitality from "@/assets/hospitality.webp.asset.json";
+import portInfrastructure from "@/assets/port-infrastructure.webp.asset.json";
 import womanGolf from "@/assets/woman-golf-swing.webp.asset.json";
 import breakingBread from "@/assets/breaking-bread.webp.asset.json";
 import kaiseki from "@/assets/japanese-kaiseki.webp.asset.json";
@@ -58,6 +62,26 @@ const pillars = [
 ];
 
 const worlds = [
+  {
+    title: "Data centres", kicker: "", line: "", image: dataCentre.url,
+    alt: "Server racks and active equipment inside a modern data centre",
+    width: 2400, height: 1597,
+  },
+  {
+    title: "Solar energy", kicker: "", line: "", image: solarEnergy.url,
+    alt: "An aerial view of a large solar energy farm across a rural landscape",
+    width: 2400, height: 1350,
+  },
+  {
+    title: "Hospitality", kicker: "", line: "", image: hospitality.url,
+    alt: "Warm illuminated architecture and stone columns in a contemporary Tokyo hotel lobby",
+    width: 2400, height: 3600,
+  },
+  {
+    title: "Infrastructure", kicker: "", line: "", image: portInfrastructure.url,
+    alt: "Cargo ships and maritime infrastructure in Singapore harbour",
+    width: 2400, height: 1537,
+  },
   {
     title: "Longevity", kicker: "", line: "", image: longevity.url,
     alt: "A senior woman practising tai chi outdoors in traditional clothing",
@@ -760,7 +784,7 @@ export const homeScenes: Scene[] = [
       </article>
     ),
   })),
-  ...photoPassage("network-as-capital-opportunity", ["Private-market setting", "Fine art"]),
+  ...photoPassage("network-as-capital-opportunity", ["Private-market setting", "Data centres", "Solar energy", "Hospitality", "Infrastructure", "Fine art"]),
   {
     label: "For law firms",
     place: PLACES.beside,

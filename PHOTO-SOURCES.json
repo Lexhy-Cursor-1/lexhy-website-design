@@ -369,5 +369,33 @@
   "original_source": "https://commons.wikimedia.org/wiki/File:Rod_Laver_Arena_Melbourne_Park_Australian_Open_2023_quarter_final.jpg",
   "licence": "CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/ — commercial reuse with attribution and share-alike. Adapted photograph released under CC BY-SA 4.0.",
   "source_record": "Gracchus250 | Australian Open 2023 quarter-final at Rod Laver Arena, Melbourne | Resized, WebP encoded and colour-treated. Footer attribution. No tournament affiliation, player endorsement or event-access entitlement. Separate event/property/trademark rights not independently verified."
+},
+{
+  "pointer": "src/assets/data-centre.webp.asset.json",
+  "current_url": "/__l5e/assets-v1/2138a2e7-f5e4-413a-a856-1004eb75b3dc/data-centre.webp",
+  "original_source": "https://www.pexels.com/photo/data-center-server-racks-with-active-equipment-37730212/",
+  "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification; no endorsement implied. Separate property and trademark rights not independently verified.",
+  "source_record": "panumas nikhomkhai | Real industry photograph, resized and WebP encoded; shared colour treatment. Illustrative only, no project access or partnership implied."
+},
+{
+  "pointer": "src/assets/solar-energy.webp.asset.json",
+  "current_url": "/__l5e/assets-v1/4beea00c-7065-467c-a33c-c24e86c280d1/solar-energy.webp",
+  "original_source": "https://www.pexels.com/photo/aerial-view-of-a-solar-farm-16659262/",
+  "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification; no endorsement implied. Separate property and trademark rights not independently verified.",
+  "source_record": "Anonim Zero | Real industry photograph, resized and WebP encoded; shared colour treatment. Illustrative only, no project access or partnership implied."
+},
+{
+  "pointer": "src/assets/hospitality.webp.asset.json",
+  "current_url": "/__l5e/assets-v1/afa29503-a8f8-4b46-8f3f-d76b1005080f/hospitality.webp",
+  "original_source": "https://www.pexels.com/photo/modern-architectural-design-of-tokyo-hotel-lobby-29870239/",
+  "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification; no endorsement implied. Separate property and trademark rights not independently verified.",
+  "source_record": "Szymon Shields | Real industry photograph, resized and WebP encoded; shared colour treatment. Illustrative only, no project access or partnership implied."
+},
+{
+  "pointer": "src/assets/port-infrastructure.webp.asset.json",
+  "current_url": "/__l5e/assets-v1/d4a3ee1e-530d-4520-9d58-f6cfd0e0d84b/port-infrastructure.webp",
+  "original_source": "https://www.pexels.com/photo/vibrant-maritime-scene-in-singapore-s-grand-harbour-37421841/",
+  "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification; no endorsement implied. Separate property and trademark rights not independently verified.",
+  "source_record": "Morten H. Hansen | Real industry photograph, resized and WebP encoded; shared colour treatment. Illustrative only, no project access or partnership implied."
 }
 ]

@@ -1,5 +1,7 @@
 # Lexhy current work
 
+- [x] Add and verify data centre, solar energy, hospitality and infrastructure photographs in the private-market passage.
+
 - [x] Show the Lexhy mark opening as two complete door leaves on the first screen, and verify scrolling.
 
 - [x] Remove the opening Explore button and keep finger swipes dedicated to scrolling.
