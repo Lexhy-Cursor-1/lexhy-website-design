@@ -14,7 +14,7 @@ import songkran from "@/assets/songkran-water-blessing.webp.asset.json";
 import pilatesStudio from "@/assets/luxe-pilates-studio.webp.asset.json";
 import golfCourse from "@/assets/coastal-golf-course.webp.asset.json";
 import changiAirport from "@/assets/changi-airport.webp.asset.json";
-import teaCeremony from "@/assets/shared-tea-ceremony.webp.asset.json";
+import teaCeremony from "@/assets/tea-ceremony-pots.webp.asset.json";
 import hotelConversation from "@/assets/hotel-conversation.webp.asset.json";
 import engineers from "@/assets/engineering-together.webp.asset.json";
 import singapore from "@/assets/singapore-marina-bay-night.webp.asset.json";
@@ -127,9 +127,9 @@ const worlds = [
     kicker: "",
     line: "",
     image: teaCeremony.url,
-    alt: "Two women in kimono sharing a Japanese tea ceremony beside a painted folding screen",
-    width: 1600,
-    height: 1068,
+    alt: "Traditional Chinese clay tea pot and glass tea cups arranged on a woven mat",
+    width: 2400,
+    height: 3086,
   },
   {
     title: "Shared perspectives",
