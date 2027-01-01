@@ -428,11 +428,6 @@ const opening: Scene = {
       <div className="voyage-statement" data-fit>
         <h1>Invite only.</h1>
         <p className="voyage-line">A meeting of minds.</p>
-        <div className="voyage-actions">
-          <Link to="/" hash="release-1" className="voyage-button">
-            Explore the circle <ArrowRight size={15} />
-          </Link>
-        </div>
       </div>
   ),
 };

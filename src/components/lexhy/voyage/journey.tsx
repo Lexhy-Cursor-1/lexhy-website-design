@@ -314,6 +314,8 @@ export function Journey({ scenes, label }: { scenes: Scene[]; label: string }) {
   }, [still, scenes, runs, last]);
 
   const startDrag = (event: PointerEvent<HTMLCanvasElement>) => {
+    // Finger gestures belong to native page scrolling, never logo rotation.
+    if (event.pointerType === "touch") return;
     const hold = drag.current;
     hold.active = true;
     hold.lastX = event.clientX;

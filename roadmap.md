@@ -1,5 +1,8 @@
 # Lexhy current work
 
+- [x] Remove the opening Explore button and keep finger swipes dedicated to scrolling.
+- [x] Verify opening-screen swipe and wheel scrolling on phone and desktop.
+
 - [x] Simplify closing scenes to the assembled Lexhy mark and invitation, without nodes, lines or scenery.
 - [x] Remove the oversized repeated footer wordmark and verify phone and desktop endings.
 
