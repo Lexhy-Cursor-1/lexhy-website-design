@@ -83,9 +83,6 @@ export function SiteFooter() {
             National Gallery Singapore photograph: <a href="https://www.pexels.com/photo/national-gallery-singapore-neoclassical-architecture-37730427/">Kee Mee via Pexels</a>,{" "}
             <a href="https://www.pexels.com/license/">Pexels License</a>. No gallery affiliation or endorsement implied.
             <br />
-            Songkran photograph: <a href="https://commons.wikimedia.org/wiki/File:Sprinkle_Water_Onto_Buddha_Statue_(66257361).jpeg">Theerawat Sangprakarn via Wikimedia Commons</a>,{" "}
-            <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Resized and colour-treated. No endorsement implied.
-            <br />
             Singapore Grand Prix photograph: <a href="https://www.pexels.com/photo/formula-1-race-car-on-singapore-track-41005154/">Max Zhang via Pexels</a>,{" "}
             <a href="https://www.pexels.com/license/">Pexels License</a>. No affiliation with Formula 1, teams or sponsors. No event access implied.
             <br />

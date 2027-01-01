@@ -13,9 +13,7 @@ import womanGolf from "@/assets/woman-golf-swing.webp.asset.json";
 import breakingBread from "@/assets/breaking-bread.webp.asset.json";
 import kaiseki from "@/assets/japanese-kaiseki.webp.asset.json";
 import longevity from "@/assets/longevity-tai-chi.webp.asset.json";
-import lunarNewYear from "@/assets/lunar-new-year-family.webp.asset.json";
 import dimSum from "@/assets/chinese-dim-sum.webp.asset.json";
-import songkran from "@/assets/songkran-water-blessing.webp.asset.json";
 import pilatesStudio from "@/assets/luxe-pilates-studio.webp.asset.json";
 import golfCourse from "@/assets/coastal-golf-course.webp.asset.json";
 import changiAirport from "@/assets/changi-airport.webp.asset.json";
@@ -119,19 +117,9 @@ const worlds = [
     width: 2400, height: 1600,
   },
   {
-    title: "Lunar New Year", kicker: "", line: "", image: lunarNewYear.url,
-    alt: "A grandmother and children preparing dumplings together for Lunar New Year",
-    width: 2400, height: 1600,
-  },
-  {
     title: "Chinese food", kicker: "", line: "", image: dimSum.url,
     alt: "Chinese dim sum in bamboo steamers arranged on a warm wooden dining table",
     width: 2400, height: 1600,
-  },
-  {
-    title: "Songkran", kicker: "", line: "", image: songkran.url,
-    alt: "A flower-filled water bowl and Buddha statue prepared for Songkran water blessings in Thailand",
-    width: 1793, height: 2400,
   },
   {
     title: "Bali home",
@@ -748,7 +736,7 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
-  ...photoPassage("curated-circle-experience", ["Shared culture", "Breaking bread", "Kaiseki", "Chinese food", "Lunar New Year", "Songkran", "Shared tradition", "Singapore Grand Prix", "Australian Open", "Longevity", "Pilates studio", "Golf", "Golf together"]),
+  ...photoPassage("curated-circle-experience", ["Shared culture", "Breaking bread", "Kaiseki", "Chinese food", "Shared tradition", "Singapore Grand Prix", "Australian Open", "Longevity", "Pilates studio", "Golf", "Golf together"]),
   {
     label: "Shared beginnings",
     place: PLACES.away,
