@@ -545,6 +545,7 @@ export const homeScenes: Scene[] = [
   ...photoPassage("judgement-craft", ["Business transformation", "Shared ideas", "Engineering"]),
   {
     label: "Nearby",
+    hold: 1,
     place: PLACES.away,
     tone: "paper",
     className: "scene-nearby",

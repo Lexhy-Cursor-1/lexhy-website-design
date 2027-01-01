@@ -12,6 +12,7 @@ import {
 import { LexhyMark } from "../brand";
 import type { NetworkScene } from "./network-scene";
 import { SceneNear } from "./parts";
+import { scrollTiming } from "./scroll-timing";
 import { buildPoses, clamp01, PLACES, poseAt, smooth, type Placement } from "./timeline";
 
 export type Scene = {
@@ -19,6 +20,8 @@ export type Scene = {
   label: string;
   /** Let editorial photographs speak without visible category captions. */
   hideLabel?: boolean;
+  /** Extra scene-length of scrolling with this screen held fully visible. */
+  hold?: number;
   place: Placement;
   tone?: "paper";
   /** full-screen photograph behind this scene */
@@ -46,6 +49,7 @@ export function Journey({ scenes, label }: { scenes: Scene[]; label: string }) {
   const [near, setNear] = useState(0);
   const still = reduced || !motion;
   const last = scenes.length - 1;
+  const timing = useMemo(() => scrollTiming(scenes.map(scene => scene.hold ?? 0)), [scenes]);
 
   const { runs, papers } = useMemo(() => {
     const runs: Record<string, [number, number]> = {};
@@ -106,7 +110,7 @@ export function Journey({ scenes, label }: { scenes: Scene[]; label: string }) {
     const readScroll = () => {
       const bounds = voyage.getBoundingClientRect();
       const travel = Math.max(1, bounds.height - view.clientHeight);
-      target = still ? 0 : clamp01(-bounds.top / travel) * last;
+      target = still ? 0 : timing.positionAt(clamp01(-bounds.top / travel) * timing.steps);
       if (still || bounds.bottom < 90) tone["voyageTone"] = "past";
       else if (tone["voyageTone"] === "past") delete tone["voyageTone"];
     };
@@ -313,7 +317,7 @@ export function Journey({ scenes, label }: { scenes: Scene[]; label: string }) {
       });
       delete view.dataset["tone"];
     };
-  }, [still, scenes, runs, last]);
+  }, [still, scenes, runs, last, timing]);
 
   const startDrag = (event: PointerEvent<HTMLCanvasElement>) => {
     // Finger gestures belong to native page scrolling, never logo rotation.
@@ -345,7 +349,7 @@ export function Journey({ scenes, label }: { scenes: Scene[]; label: string }) {
     const view = stage.current;
     if (still || !voyage || !view || !event.target.matches(":focus-visible")) return;
     const travel = voyage.offsetHeight - view.clientHeight;
-    const top = voyage.offsetTop + (index / Math.max(1, last)) * travel;
+    const top = voyage.offsetTop + ((timing.centres[index] ?? index) / timing.steps) * travel;
     if (Math.abs(window.scrollY - top) > view.clientHeight * 0.4) window.scrollTo({ top });
   };
 
@@ -358,7 +362,7 @@ export function Journey({ scenes, label }: { scenes: Scene[]; label: string }) {
     <section
       ref={root}
       className={still ? "voyage is-still" : "voyage"}
-      style={{ "--steps": last } as CSSProperties}
+      style={{ "--steps": timing.steps } as CSSProperties}
       aria-label={label}
     >
       {!still &&
@@ -368,7 +372,7 @@ export function Journey({ scenes, label }: { scenes: Scene[]; label: string }) {
               key={id}
               id={id}
               className="voyage-anchor"
-              style={{ top: `calc(${i} * var(--per))` }}
+              style={{ top: `calc(${timing.centres[i] ?? i} * var(--per))` }}
             />
           )),
         )}
