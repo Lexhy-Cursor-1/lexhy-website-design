@@ -1258,8 +1258,29 @@ svg {
   font-size: 11px;
   color: var(--muted-foreground);
 }
-.footer-links a:hover {
+.footer-credit-link {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.footer-credit-link:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+.footer-links a:hover,
+.footer-credit-link:hover {
   color: var(--primary);
+}
+.photography-credits {
+  width: min(640px, 94vw);
+}
+.photography-credits a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .footer-bottom {
   display: flex;

@@ -2,6 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { Brand } from "./brand";
+import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -74,20 +75,36 @@ export function SiteFooter() {
           </Link>
           <Link to="/how-it-works">How it works</Link>
           <Link to="/law-firms">For law firms</Link>
+          <Dialog>
+            <DialogTrigger asChild>
+              <button type="button" className="footer-credit-link">Photography credits</button>
+            </DialogTrigger>
+            <DialogContent className="more-dialog member-details photography-credits">
+              <DialogTitle className="more-dialog-title">Photography credits</DialogTitle>
+              <DialogDescription>Photograph sources, licences and usage notices.</DialogDescription>
+              <section className="member-detail-group">
+                <h3>National Gallery Singapore</h3>
+                <p className="member-detail-note"><a href="https://www.pexels.com/photo/national-gallery-singapore-neoclassical-architecture-37730427/">Kee Mee via Pexels</a>,{" "}
+            <a href="https://www.pexels.com/license/">Pexels License</a>. No gallery affiliation or endorsement implied.</p>
+              </section>
+              <section className="member-detail-group">
+                <h3>Singapore Grand Prix</h3>
+                <p className="member-detail-note"><a href="https://www.pexels.com/photo/formula-1-race-car-on-singapore-track-41005154/">Max Zhang via Pexels</a>,{" "}
+            <a href="https://www.pexels.com/license/">Pexels License</a>. No affiliation with Formula 1, teams or sponsors. No event access implied.</p>
+              </section>
+              <section className="member-detail-group">
+                <h3>Australian Open</h3>
+                <p className="member-detail-note"><a href="https://commons.wikimedia.org/wiki/File:Rod_Laver_Arena_Melbourne_Park_Australian_Open_2023_quarter_final.jpg">Gracchus250 via Wikimedia Commons</a>,{" "}
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Resized and colour-treated; adapted photograph under the same licence. No tournament affiliation, player endorsement or event access implied.</p>
+              </section>
+            </DialogContent>
+          </Dialog>
         </div>
         <div className="footer-bottom">
           <p>
             LEXHY is a technology company, not a law firm. General legal and market information
             only, not legal advice.
-            <br />
-            National Gallery Singapore photograph: <a href="https://www.pexels.com/photo/national-gallery-singapore-neoclassical-architecture-37730427/">Kee Mee via Pexels</a>,{" "}
-            <a href="https://www.pexels.com/license/">Pexels License</a>. No gallery affiliation or endorsement implied.
-            <br />
-            Singapore Grand Prix photograph: <a href="https://www.pexels.com/photo/formula-1-race-car-on-singapore-track-41005154/">Max Zhang via Pexels</a>,{" "}
-            <a href="https://www.pexels.com/license/">Pexels License</a>. No affiliation with Formula 1, teams or sponsors. No event access implied.
-            <br />
-            Australian Open photograph: <a href="https://commons.wikimedia.org/wiki/File:Rod_Laver_Arena_Melbourne_Park_Australian_Open_2023_quarter_final.jpg">Gracchus250 via Wikimedia Commons</a>,{" "}
-            <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Resized and colour-treated; adapted photograph under the same licence. No tournament affiliation, player endorsement or event access implied.
+
           </p>
           <span>© {new Date().getFullYear()} LEXHY</span>
         </div>
