@@ -1,8 +1,49 @@
 // Building blocks shared by the scroll journeys.
-import { createContext, useContext, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, type ReactNode } from "react";
 
 /** Whether the scene holding a photograph is close enough to the screen to load it. */
 export const SceneNear = createContext(true);
+
+/** Counts only while its scene is current; the journey's pause shows the final value. */
+export function CountUp({ value, prefix = "", suffix = "", decimals = 0 }: { value: number; prefix?: string; suffix?: string; decimals?: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const final = `${prefix}${value.toFixed(decimals)}${suffix}`;
+  useEffect(() => {
+    const element = ref.current;
+    const scene = element?.closest("[data-scene]");
+    const journey = element?.closest(".voyage");
+    if (!element || !scene || !journey) return;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let started = false;
+    const update = () => {
+      if (preference.matches || journey.classList.contains("is-still")) {
+        cancelAnimationFrame(frame);
+        element.textContent = final;
+        element.dataset["countState"] = "complete";
+        return;
+      }
+      if (started || !scene.classList.contains("is-current")) return;
+      started = true;
+      const start = performance.now();
+      element.dataset["countState"] = "counting";
+      const tick = (now: number) => {
+        const progress = Math.min((now - start) / 1400, 1);
+        element.textContent = `${prefix}${(value * (1 - (1 - progress) ** 3)).toFixed(decimals)}${suffix}`;
+        if (progress < 1) frame = requestAnimationFrame(tick);
+        else element.dataset["countState"] = "complete";
+      };
+      frame = requestAnimationFrame(tick);
+    };
+    const observer = new MutationObserver(update);
+    observer.observe(scene, { attributes: true, attributeFilter: ["class"] });
+    observer.observe(journey, { attributes: true, attributeFilter: ["class"] });
+    preference.addEventListener("change", update);
+    update();
+    return () => { observer.disconnect(); cancelAnimationFrame(frame); preference.removeEventListener("change", update); };
+  }, [value, prefix, suffix, decimals, final]);
+  return <span className="voyage-number" aria-label={final}><span ref={ref} aria-hidden="true" data-count-state="ready">{final}</span></span>;
+}
 
 export type Picture = { image: string; alt: string; width: number; height: number };
 

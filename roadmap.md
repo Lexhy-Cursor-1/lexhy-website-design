@@ -1,5 +1,7 @@
 # Lexhy current work
 
+- [x] Enlarge and animate five key numeric highlights; verified count-up final values, mobile/desktop fit and contrast, pause and reduced-motion behaviour.
+
 - [x] Add screened construction and manufacturing photographs alongside precision engineering; verified five-photo passage, business-interest copy, matching frames, loading and commercial-use credits on phone and desktop.
 
 - [x] Weave verified wealth-transfer, succession, private-market and heritage context into the opening and three distinct passages; verified source window and phone/desktop fit. Omitted unverified hub-flow and structuring percentages; corrected survey populations and heritage-history nuances.

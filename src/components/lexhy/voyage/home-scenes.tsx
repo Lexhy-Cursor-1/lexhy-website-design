@@ -32,7 +32,7 @@ import { FeatureCatalogue, JudgmentDetails } from "../member-details";
 import { PhoneMockup } from "../phone-mockup";
 import { StewardshipEvidence, stewardshipSources } from "../stewardship-evidence";
 import type { Scene } from "./journey";
-import { Index, PictureCard, Statement } from "./parts";
+import { CountUp, Index, PictureCard, Statement } from "./parts";
 import { PLACES } from "./timeline";
 
 const worlds = [
@@ -202,7 +202,7 @@ export const homeScenes: Scene[] = [
     content: (
       <Statement kicker="Private wealth · Private markets" title="Your network is your currency.">
         <p className="voyage-line">Privately held businesses. Heritage keepers.</p>
-        <p className="voyage-aside">US$5.8 trillion in estimated APAC family wealth transfer, 2023–2030. A generational shift in risk and opportunity.</p>
+        <p className="voyage-stat"><CountUp value={5.8} prefix="US$" suffix=" trillion" decimals={1} /><span>Estimated APAC family wealth transfer, 2023–2030. A generational shift in risk and opportunity.</span></p>
         <p className="voyage-aside">LEXHY is the network for private market professionals who steward this change across time zones and perspectives, preserving trust, shared values and relationships.</p>
         <p className="voyage-note"><a href={stewardshipSources.transfer} target="_blank" rel="noopener noreferrer">Source: McKinsey · 2024 estimate</a></p>
       </Statement>
@@ -215,7 +215,7 @@ export const homeScenes: Scene[] = [
     className: "scene-centre scene-long",
     content: (
       <Statement kicker="Japan · Heritage keepers" title="Legacy is not standing still.">
-        <p className="voyage-line">52 generations. A new chapter.</p>
+        <p className="voyage-stat"><CountUp value={52} /><span>Generations. A new chapter.</span></p>
         <p className="voyage-aside">Nishiyama Onsen Keiunkan traces its roots to 705. After 52 generations of family operation, outside leadership took charge in 2017.</p>
         <p className="voyage-aside">Kongō Gumi’s craft dates to 578; its modern company was established in 2006. Koman traces its roots to 717. Hōshi’s hospitality spans 46 generations.</p>
         <p className="voyage-aside">Stewardship means preserving purpose while adapting how an enterprise is led.</p>
@@ -265,7 +265,7 @@ export const homeScenes: Scene[] = [
     className: "scene-centre scene-long",
     content: (
       <Statement kicker="Succession · Risk & responsibility" title="Ambition needs participation.">
-        <p className="voyage-line">79% seek a multi-generational legacy.</p>
+        <p className="voyage-stat"><CountUp value={79} suffix="%" /><span>Seek a multi-generational legacy.</span></p>
         <p className="voyage-aside">Yet 43% have not involved the next generation in wealth planning, and just 1% say successors lead the plan.</p>
         <p className="voyage-note">DBS 2026 · surveyed family offices across Asia, Europe and the Middle East</p>
         <p className="voyage-aside">Preparing people matters alongside preparing capital. Shared context, clear responsibilities and early conversations belong in the same journey.</p>
@@ -363,7 +363,7 @@ export const homeScenes: Scene[] = [
     className: "scene-centre scene-long",
     content: (
       <Statement kicker="Asia · Private markets" title="Capital grows. Responsibility follows.">
-        <p className="voyage-line">US$99 trillion in Asian private wealth projected by 2029.</p>
+        <p className="voyage-stat"><CountUp value={99} prefix="US$" suffix=" trillion" /><span>Asian private wealth projected by 2029.</span></p>
         <p className="voyage-note">BCG · UOB Private Bank · NUS Business School · 2025</p>
         <p className="voyage-aside">Private markets rose from 20.3% of APAC asset and wealth management revenues in 2012 to 55.4% in 2024. PwC projects 59.5%—US$99.8 billion—by 2030.</p>
         <p className="voyage-aside">Across Singapore, Hong Kong and the wider region, opportunity calls for informed judgment, governance and trusted relationships.</p>
@@ -383,7 +383,7 @@ export const homeScenes: Scene[] = [
         kicker="Founding-member invitations · Waitlist now open"
         title={
           <>
-            200 places.
+            <CountUp value={200} /> places.
             <br />
             A curated circle.
           </>
