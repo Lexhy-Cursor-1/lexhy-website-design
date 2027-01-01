@@ -260,7 +260,7 @@ export const homeScenes: Scene[] = [
     place: PLACES.under,
     className: "scene-centre",
     content: (
-      <Statement kicker="Across your network" title="Lawyers and judgment in your local time.">
+      <Statement kicker="Available across time and geography" title="Human judgment in your local time.">
         <Clocks />
       </Statement>
     ),
