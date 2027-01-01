@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Check, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import businessConference from "@/assets/business-conference.webp.asset.json";
-import businessWomen from "@/assets/women-business-discussion.webp.asset.json";
+import singaporeF1 from "@/assets/singapore-grand-prix.webp.asset.json";
 import womanGolf from "@/assets/woman-golf-swing.webp.asset.json";
 import breakingBread from "@/assets/breaking-bread.webp.asset.json";
 import kaiseki from "@/assets/japanese-kaiseki.webp.asset.json";
@@ -132,13 +132,13 @@ const worlds = [
     height: 3086,
   },
   {
-    title: "Shared perspectives",
+    title: "Singapore Grand Prix",
     kicker: "",
     line: "",
-    image: businessWomen.url,
-    alt: "Two businesswomen discussing documents at a conference table in a bright refined office",
+    image: singaporeF1.url,
+    alt: "Formula 1 racing car taking a corner at the Singapore Grand Prix",
     width: 2800,
-    height: 1867,
+    height: 1805,
   },
   {
     title: "Breaking bread",
@@ -674,7 +674,7 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
-  ...photoPassage("curated-circle-experience", ["Shared culture", "Breaking bread", "Kaiseki", "Chinese food", "Lunar New Year", "Songkran", "Shared tradition", "Shared perspectives", "Longevity", "Pilates studio", "Golf", "Golf together"]),
+  ...photoPassage("curated-circle-experience", ["Shared culture", "Breaking bread", "Kaiseki", "Chinese food", "Lunar New Year", "Songkran", "Shared tradition", "Singapore Grand Prix", "Longevity", "Pilates studio", "Golf", "Golf together"]),
   {
     label: "Shared beginnings",
     place: PLACES.away,
