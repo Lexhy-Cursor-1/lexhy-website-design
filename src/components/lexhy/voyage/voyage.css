@@ -471,6 +471,12 @@
 .tax-map-choices { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
 .tax-map-choices button { background: transparent; color: inherit; border: 1px solid currentColor; border-radius: 5px; padding: 8px 10px; font: inherit; font-size: 13px; cursor: pointer; }
 .tax-map-choices button[aria-pressed="true"] { background: var(--background); color: var(--primary); }
+.tax-map-swipe { display: none; }
+@media (max-width: 700px) {
+  .tax-map-choices { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; touch-action: pan-x; scrollbar-width: none; padding-bottom: 2px; margin: 12px 0 6px; }
+  .tax-map-choices button { flex: none; }
+  .tax-map-swipe { display: block; margin: 0 0 8px; }
+}
 .tax-map-detail { background: var(--background); color: var(--foreground); padding: 14px; border-radius: 8px; }
 .voyage .tax-map-detail h3 { font-size: 22px; margin: 0 0 6px; }
 .tax-map-detail strong, .tax-map-detail p, .tax-map-detail a { font-size: 13px; line-height: 1.45; }

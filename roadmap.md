@@ -90,3 +90,5 @@
 
 - [x] Verify screened jet-cabin and yacht-deck images, frames, credits and nearby loading on phone and desktop.
 - [ ] Gallery photo: waiting on a commercially licensed photograph with verified venue/artwork permission; owner has no cleared photo to supply.
+
+- [x] Extend the tax map to 23 APAC jurisdictions with checked published sources; verified on phone and desktop. Live Google rendering needs the owner’s preview check. Sri Lanka, Nepal, Bhutan, Maldives, Timor-Leste, Fiji and other Pacific islands left out: no checked source yet.
