@@ -446,5 +446,19 @@
   "original_source": "https://commons.wikimedia.org/wiki/File:Vaccine_storage_(2021).jpg",
   "licence": "Public domain — U.S. Navy work, verified through Wikimedia Commons image metadata; attribution not required. No government, personnel or manufacturer endorsement implied.",
   "source_record": "U.S. Navy photograph by Mass Communication Specialist 3rd Class Trey Fowler | Healthcare worker unloading vaccines into a medical freezer at U.S. Naval Hospital Naples. Resized and WebP encoded; shared colour treatment. Illustrative industry imagery, not a Lexhy service or facility."
-}
+},
+  {
+    "pointer": "src/assets/tianjin-library.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/adfe70a7-f1e7-4a29-9fbc-b4b93b1ba299/tianjin-library.webp",
+    "original_source": "https://www.pexels.com/photo/futuristic-library-architecture-with-curved-shelves-39613289/",
+    "licence": "Pexels License — https://www.pexels.com/license/ — free commercial website use and modification; no endorsement or library access implied. Separate property and trademark rights not independently verified.",
+    "photographer": "mingche lee"
+  },
+  {
+    "pointer": "src/assets/seoul-library.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/d0991b2f-b8d3-432c-9a97-f9865626ff7f/seoul-library.webp",
+    "original_source": "https://www.pexels.com/photo/starfield-library-in-seoul-19223746/",
+    "licence": "Pexels License — https://www.pexels.com/license/ — free commercial website use and modification; no endorsement or library access implied. Separate property and trademark rights not independently verified.",
+    "photographer": "Ben Cheung"
+  }
 ]

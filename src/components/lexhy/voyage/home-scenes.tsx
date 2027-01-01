@@ -23,15 +23,15 @@ import engineers from "@/assets/engineering-together.webp.asset.json";
 import singapore from "@/assets/singapore-marina-bay-night.webp.asset.json";
 import hands from "@/assets/phone-on-desk.webp.asset.json";
 import laptop from "@/assets/laptop-by-window.webp.asset.json";
-import library from "@/assets/historic-library-hall.webp.asset.json";
+
 import nationalGallery from "@/assets/national-gallery-singapore.webp.asset.json";
 import baliHome from "@/assets/bali-home-view.webp.asset.json";
 import galleryAtrium from "@/assets/national-gallery-atrium.webp.asset.json";
 import rocket from "@/assets/falcon-launch.webp.asset.json";
 import luxuryCar from "@/assets/luxury-car.webp.asset.json";
 import privateJet from "@/assets/aviation-runway.webp.asset.json";
-import westernLibrary from "@/assets/vienna-library.webp.asset.json";
-import orientalLibrary from "@/assets/hangzhou-library.webp.asset.json";
+import tianjinLibrary from "@/assets/tianjin-library.webp.asset.json";
+import seoulLibrary from "@/assets/seoul-library.webp.asset.json";
 import philanthropy from "@/assets/planting-together.webp.asset.json";
 import retreat from "@/assets/kyoto-heritage.webp.asset.json";
 import borobudur from "@/assets/borobudur-heritage.webp.asset.json";
@@ -82,14 +82,14 @@ const worlds = [
     width: 1800, height: 1200,
   },
   {
-    title: "Western library", kicker: "", line: "", image: westernLibrary.url,
-    alt: "The ornate painted ceiling and historic interior of the Austrian National Library in Vienna",
+    title: "Tianjin library", kicker: "", line: "", image: tianjinLibrary.url,
+    alt: "Sweeping curved bookshelves inside Tianjin Binhai Library in China",
     width: 2400, height: 3600,
   },
   {
-    title: "Oriental library", kicker: "", line: "", image: orientalLibrary.url,
-    alt: "Bookshelves and a traditional circular window in a Hangzhou library in China",
-    width: 2400, height: 3200,
+    title: "Seoul library", kicker: "", line: "", image: seoulLibrary.url,
+    alt: "Towering book-filled shelves beneath the glass roof of Starfield Library in Seoul",
+    width: 2400, height: 3607,
   },
   {
     title: "Data centres", kicker: "", line: "", image: dataCentre.url,
@@ -482,10 +482,10 @@ const releaseOne = [
     title: "Matching",
     kicker: "AI firm matching",
     line: "Match with a Lexhy network firm by topic and country.",
-    image: library.url,
-    alt: "A long, warmly lit historic library hall",
-    width: 1400,
-    height: 933,
+    image: tianjinLibrary.url,
+    alt: "Sweeping curved bookshelves inside Tianjin Binhai Library in China",
+    width: 2400,
+    height: 3600,
   },
 ];
 
@@ -605,7 +605,7 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
-  ...photoPassage("judgement-apac", ["Rocket launch", "Luxury car", "Private jet", "Western library", "Oriental library", "National Gallery Singapore", "Singapore River", "Prambanan", "Kyoto"]),
+  ...photoPassage("judgement-apac", ["Rocket launch", "Luxury car", "Private jet", "Tianjin library", "Seoul library", "National Gallery Singapore", "Singapore River", "Prambanan", "Kyoto"]),
   ...pillars.map(({ title, line, place }, i): Scene => ({
     label: title,
     place: title === "Curation" ? {

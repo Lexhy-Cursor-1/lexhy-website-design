@@ -1,7 +1,7 @@
 // The law firm page as a journey.
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import library from "@/assets/historic-library-hall.webp.asset.json";
+import library from "@/assets/seoul-library.webp.asset.json";
 import singapore from "@/assets/singapore-marina-bay-night.webp.asset.json";
 import laptop from "@/assets/laptop-by-window.webp.asset.json";
 import type { Scene } from "./journey";
@@ -14,9 +14,9 @@ const pillars = [
     kicker: "Selected practitioners",
     line: "Experienced firms, admitted against defined standards. By invitation only.",
     image: library.url,
-    alt: "A long, warmly lit historic library hall",
-    width: 1400,
-    height: 933,
+    alt: "Towering book-filled shelves beneath the glass roof of Starfield Library in Seoul",
+    width: 2400,
+    height: 3607,
   },
   {
     title: "Reach",

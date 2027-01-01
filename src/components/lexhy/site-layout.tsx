@@ -83,6 +83,20 @@ export function SiteFooter() {
               <DialogTitle className="more-dialog-title">Photography credits</DialogTitle>
               <DialogDescription>Photograph sources, licences and usage notices.</DialogDescription>
               <section className="member-detail-group">
+                <h3>Tianjin Binhai Library</h3>
+                <p className="member-detail-note">
+                  <a href="https://www.pexels.com/photo/futuristic-library-architecture-with-curved-shelves-39613289/">mingche lee via Pexels</a>,{" "}
+                  <a href="https://www.pexels.com/license/">Pexels License</a>. No library affiliation, endorsement or access implied.
+                </p>
+              </section>
+              <section className="member-detail-group">
+                <h3>Starfield Library, Seoul</h3>
+                <p className="member-detail-note">
+                  <a href="https://www.pexels.com/photo/starfield-library-in-seoul-19223746/">Ben Cheung via Pexels</a>,{" "}
+                  <a href="https://www.pexels.com/license/">Pexels License</a>. No library affiliation, endorsement or access implied.
+                </p>
+              </section>
+              <section className="member-detail-group">
                 <h3>National Gallery Singapore</h3>
                 <p className="member-detail-note"><a href="https://www.pexels.com/photo/national-gallery-singapore-neoclassical-architecture-37730427/">Kee Mee via Pexels</a>,{" "}
             <a href="https://www.pexels.com/license/">Pexels License</a>. No gallery affiliation or endorsement implied.</p>
