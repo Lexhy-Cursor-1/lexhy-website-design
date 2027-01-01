@@ -172,11 +172,13 @@ function contextPassage(group: "readiness" | "jurisdictions" | "substance"): Sce
 
 const inheritanceScenes: Scene[] = [
   {
-    label: "Family succession", place: PLACES.away, className: "scene-centre scene-long",
-    content: <Statement kicker="APAC · Family & succession" title="Plan for continuity.">
-      <p className="voyage-line">Family values. Clear intentions. Local expertise.</p>
-      <p className="voyage-aside">Succession rules differ across jurisdictions. Bring ownership, family expectations and business leadership into one conversation.</p>
-      <p className="voyage-note">Detailed inheritance rules and local procedures in sources. Independent firms provide advice.</p>
+    label: "APAC overview", place: PLACES.away, className: "scene-centre scene-long",
+    content: <Statement kicker="APAC · Capital, continuity & governance" title="Think in generations.">
+      <p className="voyage-line">US$5.8 trillion in estimated family wealth transfer across APAC, 2023–2030.</p>
+      <p className="voyage-aside">About 85% of APAC companies are family-owned. Yet only 26% of surveyed Asian family-business respondents have a fully developed succession plan.</p>
+      <p className="voyage-aside">In Singapore, 28% of family-business respondents target outside investment or private equity. Ownership, leadership and cross-border reporting belong in the same conversation.</p>
+      <p className="voyage-line">LEXHY connects private-market professionals with independent legal and tax expertise. Preserve trust. Prepare the next generation.</p>
+      <p className="voyage-note">McKinsey 2024 · Russell Reynolds 2021 · Sun Life 2026 · Deloitte 2025. Different populations and periods; sources below. Local rules vary. No guaranteed outcomes.</p>
       <StewardshipEvidence />
     </Statement>,
   },
