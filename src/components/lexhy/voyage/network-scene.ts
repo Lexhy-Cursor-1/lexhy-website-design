@@ -130,16 +130,17 @@ export function createNetworkScene(canvas: HTMLCanvasElement): NetworkScene {
       camera.aspect = width / Math.max(1, height);
       camera.updateProjectionMatrix();
     },
-    render(pose, _time, dragYaw, dragPitch) {
+    render(pose, time, dragYaw, dragPitch) {
       camera.position.set(0, pose.camY, 8.5);
       camera.lookAt(0, -0.15, 0);
       network.position.set(pose.x, pose.y, 0);
       network.scale.setScalar(pose.s);
       emblem.rotation.set(
         dragPitch * pose.connections + pose.pitch * 0.35,
-        pose.turn + dragYaw * pose.connections,
-        0,
+        pose.turn + (dragYaw + time * 0.18) * pose.connections,
+        time * 0.12 * pose.connections,
       );
+      canvas.dataset["logoRotation"] = emblem.rotation.z.toFixed(3);
       slices.forEach((slice, i) => {
         const plate = pose.assembly === 0 && pose.connections === 0
           ? doorSliceAt(i, pose.gate)

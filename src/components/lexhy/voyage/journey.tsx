@@ -223,7 +223,7 @@ export function Journey({ scenes, label }: { scenes: Scene[]; label: string }) {
       surface.style.clipPath = `inset(${networkTop.toFixed(1)}px 0 0)`;
 
       if (!network) return;
-      network.render(pose, clock, drag.current.yaw, drag.current.pitch);
+      network.render(pose, still ? 0 : clock, drag.current.yaw, drag.current.pitch);
       voyage.dataset["sceneReady"] = "true";
     };
 
