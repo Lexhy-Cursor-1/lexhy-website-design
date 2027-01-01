@@ -479,13 +479,13 @@
   height: 64svh;
   margin-top: 0;
 }
-/* Preserve the carved characters and warm stone without stretching the photo. */
-.voyage-card-quiet:has(img[alt^="Classical Chinese characters"]) {
+/* Preserve the National Gallery facade without stretching the photo. */
+.voyage-card-quiet:has(img[alt="The neoclassical facade and dome of National Gallery Singapore"]) {
   width: min(82vw, 76svh, 1100px);
 }
-.voyage .voyage-card-quiet img[alt^="Classical Chinese characters"] {
+.voyage .voyage-card-quiet img[alt="The neoclassical facade and dome of National Gallery Singapore"] {
   height: auto;
-  aspect-ratio: 5 / 4;
+  aspect-ratio: 4 / 3;
 }
 /* The action passage fills more of the stage; keep the athletes in frame. */
 .voyage [data-run="release-two-pursuits"] .voyage-card-quiet {
