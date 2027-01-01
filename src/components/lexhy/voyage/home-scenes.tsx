@@ -33,6 +33,7 @@ import { StewardshipEvidence, stewardshipSources } from "../stewardship-evidence
 import type { Scene } from "./journey";
 import { CountUp, Index, PictureCard, Statement } from "./parts";
 import { PLACES } from "./timeline";
+import { TaxMap } from "./tax-map";
 
 const worlds = [
   { title: "Construction", kicker: "", line: "", image: construction.url, alt: "Concrete structural framework of a building under construction", width: 900, height: 1200 },
@@ -193,13 +194,8 @@ const inheritanceScenes: Scene[] = [
     </Statement>,
   },
   {
-    label: "Continuity and lawful structures", place: PLACES.away, className: "scene-centre scene-long",
-    content: <Statement kicker="Business continuity · Independent local advice" title="Preserve purpose. Respect rights.">
-      <p className="voyage-line">You steward continuity through changes in ownership and leadership.</p>
-      <p className="voyage-aside">Bring family intentions and business responsibilities into one view. Structures need local review and respect for family rights.</p>
-      <p className="voyage-note">Planning options and historical examples in sources—not guaranteed outcomes. Lexhy connects; independent firms advise.</p>
-      <StewardshipEvidence />
-    </Statement>,
+    label: "Tax across jurisdictions", place: PLACES.away, className: "scene-centre scene-tax-map", hold: 0,
+    content: <TaxMap />,
   },
 ];
 

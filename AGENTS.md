@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project architecture
+- Geographic tax comparisons use the Lovable-managed Google Maps JavaScript loader with explicit user activation; this preserves attribution and avoids loading maps for every journey visit.
 - Use TanStack Start file routes and the shared root layout for the marketing site; this keeps navigation and page metadata consistent.
 - Keep original public Lexhy copy in `src/components/lexhy/original-content.ts` and its sample-data demo isolated in `public/client-demo.html`; preserve the existing experience without connecting demo data to production services.
 - Store walkthrough audience in URL search state and keep transient playback locally; links must open the intended audience directly.

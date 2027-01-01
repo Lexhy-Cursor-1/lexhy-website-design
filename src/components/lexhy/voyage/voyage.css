@@ -458,6 +458,21 @@
   font-family: var(--font-sans); font-size: 1.65cqw; line-height: 1.4;
   transform: rotate(-0.65deg); overflow: hidden;
 }
+.tax-map-content { width: min(840px, 100%); text-align: left; }
+.voyage .tax-map-content h2 { font-size: clamp(30px, 4.5vw, 64px); margin: 0 0 16px; }
+.tax-map-frame { position: relative; height: clamp(180px, 25svh, 360px); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--secondary); }
+.tax-map-surface { width: 100%; height: 100%; }
+.tax-map-open { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); white-space: nowrap; }
+.tax-map-status { font-size: 12px; margin: 8px 0; }
+.tax-map-choices { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+.tax-map-choices button { background: transparent; color: inherit; border: 1px solid currentColor; border-radius: 5px; padding: 8px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+.tax-map-choices button[aria-pressed="true"] { background: var(--background); color: var(--primary); }
+.tax-map-detail { background: var(--background); color: var(--foreground); padding: 14px; border-radius: 8px; }
+.voyage .tax-map-detail h3 { font-size: 22px; margin: 0 0 6px; }
+.tax-map-detail strong, .tax-map-detail p, .tax-map-detail a { font-size: 13px; line-height: 1.45; }
+.tax-map-detail p { margin: 6px 0; }
+.tax-map-detail a { text-decoration: underline; }
+.tax-map-content > .voyage-note { margin-top: 12px; }
 .closing-phone-screen header { display: flex; justify-content: space-between; font-size: 2cqw; font-weight: 800; }
 .closing-phone-screen header span { font-size: 1.25cqw; font-weight: 400; color: var(--muted-foreground); }
 .closing-phone-notification { position: absolute; z-index: 2; top: 5cqw; left: 1cqw; right: 1cqw; display: flex; flex-direction: column; padding: 1.3cqw; border: 1px solid var(--border); border-radius: 1.2cqw; background: var(--secondary); color: var(--foreground); box-shadow: 0 0.6cqw 1.5cqw color-mix(in srgb, var(--foreground) 18%, transparent); font-size: 1.75cqw; opacity: 0; transform: translateY(-8cqw); }

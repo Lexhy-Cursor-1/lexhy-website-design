@@ -1,7 +1,7 @@
 # Lexhy current work
 
-- [ ] Replace the continuity scene with an interactive cross-jurisdiction tax map, keeping 38 scenes; Google Maps connection pending.
-- [ ] Add a dropping illustrative phone notification: “Attorney Sam: signing has completed”; verify motion and reduced-motion modes.
+- [x] Replace the continuity scene with a Google Maps cross-jurisdiction comparison within 38 scenes; connection enabled. Five comparison controls and sources checked on phone/desktop. Live Google rendering needs the owner's preview check because localhost is not authorised.
+- [x] Add a dropping illustrative phone notification: “Attorney Sam: signing has completed”; checked animated and paused states on phone/desktop.
 
 - [x] Add sourced 85%, almost US$2 trillion, 26% and Singapore 28% statistics within exactly 38 scenes, with 12 further evidence entries. Verified phone/desktop fit, final count-ups, sources, pause/reduced-motion and all 18 tests. Historical figures retain original dates; omitted unverified PE-AUM share and claims of inevitable restructuring or failure.
 
