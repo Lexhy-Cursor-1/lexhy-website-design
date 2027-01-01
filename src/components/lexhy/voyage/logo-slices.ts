@@ -3,6 +3,15 @@ export const SLICE_COUNT = 8;
 export const LOGO_DESIGNS = ["mark", "circle", "gate", "pinwheel", "diamond", "weave", "chevron", "helix", "relationship"] as const;
 export type SlicePose = { x: number; y: number; z: number; rx: number; ry: number; rz: number; scale: number };
 
+/** Open the two complete L silhouettes, never separate their depth layers. */
+export function doorSliceAt(index: number, opening: number): SlicePose {
+  const base = sliceLayout(index, 0);
+  const side = index % 2 === 0 ? -1 : 1;
+  const t = Math.min(1, Math.max(0, opening));
+  if (t === 0) return base;
+  return { ...base, x: base.x + side * t * 0.42, ry: side * t * 0.72 };
+}
+
 export function sliceLayout(index: number, design: number): SlicePose {
   const side = index % 2 === 0 ? -1 : 1;
   const layer = Math.floor(index / 2);

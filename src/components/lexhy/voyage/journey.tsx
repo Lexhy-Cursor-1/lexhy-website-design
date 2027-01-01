@@ -138,6 +138,11 @@ export function Journey({ scenes, label }: { scenes: Scene[]; label: string }) {
         pose.y += 0.28 * clamp01(1 - s);
       }
       const activeScene = scenes[Math.round(s)];
+      if (activeScene?.place === PLACES.openingDoor) {
+        pose.assembly = 0;
+        pose.connections = 0;
+        pose.gate = 0.45 + 0.55 * clamp01(s / 0.5);
+      }
       const belowWords = activeScene?.place === PLACES.below;
       if (portrait && belowWords) {
         pose.s *= 0.75;

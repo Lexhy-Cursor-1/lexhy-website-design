@@ -2,7 +2,7 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import type { Pose } from "./timeline";
-import { LOGO_DESIGNS, SLICE_COUNT, sliceAt, sliceLayout } from "./logo-slices";
+import { LOGO_DESIGNS, SLICE_COUNT, doorSliceAt, sliceAt, sliceLayout } from "./logo-slices";
 
 const STAGE = 0x0f231d;
 const BRASS = 0xd9bb7e;
@@ -188,13 +188,16 @@ export function createNetworkScene(canvas: HTMLCanvasElement): NetworkScene {
         0,
       );
       slices.forEach((slice, i) => {
-        const plate = sliceAt(i, pose.assembly);
+        const plate = pose.assembly === 0 && pose.connections === 0
+          ? doorSliceAt(i, pose.gate)
+          : sliceAt(i, pose.assembly);
         slice.position.set(plate.x, plate.y, plate.z);
         slice.rotation.set(plate.rx, plate.ry, plate.rz);
         slice.scale.setScalar(plate.scale);
       });
       canvas.dataset["logoDesign"] = LOGO_DESIGNS[Math.round(pose.assembly)] ?? "mark";
       canvas.dataset["logoSlices"] = String(slices.length);
+      canvas.dataset["doorOpening"] = (pose.assembly === 0 && pose.connections === 0 ? pose.gate : 0).toFixed(3);
       cloud.visible = pose.connections > 0.01;
       canvas.dataset["connectionsVisible"] = String(cloud.visible);
       cloud.rotation.set(pose.pitch + dragPitch * 0.6, pose.yaw + dragYaw * 0.7, 0);

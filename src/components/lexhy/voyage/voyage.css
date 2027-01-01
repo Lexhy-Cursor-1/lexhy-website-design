@@ -322,6 +322,10 @@
 }
 
 /* Opening */
+.voyage .scene-invite-opening {
+  justify-content: flex-start;
+  padding-top: calc(var(--header-h) + 9svh);
+}
 .voyage .scene-invite-opening h1 {
   font-size: clamp(54px, min(8vw, 13svh), 128px);
   line-height: 1.08;

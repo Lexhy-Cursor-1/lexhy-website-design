@@ -1,5 +1,7 @@
 # Lexhy current work
 
+- [x] Show the Lexhy mark opening as two complete door leaves on the first screen, and verify scrolling.
+
 - [x] Remove the opening Explore button and keep finger swipes dedicated to scrolling.
 - [x] Verify opening-screen swipe and wheel scrolling on phone and desktop.
 

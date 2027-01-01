@@ -1,7 +1,19 @@
 import { describe, expect, it } from "vitest";
-import { LOGO_DESIGNS, SLICE_COUNT, sliceAt, sliceLayout } from "@/components/lexhy/voyage/logo-slices";
+import { LOGO_DESIGNS, SLICE_COUNT, doorSliceAt, sliceAt, sliceLayout } from "@/components/lexhy/voyage/logo-slices";
 
 describe("Lexhy L slice assemblies", () => {
+  it("opens two complete Lexhy door leaves without fragmenting their layers", () => {
+    for (let i = 0; i < SLICE_COUNT; i++) {
+      const closed = sliceLayout(i, 0);
+      expect(doorSliceAt(i, 0)).toEqual(closed);
+      const open = doorSliceAt(i, 1);
+      expect(open.y).toBe(closed.y);
+      expect(open.z).toBe(closed.z);
+      expect(open.scale).toBe(1);
+      expect(Math.abs(open.x)).toBeCloseTo(Math.abs(closed.x) + 0.42);
+      expect(open.ry).toBe((i % 2 === 0 ? -1 : 1) * 0.72);
+    }
+  });
   it("keeps eight plates aligned as two original L silhouettes", () => {
     expect(SLICE_COUNT).toBe(8);
     for (let i = 0; i < 8; i++) {

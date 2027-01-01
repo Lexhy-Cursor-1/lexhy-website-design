@@ -422,7 +422,7 @@ function Clocks() {
 
 const opening: Scene = {
   label: "Invite only",
-  place: PLACES.away,
+  place: PLACES.openingDoor,
   className: "scene-invite-opening",
   content: (
       <div className="voyage-statement" data-fit>
