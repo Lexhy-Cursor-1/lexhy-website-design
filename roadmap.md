@@ -1,5 +1,7 @@
 # Lexhy current work
 
+- [x] Add a screened royalty-free collaborative-workspace photo and illustrative phone timeline/shared checklist; verified phone and desktop, matching photo frame, nearby-only loading and credits.
+
 - [x] Restore four compact free-photo details for work, solar energy, travel and golf; screened sources and enlarged images, updated credits and verified phone/desktop frames, natural-colour grade and nearby-only loading. Omit named venues, events and identifiable people without separate clearance.
 
 - [x] Remove photos with unclear separate-use permissions across all journeys; retain feature text and update credits; verified phone and desktop. Four low-risk, documented Pexels food/teaware/natural-landscape photos remain; no claim of blanket legal clearance.

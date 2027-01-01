@@ -83,6 +83,10 @@ export function SiteFooter() {
               <DialogTitle className="more-dialog-title">Photography credits</DialogTitle>
               <DialogDescription>Photograph sources, licences and usage notices.</DialogDescription>
               <section className="member-detail-group">
+                <h3>Collaborative workspace</h3>
+                <p className="member-detail-note"><a href="https://www.pexels.com/photo/collaborative-team-meeting-with-casual-notes-32074767/">Muhammad Jawadur Rahman via Pexels</a>, under the <a href="https://www.pexels.com/license/">Pexels License</a>. Cropped and colour-treated. Non-identifiable hands arranging notes, used illustratively; not Lexhy members, an endorsement or a live workspace. The phone timeline and checklist are original illustrative sample screens.</p>
+              </section>
+              <section className="member-detail-group">
                 <h3>Waitlist, geolocation and calls</h3>
                 <p className="member-detail-note"><a href="https://www.pexels.com/photo/envelope-and-paper-sheet-5706021/">Invitation stationery · kaboompics</a>; <a href="https://www.pexels.com/photo/a-black-smartphone-with-blank-screen-on-gray-surface-6373187/">Mobile connections · KATRIN BOLOVTSOVA</a>; <a href="https://www.pexels.com/photo/high-quality-black-earphones-on-white-background-29128040/">Call audio · Swamy K</a>, via Pexels under the <a href="https://www.pexels.com/license/">Pexels License</a>. Cropped and colour-treated. Illustrative objects, not actual member invitations, live geolocation or lawyer calls; no product endorsement implied.</p>
               </section>

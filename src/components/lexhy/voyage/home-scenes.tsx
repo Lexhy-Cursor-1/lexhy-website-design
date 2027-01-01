@@ -19,6 +19,7 @@ import yachtDeck from "@/assets/whitsunday-yacht-deck.webp.asset.json";
 import foundingInvitation from "@/assets/founding-invitation.webp.asset.json";
 import nearbyMobile from "@/assets/nearby-mobile.webp.asset.json";
 import callAudio from "@/assets/lawyer-call-audio.webp.asset.json";
+import sharedPlanning from "@/assets/shared-planning.webp.asset.json";
 
 import newZealand from "@/assets/milford-heritage.webp.asset.json";
 import { MoreDialogs } from "../more-dialogs";
@@ -35,6 +36,7 @@ const pillars = [
 ];
 
 const worlds = [
+  { title: "Shared planning", kicker: "", line: "", image: sharedPlanning.url, alt: "Hands arranging coloured notes together around a shared workspace table", width: 900, height: 1200 },
   { title: "Founding invitation", kicker: "", line: "", image: foundingInvitation.url, alt: "Blank invitation card and envelope on a soft neutral surface", width: 900, height: 1200 },
   { title: "Nearby connections", kicker: "", line: "", image: nearbyMobile.url, alt: "Unbranded smartphone with a blank screen on a neutral surface", width: 900, height: 1200 },
   { title: "Lawyer-call audio", kicker: "", line: "", image: callAudio.url, alt: "Unbranded black earphones on a pale surface", width: 900, height: 1200 },
@@ -250,12 +252,26 @@ export const homeScenes: Scene[] = [
     { title: "Expertise", line: "Human expertise supported by AI-enabled operations.", assembly: 6, place: PLACES.right, className: "scene-time" },
   ].map(({ title, line, assembly, place, className }): Scene => ({
     label: title,
-    place: {
+    ...(title === "Workspaces" ? { tone: "paper" as const, hold: 1 } : {}),
+    place: title === "Workspaces" ? PLACES.away : {
       wide: { ...place.wide, assembly, yaw: 0, turn: 0, pitch: 0, labels: 0, focus: -1 },
       tall: { ...place.tall, assembly, yaw: 0, turn: 0, pitch: 0, labels: 0, focus: -1 },
     },
-    className: `scene-pillar ${className}`,
-    content: (
+    className: title === "Workspaces" ? "scene-workspace" : `scene-pillar ${className}`,
+    content: title === "Workspaces" ? (
+      <div className="voyage-split" data-fit>
+        <div>
+          <p className="voyage-kicker">Release 1 · Collaborative workspaces</p>
+          <h2>A shared view.<br />A clear next step.</h2>
+          <p className="voyage-line">Documents, context and permissions in one workspace.</p>
+          <p className="voyage-aside">A project timeline. A shared checklist. A team moving together.</p>
+        </div>
+        <figure className="voyage-phone">
+          <PhoneMockup step={6} />
+          <figcaption>Workspace concept · illustrative timeline and sample checklist, not live data</figcaption>
+        </figure>
+      </div>
+    ) : (
       <>
         <p className="voyage-kicker">Release 1 · Member features</p>
         <h2>{title}</h2>
@@ -388,7 +404,7 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
-  ...photoPassage("member-feature-details", ["Founding invitation", "Nearby connections", "Lawyer-call audio"]),
+  ...photoPassage("member-feature-details", ["Founding invitation", "Nearby connections", "Lawyer-call audio", "Shared planning"]),
   ...tiers.map((tier, i): Scene => ({
     label: tier.name,
     place: PLACES.away,

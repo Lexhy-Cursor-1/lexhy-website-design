@@ -617,5 +617,15 @@
     "photographer": "Swamy K",
     "licence": "Pexels License",
     "rights_review": "Source and Pexels website/commercial-use licence checked; enlarged image screened for identifiable people, visible brands and protected artwork. Illustrative objects, no endorsement or live feature representation. No independent model/property release supplied; not blanket legal clearance."
+  },
+  {
+    "pointer": "src/assets/shared-planning.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/470661f3-10c1-442e-bea8-c6364f8a682c/shared-planning.webp",
+    "original_source": "https://www.pexels.com/photo/collaborative-team-meeting-with-casual-notes-32074767/",
+    "photographer": "Muhammad Jawadur Rahman",
+    "licence": "Pexels License \u2014 free commercial website use; retain restrictions",
+    "licence_url": "https://www.pexels.com/license/",
+    "rights_review": "Source and licence checked 2027-01-01. Final crop reviewed: non-identifiable hands, generic table and notes; no faces, visible brands or identifiable artwork. Used illustratively, not as Lexhy members or endorsement. No independent model/property release supplied; not blanket legal clearance.",
+    "adaptations": "Cropped to 900 \u00d7 1200 to exclude the phone at the left edge, compressed as WebP; shared natural-colour grade."
   }
 ]

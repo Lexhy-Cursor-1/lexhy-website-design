@@ -22,6 +22,7 @@ export function PhoneMockup({ step = 0, firm = false }: { step?: number; firm?: 
         "Join your call",
         "Your call summary",
         "Your community",
+        "Shared workspace",
       ];
   return (
     <div
@@ -202,6 +203,39 @@ export function PhoneMockup({ step = 0, firm = false }: { step?: number; firm?: 
             <div className="phone-primary">
               Read summary <ArrowUpRight size={14} />
             </div>
+          </>
+        ) : step === 6 ? (
+          <>
+            <p className="phone-copy">APAC expansion · example project</p>
+            <div className="workspace-timeline">
+              <strong>Project timeline</strong>
+              <div className="workspace-weeks"><span>W1</span><span>W2</span><span>W3</span><span>W4</span></div>
+              {[
+                { name: "Scope", start: 1, end: 3 },
+                { name: "Review", start: 2, end: 4 },
+                { name: "Next steps", start: 3, end: 5 },
+              ].map(task => (
+                <div className="workspace-task" key={task.name}>
+                  <span>{task.name}</span>
+                  <div className="workspace-track"><i style={{ gridColumn: `${task.start} / ${task.end}` }} /></div>
+                </div>
+              ))}
+            </div>
+            <div className="workspace-checklist">
+              <strong>Shared checklist</strong>
+              {[
+                { name: "Agree project scope", owner: "Member", done: true },
+                { name: "Share documents", owner: "Team", done: true },
+                { name: "Review key questions", owner: "Network firm", done: false },
+                { name: "Confirm next steps", owner: "Together", done: false },
+              ].map(task => (
+                <div className="workspace-check" key={task.name}>
+                  <span className={`workspace-box${task.done ? " is-done" : ""}`}>{task.done && <Check size={10} />}</span>
+                  <span><span>{task.name}</span><small>{task.owner}</small></span>
+                </div>
+              ))}
+            </div>
+            <p className="phone-fine">Illustrative screen · sample tasks only.</p>
           </>
         ) : (
           <>
