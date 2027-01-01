@@ -321,7 +321,7 @@ export const homeScenes: Scene[] = [
     anchors: ["release-1"],
     className: "scene-release",
     content: (
-      <Statement kicker="Release 1 · Key feature" title="Top lawyers. On demand.">
+      <Statement kicker="Release 1 · Key feature" title="Access to top lawyers across APAC.">
         <p className="voyage-aside">
           Free 30-minute scoping calls with Lexhy network firms. Curated Circle networking events. Member discovery swipes. Opt-in geolocation. Latest legal and tax updates. Collaborative workspaces. Human expertise supported by AI-enabled operations.
         </p>
