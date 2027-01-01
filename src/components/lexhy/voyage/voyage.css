@@ -442,6 +442,30 @@
   border-radius: 8px;
   box-shadow: 0 30px 70px color-mix(in srgb, black 45%, transparent);
 }
+.voyage-photo-frame { position: relative; width: 100%; container-type: inline-size; }
+.closing-phone-screen {
+  position: absolute;
+  left: 18%; top: 24%; width: 27.3%; height: 42.5%;
+  display: flex; flex-direction: column; gap: 1.2cqw;
+  padding: 2.5cqw 1.5cqw 1.2cqw;
+  border-radius: 2.3cqw;
+  background: var(--background); color: var(--foreground);
+  font-family: var(--font-sans); font-size: 1.65cqw; line-height: 1.4;
+  transform: rotate(-0.65deg); overflow: hidden;
+}
+.closing-phone-screen header { display: flex; justify-content: space-between; font-size: 2cqw; font-weight: 800; }
+.closing-phone-screen header span { font-size: 1.25cqw; font-weight: 400; color: var(--muted-foreground); }
+.closing-phone-status { display: flex; flex-direction: column; align-items: center; padding: 1cqw 0; background: var(--secondary); border-radius: 1cqw; }
+.closing-phone-status > svg { width: 4cqw; height: 4cqw; color: var(--primary); }
+.closing-phone-status > strong { font-size: 2cqw; }
+.closing-phone-screen small { display: block; font-size: 1.35cqw; color: var(--muted-foreground); }
+.closing-phone-screen section { border-top: 1px solid var(--border); padding-top: 1.1cqw; }
+.voyage .closing-phone-screen h3 { font-family: var(--font-sans); font-size: 1.8cqw; line-height: 1.4; margin: 0 0 0.6cqw; }
+.voyage .closing-phone-screen p { display: flex; align-items: center; gap: 0.8cqw; font-size: 1.65cqw; line-height: 1.4; margin: 0.7cqw 0; }
+.closing-phone-screen p svg { width: 2cqw; height: 2cqw; }
+.closing-phone-screen p b { display: grid; place-items: center; width: 3.5cqw; height: 3.5cqw; border-radius: 50%; background: var(--secondary); font-size: 1.3cqw; }
+.closing-phone-screen footer { margin-top: auto; font-size: 1.2cqw; color: var(--muted-foreground); }
+.voyage:not(.is-still) .voyage-scene.is-card .closing-phone-screen p { visibility: visible; }
 .voyage .voyage-card h2 {
   position: relative;
   margin-top: -0.62em;

@@ -82,7 +82,17 @@ function photoPassage(run: string, titles: string[]): Scene[] {
     hideLabel: true,
     place: PLACES.away,
     run,
-    content: <PictureCard {...world} index={i + 1} quiet />,
+    content: <PictureCard {...world} index={i + 1} quiet>
+      {world.title === "Nearby connections" && (
+        <div className="closing-phone-screen" role="img" aria-label="Illustrative phone screen: successful closing, network maintenance and contact list">
+          <header>LEXHY <span>EXAMPLE</span></header>
+          <div className="closing-phone-status"><Check aria-hidden="true" /><strong>Successful closing</strong><small>Project completed</small></div>
+          <section><h3>Network maintenance</h3><p><Check aria-hidden="true" /> Thank-you notes sent</p><p>Next catch-up · 15 Jan</p></section>
+          <section><h3>Contact list</h3><p><b>AC</b><span>Alex Chen<small>Private markets · Singapore</small></span></p><p><b>MT</b><span>Maya Tan<small>Golf · Hong Kong</small></span></p><p><b>NL</b><span>Noah Lee<small>Ski · Sydney</small></span></p></section>
+          <footer>Fictional contacts &amp; outcome</footer>
+        </div>
+      )}
+    </PictureCard>,
   }));
 }
 
