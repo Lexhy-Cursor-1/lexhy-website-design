@@ -17,7 +17,7 @@ import singapore from "@/assets/singapore-marina-bay-night.webp.asset.json";
 import hands from "@/assets/phone-on-desk.webp.asset.json";
 import laptop from "@/assets/laptop-by-window.webp.asset.json";
 import library from "@/assets/historic-library-hall.webp.asset.json";
-import rocket from "@/assets/falcon-launch.webp.asset.json";
+import inscription from "@/assets/chinese-stone-inscription.webp.asset.json";
 import philanthropy from "@/assets/planting-together.webp.asset.json";
 import retreat from "@/assets/kyoto-heritage.webp.asset.json";
 import borobudur from "@/assets/borobudur-heritage.webp.asset.json";
@@ -216,13 +216,13 @@ const worlds = [
     height: 1200,
   },
   {
-    title: "Rocket launch",
+    title: "Classical inscription",
     kicker: "",
     line: "",
-    image: rocket.url,
-    alt: "Falcon 9 rocket ascending above the coast with a bright exhaust plume",
-    width: 1500,
-    height: 2000,
+    image: inscription.url,
+    alt: "Classical Chinese characters engraved on weathered stone at the Chinese Writing Museum in Anyang",
+    width: 2400,
+    height: 1920,
   },
   {
     title: "Kyoto",
@@ -518,7 +518,7 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
-  ...photoPassage("judgement-apac", ["Rocket launch", "Singapore River", "Prambanan", "Kyoto"]),
+  ...photoPassage("judgement-apac", ["Classical inscription", "Singapore River", "Prambanan", "Kyoto"]),
   ...pillars.map(({ title, line, place }, i): Scene => ({
     label: title,
     place: title === "Clients" ? {

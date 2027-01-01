@@ -484,13 +484,13 @@
   height: 64svh;
   margin-top: 0;
 }
-/* A portrait launch keeps the rocket and its plume prominent and intact. */
-.voyage-card-quiet:has(img[alt="Falcon 9 rocket ascending above the coast with a bright exhaust plume"]) {
-  width: min(82vw, 54svh, 780px);
+/* Preserve the carved characters and warm stone without stretching the photo. */
+.voyage-card-quiet:has(img[alt^="Classical Chinese characters"]) {
+  width: min(82vw, 76svh, 1100px);
 }
-.voyage .voyage-card-quiet img[alt="Falcon 9 rocket ascending above the coast with a bright exhaust plume"] {
+.voyage .voyage-card-quiet img[alt^="Classical Chinese characters"] {
   height: auto;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 5 / 4;
   filter: saturate(0.45) sepia(0.1) brightness(0.95) contrast(1.05);
 }
 /* The action passage fills more of the stage; keep the athletes in frame. */
