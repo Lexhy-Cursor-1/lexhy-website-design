@@ -1,5 +1,7 @@
 # Lexhy current work
 
+- [x] Add medical cold-chain photography to the industry passage and verify it on phone and desktop.
+
 - [ ] Replace Singapore F1 racing-car photograph with spectators in a luxury private viewing area; waiting on a suitable commercially licensed photograph from the owner.
 
 - [x] Add and verify data centre, solar energy, hospitality and infrastructure photographs in the private-market passage.

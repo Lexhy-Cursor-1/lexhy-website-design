@@ -9,6 +9,7 @@ import dataCentre from "@/assets/data-centre.webp.asset.json";
 import solarEnergy from "@/assets/solar-energy.webp.asset.json";
 import hospitality from "@/assets/hospitality.webp.asset.json";
 import portInfrastructure from "@/assets/port-infrastructure.webp.asset.json";
+import medicalColdChain from "@/assets/medical-cold-chain.webp.asset.json";
 import womanGolf from "@/assets/woman-golf-swing.webp.asset.json";
 import breakingBread from "@/assets/breaking-bread.webp.asset.json";
 import kaiseki from "@/assets/japanese-kaiseki.webp.asset.json";
@@ -110,6 +111,11 @@ const worlds = [
     title: "Infrastructure", kicker: "", line: "", image: portInfrastructure.url,
     alt: "Cargo ships and maritime infrastructure in Singapore harbour",
     width: 2400, height: 1537,
+  },
+  {
+    title: "Medical cold chain", kicker: "", line: "", image: medicalColdChain.url,
+    alt: "A healthcare worker placing vaccine packages into a medical freezer",
+    width: 2400, height: 2006,
   },
   {
     title: "Longevity", kicker: "", line: "", image: longevity.url,
@@ -812,7 +818,7 @@ export const homeScenes: Scene[] = [
       </article>
     ),
   })),
-  ...photoPassage("network-as-capital-opportunity", ["Private-market setting", "Data centres", "Solar energy", "Hospitality", "Infrastructure", "Fine art"]),
+  ...photoPassage("network-as-capital-opportunity", ["Private-market setting", "Data centres", "Solar energy", "Hospitality", "Infrastructure", "Medical cold chain", "Fine art"]),
   {
     label: "For law firms",
     place: PLACES.beside,
