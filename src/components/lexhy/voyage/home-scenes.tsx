@@ -163,7 +163,7 @@ function contextPassage(group: "readiness" | "jurisdictions" | "substance"): Sce
     },
     substance: {
       label: "Family-office substance", kicker: "Singapore · Governance & reporting", title: "Presence is more than an address.",
-      content: <><p className="voyage-line">14-day new-SFO notice. Existing-SFO transition: 15 June 2027.</p><p className="voyage-aside">For specified 13O/13U awards: S$20m/S$50m designated-investment AUM, 2/3 professionals and tiered local spending. Qualifying deployment has its own test. Amended CRS exchanges are expected from 2027; implementation varies.</p><p className="voyage-note">MAS · PwC · OECD. Family-office and fund conditions, not Lexhy membership requirements. Full thresholds and exclusions in sources.</p></>,
+      content: <><p className="voyage-line">Local presence. Governance. Cross-border reporting.</p><p className="voyage-aside">Singapore family offices face notification and reporting obligations. Fund tax incentives have separate staffing, spending and investment conditions.</p><p className="voyage-note">MAS · PwC · OECD. Not Lexhy membership requirements. Detailed rules, dates and thresholds in sources.</p></>,
     },
   };
   const passage = passages[group];
