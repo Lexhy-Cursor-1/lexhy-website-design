@@ -80,8 +80,8 @@ export function SiteFooter() {
             LEXHY is a technology company, not a law firm. General legal and market information
             only, not legal advice.
             <br />
-            Aircraft photograph: <a href="https://commons.wikimedia.org/wiki/File:FRBR_240726_Bombardier_Global_8000_N100BD_01.jpg">Oren Rozen</a>,{" "}
-            <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Resized and colour-treated. No endorsement implied.
+            Rocket photograph: <a href="https://www.pexels.com/photo/rocket-in-flight-586066/">SpaceX via Pexels</a>,{" "}
+            <a href="https://www.pexels.com/license/">Pexels License</a>. No affiliation or endorsement implied.
           </p>
           <span>© {new Date().getFullYear()} LEXHY</span>
         </div>
