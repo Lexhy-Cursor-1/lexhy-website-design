@@ -418,5 +418,26 @@
   "original_source": "https://www.pexels.com/photo/interior-of-national-gallery-singapore-with-glass-roof-31950344/",
   "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification; no endorsement implied. Separate property and trademark rights not independently verified.",
   "source_record": "sephylmism | Real photograph, resized and WebP encoded with shared colour treatment. No property or gallery partnership, ownership or access implied."
+},
+{
+  "pointer": "src/assets/luxury-car.webp.asset.json",
+  "current_url": "/__l5e/assets-v1/5eed2239-a3c7-4338-aaf7-6915acfc8261/luxury-car.webp",
+  "original_source": "https://www.pexels.com/photo/luxury-silver-car-parked-on-urban-street-29813834/",
+  "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification; no endorsement implied. Separate property, artwork and trademark rights not independently verified.",
+  "source_record": "Pham Huynh Tuan Vy | Real photograph, resized and WebP encoded with shared colour treatment. No brand partnership or access entitlement implied."
+},
+{
+  "pointer": "src/assets/vienna-library.webp.asset.json",
+  "current_url": "/__l5e/assets-v1/82d74a58-99ee-4fdc-9837-9d2b667d7331/vienna-library.webp",
+  "original_source": "https://www.pexels.com/photo/grand-interior-of-austrian-national-library-36206985/",
+  "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification; no endorsement implied. Separate property, artwork and trademark rights not independently verified.",
+  "source_record": "Griselda Belba | Real photograph, resized and WebP encoded with shared colour treatment. No brand partnership or access entitlement implied."
+},
+{
+  "pointer": "src/assets/hangzhou-library.webp.asset.json",
+  "current_url": "/__l5e/assets-v1/0d3e6546-8fda-406c-9202-0bd9fb49ac3d/hangzhou-library.webp",
+  "original_source": "https://www.pexels.com/photo/cozy-library-corner-with-circular-window-in-hangzhou-36931918/",
+  "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification; no endorsement implied. Separate property, artwork and trademark rights not independently verified.",
+  "source_record": "Bruna Santos | Real photograph, resized and WebP encoded with shared colour treatment. No brand partnership or access entitlement implied."
 }
 ]

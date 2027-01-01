@@ -29,6 +29,11 @@ import library from "@/assets/historic-library-hall.webp.asset.json";
 import nationalGallery from "@/assets/national-gallery-singapore.webp.asset.json";
 import baliHome from "@/assets/bali-home-view.webp.asset.json";
 import galleryAtrium from "@/assets/national-gallery-atrium.webp.asset.json";
+import rocket from "@/assets/falcon-launch.webp.asset.json";
+import luxuryCar from "@/assets/luxury-car.webp.asset.json";
+import privateJet from "@/assets/aviation-runway.webp.asset.json";
+import westernLibrary from "@/assets/vienna-library.webp.asset.json";
+import orientalLibrary from "@/assets/hangzhou-library.webp.asset.json";
 import philanthropy from "@/assets/planting-together.webp.asset.json";
 import retreat from "@/assets/kyoto-heritage.webp.asset.json";
 import borobudur from "@/assets/borobudur-heritage.webp.asset.json";
@@ -63,6 +68,31 @@ const pillars = [
 ];
 
 const worlds = [
+  {
+    title: "Rocket launch", kicker: "", line: "", image: rocket.url,
+    alt: "A rocket ascending through bright exhaust and clouds during launch",
+    width: 1500, height: 2000,
+  },
+  {
+    title: "Luxury car", kicker: "", line: "", image: luxuryCar.url,
+    alt: "A silver luxury saloon parked on an urban street",
+    width: 2800, height: 1752,
+  },
+  {
+    title: "Private jet", kicker: "", line: "", image: privateJet.url,
+    alt: "A private jet on an airport runway with mountains beyond",
+    width: 1800, height: 1200,
+  },
+  {
+    title: "Western library", kicker: "", line: "", image: westernLibrary.url,
+    alt: "The ornate painted ceiling and historic interior of the Austrian National Library in Vienna",
+    width: 2400, height: 3600,
+  },
+  {
+    title: "Oriental library", kicker: "", line: "", image: orientalLibrary.url,
+    alt: "Bookshelves and a traditional circular window in a Hangzhou library in China",
+    width: 2400, height: 3200,
+  },
   {
     title: "Data centres", kicker: "", line: "", image: dataCentre.url,
     alt: "Server racks and active equipment inside a modern data centre",
@@ -586,7 +616,7 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
-  ...photoPassage("judgement-apac", ["National Gallery Singapore", "Singapore River", "Prambanan", "Kyoto"]),
+  ...photoPassage("judgement-apac", ["Rocket launch", "Luxury car", "Private jet", "Western library", "Oriental library", "National Gallery Singapore", "Singapore River", "Prambanan", "Kyoto"]),
   ...pillars.map(({ title, line, place }, i): Scene => ({
     label: title,
     place: title === "Curation" ? {
