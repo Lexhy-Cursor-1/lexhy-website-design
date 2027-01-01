@@ -31,3 +31,6 @@
 
 - [x] Add and verify longevity, Lunar New Year, Chinese food and Songkran photographs.
 - [x] Verify the zhuazhou cultural passage without an unrelated stock baby image; the owner has no photo to supply.
+
+- [x] Explicitly list scoping calls, Circle events, trackers, swipes, geolocation, legal/tax updates, workspaces and human expertise with AI-enabled operations.
+- [x] Owner confirmed the new member capabilities as Release 1; update and verify the full information view.

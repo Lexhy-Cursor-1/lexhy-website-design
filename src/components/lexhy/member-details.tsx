@@ -7,10 +7,16 @@ const groups = [
     note: "The current member offering · strictly by invitation",
     items: [
       ["Curated Circles", "Small, invitation-only groups around shared interests and values."],
-      ["Nearby members", "Find nearby members on a dark-green globe. Location visibility is opt-in."],
+      ["Opt-in geolocation · Nearby members", "Find nearby members on a dark-green globe. Location sharing and visibility are opt-in."],
       ["Private Lexhy AI", "Singapore-hosted AI for general legal and market information, not legal advice."],
       ["Network lawyer calls", "Speak with vetted independent network lawyers on Microsoft Teams. The law firm provides the advice."],
       ["Topic and country matching", "Connect with a network firm suited to the subject and jurisdiction of your question."],
+      ["Human expertise + AI-enabled operations", "Independent network firms bring human legal and tax expertise. Lexhy’s AI supports information and operational coordination behind the scenes; it does not replace professional judgment or provide legal advice."],
+      ["Free 30-minute scoping calls", "A free 30-minute scoping call with a Lexhy network firm to frame your question and discuss the scope of any further work. The independent firm provides any legal advice; no ongoing free advice is implied."],
+      ["Curated Circle networking events", "Considered networking events around shared interests and values within invitation-only Curated Circles. Sporting and cultural photographs do not promise tickets or event access."],
+      ["Member discovery swipes", "Swipe through potential connections within the curated community, alongside opt-in nearby-member discovery."],
+      ["Latest legal and tax updates", "Relevant legal and tax developments to inform questions and conversations with independent network firms. General information, not personalised advice."],
+      ["Collaborative workspaces", "Shared spaces for members and instructed network firms to organise context, documents and collaboration, with permissions controlling access."],
     ],
   },
   {
@@ -20,7 +26,7 @@ const groups = [
       ["Southeast Asian languages", "Regional language support with AI Singapore’s SEA-LION."],
       ["Independent AI safety testing", "Testing with AI Verify Foundation’s Moonshot toolkit. Planned testing is not certification."],
       ["Multi-model AI council", "Different models cross-check important answers. Agreement is not a guarantee of correctness."],
-      ["Cadence", "A networking fitness tracker for dealmakers."],
+      ["Cadence · Networking tracker", "A networking fitness tracker for dealmakers to follow their relationship-building activity."],
       ["Stronger member safety", "Improved community protections."],
     ],
   },
@@ -67,7 +73,7 @@ export function FeatureCatalogue({ label = "View all features" }: { label?: stri
             <div><dt>Founding members · S$3,800 year one</dt><dd>Then S$635/month. All prices are in Singapore dollars; paying does not grant admission.</dd></div>
           </dl>
         </section>
-        <p className="member-detail-note">Shared-interest imagery does not promise travel benefits, organised events or partner access. LEXHY is a technology company, not a law firm; it does not practise law or provide legal advice.</p>
+        <p className="member-detail-note">Curated Circle networking events are distinct from the sporting and cultural photographs, which do not promise tickets, travel benefits or partner access. LEXHY is a technology company, not a law firm; it does not practise law or provide legal advice.</p>
       </DialogContent>
     </Dialog>
   );
