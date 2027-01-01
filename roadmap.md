@@ -1,5 +1,7 @@
 # Lexhy current work
 
+- [x] Repair map touch access, focus-triggered scene jumps and loading-error handling; expand the sourced inheritance/estate-tax overview to eight jurisdictions, preserving 38 scenes. Phone/desktop comparisons and pause checked. Live Google rendering remains unverified in the sandbox and requires the owner’s preview check.
+
 - [x] Replace the continuity scene with a Google Maps cross-jurisdiction comparison within 38 scenes; connection enabled. Five comparison controls and sources checked on phone/desktop. Live Google rendering needs the owner's preview check because localhost is not authorised.
 - [x] Add a dropping illustrative phone notification: “Attorney Sam: signing has completed”; checked animated and paused states on phone/desktop.
 
