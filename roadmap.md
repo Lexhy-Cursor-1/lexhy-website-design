@@ -1,5 +1,7 @@
 # Lexhy current work
 
+- [x] Add sourced 85%, almost US$2 trillion, 26% and Singapore 28% statistics within exactly 38 scenes, with 12 further evidence entries. Verified phone/desktop fit, final count-ups, sources, pause/reduced-motion and all 18 tests. Historical figures retain original dates; omitted unverified PE-AUM share and claims of inevitable restructuring or failure.
+
 - [x] Shorten the main journey to 38 scenes; weave in source-checked Faraid, wasiat, court roles and lawful-continuity context, with 42 expandable evidence entries. Verified phone/desktop fit, count-ups, five three-photo passages, retained workspace/map phones and tea set, ending contact links, pause/reduced-motion modes and all 18 tests. Omitted unverified six-widows, frozen-estate totals and claimed successful structures; retained documented dispute and heritage examples.
 
 - [x] Weave verified legal, tax and governance context through exactly 60 main-journey scroll scenes; verified all 16 new passages, count-ups, 27 source references, phone/desktop fit, retained phones/tea set, contact links and pause mode. All 18 tests passed. Omitted unsupported survey, hub-volume and automatic-loss/audit claims.

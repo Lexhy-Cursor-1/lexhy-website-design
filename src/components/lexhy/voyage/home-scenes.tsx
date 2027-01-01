@@ -203,7 +203,8 @@ export const homeScenes: Scene[] = [
         <p className="voyage-line">Privately held businesses. Heritage keepers.</p>
         <p className="voyage-stat"><CountUp value={5.8} prefix="US$" suffix=" trillion" decimals={1} /><span>Estimated APAC family wealth transfer, 2023–2030. A generational shift in risk and opportunity.</span></p>
         <p className="voyage-aside">LEXHY is the network for private market professionals who steward this change across time zones and perspectives, preserving trust, shared values and relationships.</p>
-        <p className="voyage-note"><a href={stewardshipSources.transfer} target="_blank" rel="noopener noreferrer">Source: McKinsey · 2024 estimate</a></p>
+        <p className="voyage-line">About <CountUp value={85} suffix="%" /> of APAC companies owned by a family group.</p>
+        <p className="voyage-note"><a href={stewardshipSources.transfer} target="_blank" rel="noopener noreferrer">McKinsey · 2024 transfer estimate</a> · <a href={stewardshipSources.familyLandscape} target="_blank" rel="noopener noreferrer">Russell Reynolds · 2021 ownership estimate</a></p>
       </Statement>
     ),
   },
@@ -214,11 +215,11 @@ export const homeScenes: Scene[] = [
     place: PLACES.away,
     className: "scene-centre scene-long",
     content: (
-      <Statement kicker="Japan · Heritage keepers" title="Legacy is not standing still.">
-        <p className="voyage-stat"><CountUp value={52} /><span>Generations. A new chapter.</span></p>
+      <Statement kicker="Asia · Heritage keepers" title="Legacy is not standing still.">
+        <p className="voyage-stat"><CountUp value={2} prefix="~US$" suffix=" trillion" /><span>Almost US$2 trillion in combined revenue from Asia-based firms in the global top 750 family businesses.</span></p>
+        <p className="voyage-note">Russell Reynolds · 2021 historical benchmark · over 20% of the ranked cohort</p>
         <p className="voyage-aside">Nishiyama Onsen Keiunkan traces its roots to 705. After 52 generations of family operation, outside leadership took charge in 2017.</p>
-        <p className="voyage-aside">Kongō Gumi’s craft dates to 578; its modern company was established in 2006. Koman traces its roots to 717. Hōshi’s hospitality spans 46 generations.</p>
-        <p className="voyage-aside">Stewardship means preserving purpose while adapting how an enterprise is led.</p>
+        <p className="voyage-aside">Kongō Gumi’s craft dates to 578; its modern company was established in 2006. Purpose can endure as leadership and ownership evolve.</p>
         <StewardshipEvidence />
       </Statement>
     ),
@@ -266,10 +267,11 @@ export const homeScenes: Scene[] = [
     className: "scene-centre scene-long",
     content: (
       <Statement kicker="Succession · Risk & responsibility" title="Ambition needs participation.">
-        <p className="voyage-stat"><CountUp value={79} suffix="%" /><span>Seek a multi-generational legacy.</span></p>
-        <p className="voyage-aside">Yet 43% have not involved the next generation in wealth planning, and just 1% say successors lead the plan.</p>
+        <p className="voyage-stat"><CountUp value={26} suffix="%" /><span>Of surveyed Asian family-business respondents have a fully developed succession plan.</span></p>
+        <p className="voyage-aside">56% have sought professional legacy-planning advice. Two-thirds say fair inheritance need not mean equal inheritance.</p>
+        <p className="voyage-note">Sun Life Asia · October 2026 · surveyed respondents, not all APAC businesses</p>
+        <p className="voyage-aside">Separately, DBS finds 79% seek a multi-generational legacy; 43% have not involved successors and 1% say successors lead the plan.</p>
         <p className="voyage-note">DBS 2026 · surveyed family offices across Asia, Europe and the Middle East</p>
-        <p className="voyage-aside">Preparing people matters alongside preparing capital. Shared context, clear responsibilities and early conversations belong in the same journey.</p>
         <StewardshipEvidence />
       </Statement>
     ),
@@ -354,10 +356,10 @@ export const homeScenes: Scene[] = [
     className: "scene-centre scene-long",
     content: (
       <Statement kicker="Asia · Private markets" title="Capital grows. Responsibility follows.">
-        <p className="voyage-stat"><CountUp value={99} prefix="US$" suffix=" trillion" /><span>Asian private wealth projected by 2029.</span></p>
-        <p className="voyage-note">BCG · UOB Private Bank · NUS Business School · 2025</p>
-        <p className="voyage-aside">Private markets rose from 20.3% of APAC asset and wealth management revenues in 2012 to 55.4% in 2024. PwC projects 59.5%—US$99.8 billion—by 2030.</p>
-        <p className="voyage-aside">Across Singapore, Hong Kong and the wider region, opportunity calls for informed judgment, governance and trusted relationships.</p>
+        <p className="voyage-stat"><CountUp value={28} suffix="%" /><span>Of Singapore family-business respondents target outside investment or private equity.</span></p>
+        <p className="voyage-note">Deloitte Private · November 2025 · 116 Singapore respondents · intentions, not completed deals</p>
+        <p className="voyage-aside">24% seek more non-family management ownership. 15% look to go public; 4% expect to sell the business.</p>
+        <p className="voyage-aside">Asian private wealth is projected at US$99 trillion by 2029. PwC projects private markets at 59.5% of APAC asset and wealth management revenues by 2030.</p>
         <p className="voyage-aside">Businesses of interest: construction, manufacturing and precision engineering, alongside energy and infrastructure.</p>
         <StewardshipEvidence />
       </Statement>
