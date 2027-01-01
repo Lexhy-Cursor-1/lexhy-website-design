@@ -460,6 +460,11 @@
 }
 .closing-phone-screen header { display: flex; justify-content: space-between; font-size: 2cqw; font-weight: 800; }
 .closing-phone-screen header span { font-size: 1.25cqw; font-weight: 400; color: var(--muted-foreground); }
+.closing-phone-notification { position: absolute; z-index: 2; top: 5cqw; left: 1cqw; right: 1cqw; display: flex; flex-direction: column; padding: 1.3cqw; border: 1px solid var(--border); border-radius: 1.2cqw; background: var(--secondary); color: var(--foreground); box-shadow: 0 0.6cqw 1.5cqw color-mix(in srgb, var(--foreground) 18%, transparent); font-size: 1.75cqw; opacity: 0; transform: translateY(-8cqw); }
+.voyage:not(.is-still) .is-current .closing-phone-notification { animation: signing-notification-drop 650ms ease-out 300ms both; }
+.voyage.is-still .closing-phone-notification { position: static; opacity: 1; transform: none; flex-shrink: 0; }
+@keyframes signing-notification-drop { from { opacity: 0; transform: translateY(-8cqw); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .voyage .closing-phone-notification { animation: none; opacity: 1; transform: none; } }
 .closing-phone-status { display: flex; flex-direction: column; align-items: center; padding: 1cqw 0; background: var(--secondary); border-radius: 1cqw; }
 .closing-phone-status > svg { width: 4cqw; height: 4cqw; color: var(--primary); }
 .closing-phone-status > strong { font-size: 2cqw; }
