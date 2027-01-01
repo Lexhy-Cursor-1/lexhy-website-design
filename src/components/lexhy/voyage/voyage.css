@@ -428,12 +428,13 @@
   flex-direction: column;
   align-items: center;
   gap: 5px;
-  width: min(58vw, 820px);
+  width: min(76vw, 48svh, 820px);
 }
 .voyage-card img {
   display: block;
   width: 100%;
-  height: 42svh;
+  height: auto;
+  aspect-ratio: 3 / 4;
   margin-top: 6px;
   object-fit: cover;
   filter: var(--scene-photo-grade);
@@ -458,56 +459,21 @@
 .voyage-card img[alt="Three professionals reviewing documents in a refined wood-panelled hotel lounge"] {
   object-position: 53% center;
 }
-.voyage .voyage-card img[alt="Formula 1 racing car taking a corner at the Singapore Grand Prix"] {
-  height: auto;
-  aspect-ratio: 2800 / 1805;
-}
-.voyage .voyage-card img[alt="Australian Open tennis match in a packed Rod Laver Arena in Melbourne"] {
-  height: auto;
-  aspect-ratio: 4 / 3;
-}
 
 /* Unlabelled editorial scenes: the image, not a category name, leads. */
 .voyage-scene.is-card:has(.voyage-card-quiet) {
   justify-content: center;
   padding-top: var(--header-h);
 }
-.voyage-card-quiet {
-  width: min(76vw, 1100px);
-}
 .voyage .voyage-card-quiet img {
-  height: 64svh;
   margin-top: 0;
 }
-/* Preserve the National Gallery facade without stretching the photo. */
-.voyage-card-quiet:has(img[alt="The neoclassical facade and dome of National Gallery Singapore"]) {
-  width: min(82vw, 76svh, 1100px);
-}
-.voyage .voyage-card-quiet img[alt="The neoclassical facade and dome of National Gallery Singapore"] {
-  height: auto;
-  aspect-ratio: 4 / 3;
-}
-/* The action passage fills more of the stage; keep the athletes in frame. */
-.voyage [data-run="release-two-pursuits"] .voyage-card-quiet {
-  width: min(90vw, 1400px);
-}
-.voyage [data-run="release-two-pursuits"] .voyage-card-quiet img {
-  height: 72svh;
-  border-radius: 3px;
-}
+/* Keep the athletes in frame without changing the shared photo dimensions. */
 .voyage [data-run="release-two-pursuits"] img[alt^="A climber"] {
   object-position: 62% 40%;
 }
 .voyage [data-run="release-two-pursuits"] img[alt^="A surfer"] {
   object-position: 62% 42%;
-}
-@media (max-aspect-ratio: 9/10) {
-  .voyage-card-quiet {
-    width: 86vw;
-  }
-  .voyage .voyage-card-quiet img {
-    height: 65svh;
-  }
 }
 
 /* Neighbouring cards show their picture only. */
@@ -812,10 +778,7 @@ html:not([data-voyage-tone]) body:has(.voyage:not(.is-still)) {
     font-size: clamp(44px, 13vw, 96px);
   }
   .voyage-card {
-    width: 82vw;
-  }
-  .voyage-card img {
-    height: 40svh;
+    width: min(86vw, 48svh);
   }
   .voyage .voyage-card h2 {
     font-size: 13.5vw;
@@ -946,10 +909,7 @@ html:not([data-voyage-tone]) body:has(.voyage:not(.is-still)) {
   justify-content: flex-end;
 }
 .voyage.is-still .voyage-card {
-  width: min(100%, 720px);
-}
-.voyage.is-still .voyage-card img {
-  height: 300px;
+  width: min(100%, 480px);
 }
 .voyage.is-still .voyage-card h2 {
   font-size: 52px;
