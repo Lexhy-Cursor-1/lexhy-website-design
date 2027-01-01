@@ -2,7 +2,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Check, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
-import dinner from "@/assets/shared-dinner-detail.webp.asset.json";
 import galleryPeople from "@/assets/gallery-conversation.webp.asset.json";
 import teaCeremony from "@/assets/shared-tea-ceremony.webp.asset.json";
 import hotelConversation from "@/assets/hotel-conversation.webp.asset.json";
@@ -79,10 +78,10 @@ const worlds = [
     title: "Shared table",
     kicker: "",
     line: "",
-    image: dinner.url,
-    alt: "Three women sharing conversation around a table in an elegant restaurant",
+    image: hotelConversation.url,
+    alt: "Three professionals reviewing documents in a refined wood-panelled hotel lounge",
     width: 1600,
-    height: 1018,
+    height: 1067,
   },
   {
     title: "Shared culture",
@@ -310,10 +309,10 @@ const releaseOne = [
     title: "Circles",
     kicker: "Curated Circles",
     line: "Shared interests. A meeting of minds in small, invitation-only groups.",
-    image: dinner.url,
-    alt: "Three women sharing conversation around a table in an elegant restaurant",
+    image: hotelConversation.url,
+    alt: "Three professionals reviewing documents in a refined wood-panelled hotel lounge",
     width: 1600,
-    height: 1018,
+    height: 1067,
   },
   {
     title: "Nearby",

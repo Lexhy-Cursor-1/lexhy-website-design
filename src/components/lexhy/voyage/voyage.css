@@ -449,9 +449,10 @@
   font-size: 18px;
 }
 
-/* Keep fine facial and fabric detail in the original shared-table photograph. */
-.voyage-card img[alt="Three women sharing conversation around a table in an elegant restaurant"] {
+/* Keep the business group and document review clear in portrait crops. */
+.voyage-card img[alt="Three professionals reviewing documents in a refined wood-panelled hotel lounge"] {
   filter: saturate(0.8) sepia(0.1) brightness(0.98) contrast(1.02);
+  object-position: 53% center;
 }
 
 /* Unlabelled editorial scenes: the image, not a category name, leads. */

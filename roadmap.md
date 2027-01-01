@@ -1,5 +1,8 @@
 # Lexhy current work
 
+- [x] Replace social dining imagery with a mixed-gender business group in a refined hotel lounge.
+- [x] Check the replacement photograph on phone and desktop.
+
 - [x] Preload nearby sports photographs without loading the whole journey at once.
 - [x] Improve the same dining-table photograph's source quality and colour treatment.
 - [x] Verify photo loading and appearance on phone and desktop.
