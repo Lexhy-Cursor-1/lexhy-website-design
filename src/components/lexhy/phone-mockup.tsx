@@ -8,6 +8,7 @@ import {
   ShieldCheck,
   CalendarDays,
   Network,
+  MapPin,
 } from "lucide-react";
 import { LexhyMark } from "./brand";
 
@@ -204,6 +205,10 @@ export function PhoneMockup({ step = 0, firm = false }: { step?: number; firm?: 
           </>
         ) : (
           <>
+            <div className="mock-row">
+              <MapPin size={17} />
+              <span>Changi Airport · Singapore</span>
+            </div>
             <div className="mock-globe">
               <Globe2 size={110} strokeWidth={0.65} />
               <span className="globe-dot one" />
@@ -216,7 +221,7 @@ export function PhoneMockup({ step = 0, firm = false }: { step?: number; firm?: 
               <span>Curated Circles</span>
               <ArrowUpRight size={13} />
             </div>
-            <p className="phone-fine">Your visibility. Your choice.</p>
+            <p className="phone-fine">Geolocation · opt-in visibility. Only discover members who choose to be visible.</p>
             <div className="phone-primary">
               Explore your community <ArrowUpRight size={14} />
             </div>

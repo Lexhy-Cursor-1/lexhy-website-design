@@ -9,6 +9,7 @@ import breakingBread from "@/assets/breaking-bread.webp.asset.json";
 import sharedFruit from "@/assets/shared-fruit.webp.asset.json";
 import pilatesStudio from "@/assets/luxe-pilates-studio.webp.asset.json";
 import golfCourse from "@/assets/coastal-golf-course.webp.asset.json";
+import changiAirport from "@/assets/changi-airport.webp.asset.json";
 import teaCeremony from "@/assets/shared-tea-ceremony.webp.asset.json";
 import hotelConversation from "@/assets/hotel-conversation.webp.asset.json";
 import engineers from "@/assets/engineering-together.webp.asset.json";
@@ -150,6 +151,15 @@ const worlds = [
     alt: "Wooden Pilates reformers in a warm ivory studio with sculptural columns and concealed lighting",
     width: 2400,
     height: 1600,
+  },
+  {
+    title: "Airport",
+    kicker: "",
+    line: "",
+    image: changiAirport.url,
+    alt: "Jewel Changi Airport’s indoor waterfall beneath a geometric glass roof and lush gardens in Singapore",
+    width: 2400,
+    height: 3600,
   },
   {
     title: "Golf",
@@ -573,6 +583,7 @@ export const homeScenes: Scene[] = [
     ),
   },
   ...photoPassage("judgement-craft", ["Business transformation", "Shared ideas", "Engineering"]),
+  ...photoPassage("airport-connections", ["Airport"]),
   {
     label: "Nearby",
     hold: 1,
@@ -588,7 +599,7 @@ export const homeScenes: Scene[] = [
             <br />
             Connect in a Circle.
           </h2>
-          <p className="voyage-line">Shared ground. A meeting of minds, wherever you are.</p>
+          <p className="voyage-line">At the airport. Across the city. Find your circle nearby.</p>
           <div className="voyage-actions">
             <Link to="/how-it-works" className="voyage-button">
               See how it works <ArrowRight size={15} />
@@ -600,7 +611,7 @@ export const homeScenes: Scene[] = [
         </div>
         <figure className="voyage-phone">
           <PhoneMockup step={5} />
-          <figcaption>Illustration of the member experience</figcaption>
+          <figcaption>Airport example · illustration, not live member data</figcaption>
         </figure>
       </div>
     ),
