@@ -213,7 +213,9 @@ export const homeScenes: Scene[] = [
     className: "scene-centre",
     content: (
       <Statement kicker="Private wealth · Private markets" title="Your network is your currency.">
-        <p className="voyage-line">Shared interests. A curated circle.</p>
+        <p className="voyage-line">Privately held businesses. Heritage keepers.</p>
+        <p className="voyage-aside">The largest generational shift in risk and opportunity.</p>
+        <p className="voyage-aside">LEXHY is the network for private market professionals who steward this change across time zones and perspectives, preserving trust, shared values and relationships.</p>
       </Statement>
     ),
   },
