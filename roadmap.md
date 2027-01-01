@@ -1,5 +1,7 @@
 # Lexhy current work
 
+- [x] Weave verified legal, tax and governance context through exactly 60 main-journey scroll scenes; verified all 16 new passages, count-ups, 27 source references, phone/desktop fit, retained phones/tea set, contact links and pause mode. All 18 tests passed. Omitted unsupported survey, hub-volume and automatic-loss/audit claims.
+
 - [x] Replace the collaborative-workspace photograph with a verified APAC workplace image (Sydney conference space, Pexels location field and caption both name Sydney); verified the photo loads centred at full opacity on phone and desktop, the old image no longer loads, and the credits show the new source.
 
 - [x] Enlarge and animate five key numeric highlights; verified count-up final values, mobile/desktop fit and contrast, pause and reduced-motion behaviour.

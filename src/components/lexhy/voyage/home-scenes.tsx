@@ -192,6 +192,53 @@ const opening: Scene = {
   ),
 };
 
+type ContextPassage = {
+  group: string;
+  label: string;
+  kicker: string;
+  title: string;
+  line: string;
+  aside: string;
+  source: keyof typeof stewardshipSources;
+  credit: string;
+  value?: number;
+  prefix?: string;
+  suffix?: string;
+};
+
+// Each passage adds a distinct fact, not another summary of member features.
+const governanceContext: ContextPassage[] = [
+  { group: "readiness", label: "Legal preparation", kicker: "Wealth transfer · Legal readiness", title: "Intent needs a plan.", value: 37, suffix: "%", line: "Have a formal plan covering all their wealth, approved by lawyers.", aside: "HSBC’s global survey of current wealthy business owners reveals a preparation gap—not a measured rate of loss. Start the conversation before the handover.", source: "families", credit: "HSBC Private Bank · December 2026 · 3,085 current owners globally" },
+  { group: "communication", label: "Spousal awareness", kicker: "Family governance · Communication", title: "Trust needs shared context.", value: 38, suffix: "%", line: "Say spouses are only partly aware or unaware of wealth-transfer plans.", aside: "A founder’s intention and a family’s understanding are not the same. Clear conversations give shared values a voice.", source: "families", credit: "HSBC · 2026 global owner survey · reported beneficiary awareness" },
+  { group: "communication", label: "Successor awareness", kicker: "Next generation · Participation", title: "Bring the next generation in.", value: 55, suffix: "%", line: "Say children are only partly aware or unaware of wealth-transfer plans.", aside: "Discuss purpose, responsibility and expectations. This is a communication finding, not a prediction that an inheritance will fail.", source: "families", credit: "HSBC · 2026 global owner survey · not APAC-only" },
+  { group: "mapping", label: "Ownership and geography", kicker: "Cross-border context · Asset mapping", title: "Know what sits where.", line: "Assets. Ownership. Beneficiaries. Geography.", aside: "Map the business and family context before choosing structures. A shared workspace can organise information for independent advisers—not replace their legal or tax assessment.", source: "families", credit: "HSBC Global Families · asset-mapping chapter" },
+  { group: "jurisdictions", label: "Japan inheritance", kicker: "Japan · Inheritance benchmark", title: "One region. Different rules.", value: 55, suffix: "%", line: "Japan’s top marginal inheritance-tax rate.", aside: "The highest band applies above ¥600 million in the statutory-share calculation. Deductions and allocation matter; this is not a flat charge on an entire estate.", source: "japanTax", credit: "Japan National Tax Agency · rate table · checked 1 January 2027" },
+  { group: "jurisdictions", label: "Korea inheritance", kicker: "South Korea · Inheritance benchmark", title: "A rate is not a tax bill.", value: 50, suffix: "%", line: "South Korea’s top marginal inheritance-tax rate.", aside: "The highest band applies above KRW3 billion of taxable value, with a progressive deduction. Family circumstances and applicable reliefs require local advice.", source: "koreaTax", credit: "Korea National Tax Service · published rate table" },
+  { group: "jurisdictions", label: "Taiwan inheritance", kicker: "Taiwan · Estate-tax benchmark", title: "Details change the outcome.", value: 20, suffix: "%", line: "Taiwan’s top estate-tax rate.", aside: "The published bands are 10%, 15% and 20% on net taxable estates after exemptions and deductions. Tax rates do not determine a family’s inheritance rights.", source: "taiwanTax", credit: "Taiwan Ministry of Finance · estate-tax guidance" },
+  { group: "jurisdictions", label: "Hub and home", kicker: "Singapore · Hong Kong · Cross-border estates", title: "A hub is not the whole plan.", line: "Estate duty abolished. Cross-border questions remain.", aside: "Singapore removed estate duty for deaths from 15 February 2008; Hong Kong from 11 February 2006. Assets and beneficiaries elsewhere still need jurisdiction-specific review.", source: "singaporeEstate", credit: "IRAS · see Research and heritage sources for Hong Kong IRD" },
+  { group: "notification", label: "SFO commencement", kicker: "Singapore · SFO licensing exemption", title: "Operations carry obligations.", value: 14, suffix: " days", line: "To notify MAS after a new SFO commences business under the framework.", aside: "Qualifying single family offices use a conditional licensing exemption. Notification, banking and annual returns belong in the operating calendar—not just the founding documents.", source: "sfoNotice", credit: "MAS commencement-notice form · framework effective 15 June 2026" },
+  { group: "notification", label: "SFO transition", kicker: "Singapore · Existing family offices", title: "Make room for the deadline.", line: "15 June 2027 · existing SFO transition deadline.", aside: "MAS allowed a year for existing single family offices to comply with the revised framework. This is a family-office regulatory obligation, not a Lexhy membership condition.", source: "sfoFramework", credit: "MAS · revised SFO framework · June 2026" },
+  { group: "capital", label: "Section 13O", kicker: "Singapore · Section 13O SFO funds", title: "Substance starts with assets.", value: 20, prefix: "S$", suffix: " million", line: "Minimum fund AUM in designated investments.", aside: "For SFO fund awards from 1 August 2026: required at application and each financial year end. Not every family asset counts; these are incentive conditions, not a member wealth threshold.", source: "sfoFunds", credit: "PwC · September 2026 summary of MAS FDD Cir 05/2026" },
+  { group: "capital", label: "Section 13U", kicker: "Singapore · Section 13U SFO funds", title: "Scale carries responsibility.", value: 50, prefix: "S$", suffix: " million", line: "Minimum fund AUM in designated investments.", aside: "For SFO fund awards from 1 August 2026: required at application and each financial year end. The award’s structure, staffing and operating conditions also matter.", source: "sfoFunds", credit: "PwC · September 2026 · award-specific conditions" },
+  { group: "operations", label: "Investment professionals", kicker: "Singapore · SFO staffing", title: "Capital needs capable people.", line: "2 professionals for 13O. 3 for 13U.", aside: "Singapore-tax-resident investment professionals, including at least one non-family member. First-basis-period hiring grace applies as specified for awards from 1 August 2026.", source: "sfoFunds", credit: "PwC · September 2026 · 13O/13U SFO fund conditions" },
+  { group: "operations", label: "Local spending", kicker: "Singapore · SFO operating substance", title: "Presence is more than an address.", line: "S$200,000 · S$500,000 · S$1 million annually.", aside: "Local business spending bands: AUM below S$250 million; S$250 million to below S$2 billion; S$2 billion or more. For the specified 13O/13U SFO fund awards—not membership fees.", source: "sfoFunds", credit: "PwC · September 2026 · awards from 1 August 2026" },
+  { group: "operations", label: "Capital deployment", kicker: "Singapore · Qualifying investments", title: "Deployment has its own test.", line: "Lower of 10% of designated-investment AUM or S$10 million.", aside: "Eligible categories include approved-exchange listings, qualifying distribution by MAS-licensed institutions and substantive unlisted Singapore businesses. Not a blanket domestic-investment quota; timing and exclusions apply.", source: "sfoFunds", credit: "PwC · September 2026 · refined 13O/13U deployment condition" },
+  { group: "transparency", label: "Cross-border transparency", kicker: "Reporting · Amended CRS", title: "Transparency travels too.", line: "Wider digital-finance coverage. First exchanges expected in 2027.", aside: "The amended standard covers specified e-money, central bank digital currencies and indirect crypto investments. Domestic implementation varies; reporting does not imply an automatic audit.", source: "transparency", credit: "OECD · consolidated CRS and exchange timetable in Research and heritage sources" },
+];
+
+function contextPassage(group: string): Scene[] {
+  return governanceContext.filter(passage => passage.group === group).map(passage => ({
+    label: passage.label,
+    place: PLACES.away,
+    className: "scene-centre scene-long",
+    content: <Statement kicker={passage.kicker} title={passage.title}>
+      {passage.value !== undefined ? <p className="voyage-stat"><CountUp value={passage.value} prefix={passage.prefix ?? ""} suffix={passage.suffix ?? ""} /><span>{passage.line}</span></p> : <p className="voyage-line">{passage.line}</p>}
+      <p className="voyage-aside">{passage.aside}</p>
+      <p className="voyage-note"><a href={stewardshipSources[passage.source]} target="_blank" rel="noopener noreferrer">{passage.credit}</a></p>
+    </Statement>,
+  }));
+}
+
 export const homeScenes: Scene[] = [
   opening,
   {
@@ -208,6 +255,7 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
+  ...contextPassage("readiness"),
   ...photoPassage("heritage-stewardship", ["Heritage craftsmanship", "Across generations", "Art and creation"]),
   {
     label: "Enduring stewardship",
@@ -237,6 +285,8 @@ export const homeScenes: Scene[] = [
     ),
   },
   ...photoPassage("judgement-context", ["Considered work", "Measured thinking", "Considered curation"]),
+  ...contextPassage("jurisdictions"),
+  ...contextPassage("notification"),
   {
     label: "Workspaces",
     tone: "paper",
@@ -273,6 +323,8 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
+  ...contextPassage("mapping"),
+  ...contextPassage("communication"),
   {
     label: "Local time",
     place: PLACES.under,
@@ -357,6 +409,7 @@ export const homeScenes: Scene[] = [
     ),
   })),
   ...photoPassage("industry-interest", ["Construction", "Manufacturing", "Precision", "Solar energy", "Wind energy"]),
+  ...contextPassage("capital"),
   {
     label: "Capital in transition",
     place: PLACES.away,
@@ -372,6 +425,7 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
+  ...contextPassage("operations"),
   {
     label: "Membership",
     place: PLACES.aside,
@@ -480,6 +534,7 @@ export const homeScenes: Scene[] = [
     ),
   },
   ...photoPassage("apac-destinations", ["Private aviation", "Across borders", "Australian coast", "Northland coast", "New Zealand"]),
+  ...contextPassage("transparency"),
   {
     label: "Release 2",
     place: PLACES.away,
