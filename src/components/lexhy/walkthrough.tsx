@@ -8,11 +8,11 @@ export const memberSteps = [
     title: "Make yourself at home",
     text: "By invitation only. Choose your plan once invited.",
   },
-  { title: "Start with a question", text: "Ask Lexhy a question any time." },
+  { title: "Start with a question", text: "Use private Lexhy AI for general information and read the latest legal and tax updates." },
   { title: "Find the right firm", text: "Pick a topic and country, and see your matched firm." },
-  { title: "A conversation, not a search", text: "Tap Call now and join on Teams." },
-  { title: "Keep the important points", text: "Read your call summary afterwards." },
-  { title: "Meet your network", text: "Join a Curated Circle and find members near you." },
+  { title: "Free 30-minute scoping calls", text: "Scope your question with a Lexhy network firm on Microsoft Teams." },
+  { title: "Keep the important points", text: "Read your call summary and organise documents and context in collaborative workspaces." },
+  { title: "Meet your network", text: "Curated Circle networking events, member discovery swipes and opt-in geolocation." },
 ];
 export const firmSteps = [
   {

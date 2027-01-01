@@ -26,7 +26,7 @@ const groups = [
       ["Southeast Asian languages", "Regional language support with AI Singapore’s SEA-LION."],
       ["Independent AI safety testing", "Testing with AI Verify Foundation’s Moonshot toolkit. Planned testing is not certification."],
       ["Multi-model AI council", "Different models cross-check important answers. Agreement is not a guarantee of correctness."],
-      ["Cadence · Networking tracker", "A networking fitness tracker for dealmakers to follow their relationship-building activity."],
+      ["Cadence · Networking trackers · Planned Release 2", "A networking fitness tracker for dealmakers to follow their relationship-building activity."],
       ["Stronger member safety", "Improved community protections."],
     ],
   },
@@ -68,7 +68,7 @@ export function FeatureCatalogue({ label = "View all features" }: { label?: stri
         <section className="member-detail-group">
           <h3>Options for invited members</h3>
           <dl className="member-feature-list">
-            <div><dt>Standard · S$800/month</dt><dd>Curated Circles, nearby members, private AI, firm matching and lawyer access.</dd></div>
+            <div><dt>Standard · S$800/month</dt><dd>Free 30-minute scoping calls with Lexhy network firms; Curated Circle networking events, swipes and opt-in geolocation; latest legal and tax updates; collaborative workspaces; human expertise supported by AI-enabled operations.</dd></div>
             <div><dt>Plus · extra S$300/month</dt><dd>An add-on to Standard, including 60 minutes with network lawyers each week.</dd></div>
             <div><dt>Founding members · S$3,800 year one</dt><dd>Then S$635/month. All prices are in Singapore dollars; paying does not grant admission.</dd></div>
           </dl>

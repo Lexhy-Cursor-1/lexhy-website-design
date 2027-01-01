@@ -60,9 +60,9 @@ import { Index, PictureCard, Statement } from "./parts";
 import { PLACES } from "./timeline";
 
 const pillars = [
-  { title: "Time", line: "Make room for what matters.", place: PLACES.right },
-  { title: "Curation", line: "Carefully chosen. Cultivated over time.", place: PLACES.left },
-  { title: "Network", line: "Turn proximity into possibility.", place: PLACES.low },
+  { title: "Time", line: "Free 30-minute scoping calls with Lexhy network firms.", place: PLACES.right },
+  { title: "Curation", line: "Curated Circle networking events and member discovery swipes.", place: PLACES.left },
+  { title: "Network", line: "Opt-in geolocation to discover nearby members.", place: PLACES.low },
 ];
 
 const worlds = [
@@ -445,7 +445,7 @@ const releaseOne = [
   {
     title: "Circles",
     kicker: "Curated Circles",
-    line: "Shared interests. A meeting of minds in small, invitation-only groups.",
+    line: "Curated Circle networking events and member discovery swipes. Invitation-only.",
     image: hotelConversation.url,
     alt: "Three professionals reviewing documents in a refined wood-panelled hotel lounge",
     width: 1600,
@@ -454,7 +454,7 @@ const releaseOne = [
   {
     title: "Nearby",
     kicker: "Members near me",
-    line: "Closer in distance. Find nearby members, with opt-in visibility.",
+    line: "Opt-in geolocation to find nearby members. You control location sharing.",
     image: singapore.url,
     alt: "Singapore’s Marina Bay skyline lit at night",
     width: 1400,
@@ -463,7 +463,7 @@ const releaseOne = [
   {
     title: "Ask Lexhy",
     kicker: "Private AI",
-    line: "Room to think. Private Lexhy AI, hosted in Singapore.",
+    line: "Human expertise supported by AI-enabled operations. Private Lexhy AI, hosted in Singapore.",
     image: hands.url,
     alt: "A hand on a phone resting on a laptop at a wooden desk",
     width: 1400,
@@ -472,7 +472,7 @@ const releaseOne = [
   {
     title: "Lawyer calls",
     kicker: "Human expertise",
-    line: "A human perspective. Speak with vetted network lawyers on Microsoft Teams.",
+    line: "Free 30-minute scoping calls with Lexhy network firms on Microsoft Teams.",
     image: laptop.url,
     alt: "An open laptop on a wooden table by a window",
     width: 1067,
@@ -481,7 +481,7 @@ const releaseOne = [
   {
     title: "Matching",
     kicker: "AI firm matching",
-    line: "The right mind for the matter. Match with a firm by topic and country.",
+    line: "Match with a Lexhy network firm by topic and country.",
     image: library.url,
     alt: "A long, warmly lit historic library hall",
     width: 1400,
@@ -496,7 +496,7 @@ const releaseTwo = [
     text: "Testing with AI Verify Foundation’s Moonshot toolkit.",
   },
   { title: "AI council", text: "Multiple models cross-check important answers." },
-  { title: "Cadence", text: "A networking fitness tracker for dealmakers." },
+  { title: "Cadence · Planned Release 2", text: "Networking trackers for relationship-building activity. Not part of Release 1." },
   { title: "Stronger member safety", text: "Improved community protections." },
 ];
 
@@ -506,9 +506,10 @@ const tiers = [
     price: "S$800",
     per: "/ month",
     points: [
-      "Curated Circles and nearby members",
-      "Private AI",
-      "Firm matching & lawyer access",
+      "Curated Circle networking events, swipes & opt-in geolocation",
+      "Free 30-minute scoping calls with Lexhy network firms",
+      "Latest legal and tax updates & collaborative workspaces",
+      "Human expertise supported by AI-enabled operations",
     ],
   },
   {
@@ -597,8 +598,8 @@ export const homeScenes: Scene[] = [
     className: "scene-centre scene-long",
     content: (
       <Statement kicker="APAC · Legal & tax minds" title="Speed of judgment, your moat.">
-        <p className="voyage-line">Data gives you signals. Judgment gives them meaning.</p>
-        <p className="voyage-aside">AI helps frame the question. Your circle adds perspective. Independent legal and tax minds help you weigh the consequences.</p>
+        <p className="voyage-line">Latest legal and tax updates. Human expertise supported by AI-enabled operations.</p>
+        <p className="voyage-aside">Free 30-minute scoping calls with Lexhy network firms help frame your question. Collaborative workspaces organise documents and shared context.</p>
         <div className="voyage-actions"><JudgmentDetails /></div>
         <p className="voyage-note">Lexhy connects you; the law firm provides advice. You retain the decision.</p>
       </Statement>
@@ -614,16 +615,16 @@ export const homeScenes: Scene[] = [
     className: `scene-pillar scene-${title === "Curation" ? "clients" : title.toLowerCase()}`,
     content: (
       <>
-        <p className="voyage-kicker">Your performance engine · 0{i + 1}</p>
+        <p className="voyage-kicker">Release 1 · 0{i + 1}</p>
         <h2>{title}</h2>
         <p className="voyage-line">{line}</p>
       </>
     ),
   })),
   ...[
-    { title: "View", line: "Different minds. A wider view.", assembly: 4, place: PLACES.right, className: "scene-time" },
-    { title: "Together", line: "Connected through shared values.", assembly: 5, place: PLACES.left, className: "scene-clients" },
-    { title: "Forward", line: "Move forward, together.", assembly: 6, place: PLACES.right, className: "scene-time" },
+    { title: "Updates", line: "Latest legal and tax updates. General information, not personalised advice.", assembly: 4, place: PLACES.right, className: "scene-time" },
+    { title: "Workspaces", line: "Collaborative workspaces for documents, context and permissions.", assembly: 5, place: PLACES.left, className: "scene-clients" },
+    { title: "Expertise", line: "Human expertise supported by AI-enabled operations.", assembly: 6, place: PLACES.right, className: "scene-time" },
   ].map(({ title, line, assembly, place, className }): Scene => ({
     label: title,
     place: {
@@ -633,7 +634,7 @@ export const homeScenes: Scene[] = [
     className: `scene-pillar ${className}`,
     content: (
       <>
-        <p className="voyage-kicker">A curated circle</p>
+        <p className="voyage-kicker">Release 1 · Member features</p>
         <h2>{title}</h2>
         <p className="voyage-line">{line}</p>
       </>
@@ -657,12 +658,12 @@ export const homeScenes: Scene[] = [
     anchors: ["thesis"],
     className: "scene-centre",
     content: (
-      <Statement kicker="Your performance engine" title="Transform how you do business.">
+      <Statement kicker="Release 1 · Member features" title="What membership includes.">
         <Index
           items={[
-            { title: "Time for better judgement." },
-            { title: "Curated Circles. Cultivated with care." },
-            { title: "A curated network. New possibilities." },
+            { title: "Free 30-minute scoping calls with Lexhy network firms." },
+            { title: "Curated Circle networking events, swipes and opt-in geolocation." },
+            { title: "Latest legal and tax updates, collaborative workspaces and human expertise supported by AI-enabled operations." },
           ]}
         />
       </Statement>
@@ -679,13 +680,13 @@ export const homeScenes: Scene[] = [
     content: (
       <div className="voyage-split" data-fit>
         <div>
-          <p className="voyage-kicker">Your network, nearby</p>
+          <p className="voyage-kicker">Release 1 · Opt-in geolocation</p>
           <h2>
             Meet nearby.
             <br />
             Connect in a Circle.
           </h2>
-          <p className="voyage-line">At the airport. Across the city. Find your circle nearby.</p>
+          <p className="voyage-line">Discover nearby members using opt-in geolocation and member discovery swipes.</p>
           <div className="voyage-actions">
             <Link to="/how-it-works" className="voyage-button">
               See how it works <ArrowRight size={15} />
@@ -708,9 +709,9 @@ export const homeScenes: Scene[] = [
     anchors: ["release-1"],
     className: "scene-release",
     content: (
-      <Statement kicker="Release 1 · Available now" title="A meeting of minds.">
+      <Statement kicker="Release 1 · Available now" title="Your member features.">
         <p className="voyage-aside">
-          Curated Circles. Nearby members. Private AI. Lawyer calls. Firm matching.
+          Free 30-minute scoping calls with Lexhy network firms. Curated Circle networking events. Member discovery swipes. Opt-in geolocation. Latest legal and tax updates. Collaborative workspaces. Human expertise supported by AI-enabled operations.
         </p>
         <p className="voyage-note">
           Lexhy connects you with independent network lawyers; the law firm provides advice.
@@ -730,8 +731,8 @@ export const homeScenes: Scene[] = [
     place: PLACES.away,
     className: "scene-centre",
     content: (
-      <Statement kicker="Curated Circles · By invitation" title="A closer circle.">
-        <p className="voyage-line">An interest shared. A conversation opened. A meeting of minds.</p>
+      <Statement kicker="Release 1 · Curated Circles" title="Networking events. Member swipes.">
+        <p className="voyage-line">Curated Circle networking events and member discovery swipes within the invitation-only community.</p>
         <p className="voyage-note">Illustrative shared interests, not photographs of Lexhy members or organised events.</p>
       </Statement>
     ),
@@ -859,7 +860,7 @@ export const homeScenes: Scene[] = [
     anchors: ["coming-soon"],
     className: "scene-centre",
     content: (
-      <Statement kicker="Launch date to be announced" title="Coming in Release 2">
+      <Statement kicker="Planned Release 2 · Date to be announced" title="Planned for Release 2">
         <Index items={releaseTwo} />
         <p className="voyage-aside">Planned features. Independent testing is not certification.</p>
         <div className="voyage-actions"><FeatureCatalogue label="Compare current and planned features" /></div>

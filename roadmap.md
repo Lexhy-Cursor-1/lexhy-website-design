@@ -1,5 +1,7 @@
 # Lexhy current work
 
+- [x] Replace aspirational member copy with explicit Release 1 capabilities across the home journey, guide, walkthrough and full feature list; verify phone and desktop and retain Cadence as planned Release 2.
+
 - [x] Add medical cold-chain photography to the industry passage and verify it on phone and desktop.
 
 - [ ] Replace Singapore F1 racing-car photograph with spectators in a luxury private viewing area; waiting on a suitable commercially licensed photograph from the owner.
