@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import type { Scene } from "./journey";
 import { Statement } from "./parts";
 import { PLACES } from "./timeline";
+import { FeatureCatalogue, JudgmentDetails } from "../member-details";
 
 export const guideScenes: Scene[] = [
   {
@@ -19,6 +20,7 @@ export const guideScenes: Scene[] = [
           <Link to="." search={(prev) => prev} hash="walkthrough" className="voyage-button">
             See the walkthrough <ArrowRight size={15} />
           </Link>
+          <FeatureCatalogue />
         </div>
       </div>
     ),
@@ -37,7 +39,10 @@ export const guideScenes: Scene[] = [
             People where it matters.
           </>
         }
-      />
+      >
+        <p className="voyage-aside">Information starts the conversation. Context and experienced minds help you decide what matters.</p>
+        <div className="voyage-actions"><JudgmentDetails /></div>
+      </Statement>
     ),
   },
 ];

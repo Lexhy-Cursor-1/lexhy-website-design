@@ -35,6 +35,7 @@ import marina from "@/assets/superyacht-marina.webp.asset.json";
 import castle from "@/assets/himeji-castle.webp.asset.json";
 import river from "@/assets/singapore-river.webp.asset.json";
 import { MoreDialogs } from "../more-dialogs";
+import { FeatureCatalogue, JudgmentDetails } from "../member-details";
 import { PhoneMockup } from "../phone-mockup";
 import type { Scene } from "./journey";
 import { Index, PictureCard, Statement } from "./parts";
@@ -441,6 +442,7 @@ const opening: Scene = {
           <Link to="/" hash="release-1" className="voyage-button">
             Explore the circle <ArrowRight size={15} />
           </Link>
+          <FeatureCatalogue />
         </div>
       </div>
   ),
@@ -465,8 +467,10 @@ export const homeScenes: Scene[] = [
     className: "scene-centre scene-long",
     content: (
       <Statement kicker="APAC · Legal & tax minds" title="Speed of judgment, your moat.">
-        <p className="voyage-line">Regional perspective. Independent legal and tax minds.</p>
-        <p className="voyage-aside">Match with a network firm by topic and country. Lexhy connects you; the law firm provides advice.</p>
+        <p className="voyage-line">Data gives you signals. Judgment gives them meaning.</p>
+        <p className="voyage-aside">AI helps frame the question. Your circle adds perspective. Independent legal and tax minds help you weigh the consequences.</p>
+        <div className="voyage-actions"><JudgmentDetails /></div>
+        <p className="voyage-note">Lexhy connects you; the law firm provides advice. You retain the decision.</p>
       </Statement>
     ),
   },
@@ -579,6 +583,7 @@ export const homeScenes: Scene[] = [
         <p className="voyage-note">
           Lexhy connects you with independent network lawyers; the law firm provides advice.
         </p>
+        <div className="voyage-actions"><FeatureCatalogue label="See the complete feature list" /></div>
       </Statement>
     ),
   },
@@ -714,6 +719,7 @@ export const homeScenes: Scene[] = [
       <Statement kicker="Launch date to be announced" title="Coming in Release 2">
         <Index items={releaseTwo} />
         <p className="voyage-aside">Planned features. Independent testing is not certification.</p>
+        <div className="voyage-actions"><FeatureCatalogue label="Compare current and planned features" /></div>
       </Statement>
     ),
   },

@@ -946,3 +946,58 @@ html:not([data-voyage-tone]) body:has(.voyage:not(.is-still)) {
 .more-dialog .demo-frame-wrap.fullscreen {
   position: fixed;
 }
+
+.member-details .member-detail-group {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+.member-details h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 25px;
+  line-height: 1.25;
+  font-weight: 400;
+}
+.member-detail-note {
+  margin: 8px 0 16px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.member-feature-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 28px;
+}
+.member-feature-list > div {
+  min-width: 0;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+.member-feature-list dt {
+  margin-bottom: 5px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.member-feature-list dd,
+.judgment-example p {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.judgment-example {
+  margin-top: 26px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--secondary);
+}
+.judgment-example .eyebrow { margin-bottom: 12px; }
+.judgment-example strong { display: block; margin-top: 16px; font-size: 15px; }
+@media (max-width: 600px) {
+  .member-feature-list { grid-template-columns: minmax(0, 1fr); }
+  .member-details h3 { font-size: 22px; }
+  .judgment-example { padding: 16px; }
+}
