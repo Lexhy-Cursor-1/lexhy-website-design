@@ -155,7 +155,7 @@ function contextPassage(group: "readiness" | "jurisdictions" | "substance"): Sce
   const passages = {
     readiness: {
       label: "Legal preparation", kicker: "Wealth transfer · Legal readiness", title: "Intent needs a plan.",
-      content: <><p className="voyage-stat"><CountUp value={37} suffix="%" /><span>Have a formal plan covering all their wealth, approved by lawyers.</span></p><p className="voyage-aside">38% say spouses and 55% say children are only partly aware or unaware of transfer plans. Map assets, ownership and geography; bring the family into the conversation.</p><p className="voyage-note">HSBC · December 2026 · 3,085 current owners globally, not APAC-only. Communication gaps are not measured losses.</p></>,
+      content: <><p className="voyage-stat"><CountUp value={37} suffix="%" /><span>Have a formal plan covering all their wealth, supported by experts.</span></p><p className="voyage-aside">38% say spouses and 55% say children are only partly aware or unaware of transfer plans. Map assets, ownership and geography; bring the family into the conversation.</p><p className="voyage-note">HSBC · December 2026 · 3,085 current owners globally, not APAC-only. Communication gaps are not measured losses. Survey definition in sources.</p></>,
     },
     jurisdictions: {
       label: "Jurisdiction benchmarks", kicker: "APAC · Inheritance & tax", title: "One region. Different rules.",
