@@ -2,7 +2,7 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import type { Pose } from "./timeline";
-import { LOGO_DESIGNS, SLICE_COUNT, doorSliceAt, sliceAt, sliceLayout } from "./logo-slices";
+import { LOGO_DESIGNS, SLICE_COUNT, portalSliceAt, sliceAt, sliceLayout } from "./logo-slices";
 
 const STAGE = 0x0f231d;
 const IVORY = 0xf4ecda;
@@ -131,8 +131,13 @@ export function createNetworkScene(canvas: HTMLCanvasElement): NetworkScene {
       camera.updateProjectionMatrix();
     },
     render(pose, time, dragYaw, dragPitch) {
-      camera.position.set(0, pose.camY, 8.5);
-      camera.lookAt(0, -0.15, 0);
+      const portal = pose.assembly === 0 && pose.connections === 0;
+      const progress = portal ? Math.min(1, Math.max(0, (pose.gate - 0.65) / 0.35)) : 0;
+      const zoom = progress * progress * (3 - 2 * progress);
+      const cameraZ = 8.5 - zoom * 12;
+      camera.position.set(0, pose.camY, cameraZ);
+      camera.lookAt(0, -0.15, Math.min(0, cameraZ - 2));
+      canvas.dataset["portalCameraZ"] = cameraZ.toFixed(3);
       network.position.set(pose.x, pose.y, 0);
       network.scale.setScalar(pose.s);
       emblem.rotation.set(
@@ -142,8 +147,8 @@ export function createNetworkScene(canvas: HTMLCanvasElement): NetworkScene {
       );
       canvas.dataset["logoRotation"] = emblem.rotation.z.toFixed(3);
       slices.forEach((slice, i) => {
-        const plate = pose.assembly === 0 && pose.connections === 0
-          ? doorSliceAt(i, pose.gate)
+        const plate = portal
+          ? portalSliceAt(i, pose.gate)
           : sliceAt(i, pose.assembly);
         slice.position.set(plate.x, plate.y, plate.z);
         slice.rotation.set(plate.rx, plate.ry, plate.rz);

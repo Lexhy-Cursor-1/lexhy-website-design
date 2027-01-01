@@ -139,6 +139,13 @@ export function Journey({ scenes, label }: { scenes: Scene[]; label: string }) {
         pose.assembly = 0;
         pose.connections = 0;
         pose.gate = clamp01(s / 0.5);
+        const expand = smooth(clamp01((pose.gate - 0.25) / 0.4));
+        pose.x = 0;
+        pose.y = (portrait ? -1.3 : -1.25) * (1 - expand) - 0.15 * expand;
+        pose.s = (portrait ? 0.6 : 0.9) * (1 - expand) + 1.6 * expand;
+        pose.camY = 0;
+        pose.turn = 0;
+        pose.pitch = 0;
       }
       const belowWords = activeScene?.place === PLACES.below;
       if (portrait && belowWords) {
@@ -171,6 +178,9 @@ export function Journey({ scenes, label }: { scenes: Scene[]; label: string }) {
             opacity = smooth(1 - clamp01((Math.abs(distance) - 0.2) / 0.32));
             block.style.transform = `translate3d(0, ${(distance * 70).toFixed(1)}px, 0)`;
             block.classList.toggle("is-current", opacity > 0.6);
+          }
+          if (scenes[index]?.place === PLACES.openingDoor) {
+            opacity *= 1 - smooth(clamp01(s / 0.22));
           }
           block.style.opacity = opacity.toFixed(3);
         });

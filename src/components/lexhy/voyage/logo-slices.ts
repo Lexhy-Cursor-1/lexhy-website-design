@@ -30,6 +30,30 @@ export function doorSliceAt(index: number, opening: number): SlicePose {
   };
 }
 
+/** Eight whole L silhouettes unlock into a deep, rotating geometric aperture. */
+export function portalSliceAt(index: number, opening: number): SlicePose {
+  const t = Math.min(1, Math.max(0, opening));
+  const leaf = doorSliceAt(index, Math.min(1, t / 0.45));
+  const p = Math.min(1, Math.max(0, (t - 0.32) / 0.34));
+  const blend = p * p * (3 - 2 * p);
+  const angle = index * Math.PI / 4 + (t - 0.32) * 0.7;
+  const target: SlicePose = {
+    x: Math.cos(angle) * 1.25,
+    y: Math.sin(angle) * 1.25,
+    z: -index * 0.22,
+    rx: 0,
+    ry: 0,
+    rz: angle - Math.PI / 4,
+    scale: 0.85,
+  };
+  const mix = (a: number, b: number) => a + (b - a) * blend;
+  return {
+    x: mix(leaf.x, target.x), y: mix(leaf.y, target.y), z: mix(leaf.z, target.z),
+    rx: mix(leaf.rx, target.rx), ry: mix(leaf.ry, target.ry), rz: mix(leaf.rz, target.rz),
+    scale: mix(leaf.scale, target.scale),
+  };
+}
+
 export function sliceLayout(index: number, design: number): SlicePose {
   const side = index % 2 === 0 ? -1 : 1;
   const layer = Math.floor(index / 2);

@@ -1,7 +1,20 @@
 import { describe, expect, it } from "vitest";
-import { LOGO_DESIGNS, SLICE_COUNT, doorSliceAt, sliceAt, sliceLayout } from "@/components/lexhy/voyage/logo-slices";
+import { LOGO_DESIGNS, SLICE_COUNT, doorSliceAt, portalSliceAt, sliceAt, sliceLayout } from "@/components/lexhy/voyage/logo-slices";
 
 describe("Lexhy L slice assemblies", () => {
+  it("opens whole L elements into an eight-part aperture with distinct depth levels", () => {
+    const portal = Array.from({ length: SLICE_COUNT }, (_, i) => portalSliceAt(i, 1));
+    expect(new Set(portal.map(p => p.z)).size).toBe(8);
+    for (let i = 0; i < SLICE_COUNT; i++) {
+      expect(portalSliceAt(i, 0)).toEqual(sliceLayout(i, 0));
+      const p = portalSliceAt(i, 1);
+      expect(Math.hypot(p.x, p.y)).toBeCloseTo(1.25);
+      expect(p.scale).toBeCloseTo(0.85);
+      for (let t = 0; t <= 1; t += 0.01) {
+        expect(Object.values(portalSliceAt(i, t)).every(Number.isFinite)).toBe(true);
+      }
+    }
+  });
   it("opens two complete Lexhy door leaves without fragmenting their layers", () => {
     for (let i = 0; i < SLICE_COUNT; i++) {
       const closed = sliceLayout(i, 0);
