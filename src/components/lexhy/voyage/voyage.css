@@ -456,13 +456,7 @@
 
 /* Keep the business group and document review clear in portrait crops. */
 .voyage-card img[alt="Three professionals reviewing documents in a refined wood-panelled hotel lounge"] {
-  filter: saturate(0.8) sepia(0.1) brightness(0.98) contrast(1.02);
   object-position: 53% center;
-}
-.voyage [data-run="curated-circle-experience"] img[alt="Four suited professionals in discussion around a table in a refined contemporary meeting space"],
-.voyage [data-run="curated-circle-experience"] img[alt="Formula 1 racing car taking a corner at the Singapore Grand Prix"],
-.voyage [data-run="curated-circle-experience"] img[alt="Australian Open tennis match in a packed Rod Laver Arena in Melbourne"] {
-  filter: saturate(0.8) sepia(0.06) brightness(1) contrast(1.03);
 }
 .voyage .voyage-card img[alt="Formula 1 racing car taking a corner at the Singapore Grand Prix"] {
   height: auto;
@@ -471,10 +465,6 @@
 .voyage .voyage-card img[alt="Australian Open tennis match in a packed Rod Laver Arena in Melbourne"] {
   height: auto;
   aspect-ratio: 4 / 3;
-}
-.voyage [data-run="curated-circle-experience"] img[alt="Close-up of hands gently breaking fresh bread, with no face shown"],
-.voyage [data-run="curated-circle-experience"] img[alt="Japanese kaiseki appetisers arranged in delicate ceramic bowls and dishes on a warm-toned tray"] {
-  filter: saturate(0.55) sepia(0.08) brightness(0.96) contrast(1.03);
 }
 
 /* Unlabelled editorial scenes: the image, not a category name, leads. */
@@ -496,7 +486,6 @@
 .voyage .voyage-card-quiet img[alt^="Classical Chinese characters"] {
   height: auto;
   aspect-ratio: 5 / 4;
-  filter: saturate(0.45) sepia(0.1) brightness(0.95) contrast(1.05);
 }
 /* The action passage fills more of the stage; keep the athletes in frame. */
 .voyage [data-run="release-two-pursuits"] .voyage-card-quiet {
