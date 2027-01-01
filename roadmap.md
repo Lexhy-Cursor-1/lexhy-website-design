@@ -1,5 +1,7 @@
 # Lexhy current work
 
+- [ ] Replace Singapore F1 racing-car photograph with spectators in a luxury private viewing area; waiting on a suitable commercially licensed photograph from the owner.
+
 - [x] Add and verify data centre, solar energy, hospitality and infrastructure photographs in the private-market passage.
 
 - [x] Show the Lexhy mark opening as two complete door leaves on the first screen, and verify scrolling.
