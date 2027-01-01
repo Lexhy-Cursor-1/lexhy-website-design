@@ -27,6 +27,8 @@ import hands from "@/assets/phone-on-desk.webp.asset.json";
 import laptop from "@/assets/laptop-by-window.webp.asset.json";
 import library from "@/assets/historic-library-hall.webp.asset.json";
 import nationalGallery from "@/assets/national-gallery-singapore.webp.asset.json";
+import baliHome from "@/assets/bali-home-view.webp.asset.json";
+import galleryAtrium from "@/assets/national-gallery-atrium.webp.asset.json";
 import philanthropy from "@/assets/planting-together.webp.asset.json";
 import retreat from "@/assets/kyoto-heritage.webp.asset.json";
 import borobudur from "@/assets/borobudur-heritage.webp.asset.json";
@@ -46,7 +48,6 @@ import climbing from "@/assets/cliff-overhang-climbing.webp.asset.json";
 import skiing from "@/assets/skiing-together.webp.asset.json";
 import surfing from "@/assets/surfing-wave.webp.asset.json";
 import marina from "@/assets/superyacht-marina.webp.asset.json";
-import castle from "@/assets/himeji-castle.webp.asset.json";
 import river from "@/assets/singapore-river.webp.asset.json";
 import { MoreDialogs } from "../more-dialogs";
 import { FeatureCatalogue, JudgmentDetails } from "../member-details";
@@ -103,13 +104,22 @@ const worlds = [
     width: 1793, height: 2400,
   },
   {
-    title: "Himeji Castle",
+    title: "Bali home",
     kicker: "",
     line: "",
-    image: castle.url,
-    alt: "Himeji Castle rising above stone walls and trees in Japan",
-    width: 1600,
-    height: 1067,
+    image: baliHome.url,
+    alt: "A luxury Bali villa with an infinity pool overlooking lush greenery at sunset",
+    width: 2800,
+    height: 1867,
+  },
+  {
+    title: "Gallery atrium",
+    kicker: "",
+    line: "",
+    image: galleryAtrium.url,
+    alt: "The light-filled atrium and glass roof of National Gallery Singapore",
+    width: 2800,
+    height: 1882,
   },
   {
     title: "Singapore River",
@@ -562,7 +572,7 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
-  ...photoPassage("network-currency-luxury", ["Himeji Castle", "Yacht marina", "Philanthropy"]),
+  ...photoPassage("network-currency-luxury", ["Philanthropy", "Bali home", "Gallery atrium", "Yacht marina"]),
   {
     label: "Your judgement",
     place: PLACES.away,
