@@ -28,3 +28,6 @@
 - [ ] Ski point-of-view photograph: waiting on a verified free commercial-use image (see OPEN-ITEMS.md).
 - [ ] Release 2 date: waiting on the owner.
 - [ ] Publishing: waiting on Firm Compliance CLEAR and HL OK.
+
+- [x] Add and verify longevity, Lunar New Year, Chinese food and Songkran photographs.
+- [x] Verify the zhuazhou cultural passage without an unrelated stock baby image; the owner has no photo to supply.

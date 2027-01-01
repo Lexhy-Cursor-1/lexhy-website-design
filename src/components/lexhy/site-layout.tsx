@@ -82,6 +82,9 @@ export function SiteFooter() {
             <br />
             Stone inscription photograph: <a href="https://commons.wikimedia.org/wiki/File:Ancient_Chinese_Writing_on_Stone_with_Small_Characters.jpg">Gary Todd via Wikimedia Commons</a>,{" "}
             <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. Cropped and colour-treated. No affiliation or endorsement implied.
+            <br />
+            Songkran photograph: <a href="https://commons.wikimedia.org/wiki/File:Sprinkle_Water_Onto_Buddha_Statue_(66257361).jpeg">Theerawat Sangprakarn via Wikimedia Commons</a>,{" "}
+            <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Resized and colour-treated. No endorsement implied.
           </p>
           <span>© {new Date().getFullYear()} LEXHY</span>
         </div>

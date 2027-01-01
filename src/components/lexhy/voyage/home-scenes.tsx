@@ -7,6 +7,10 @@ import businessWomen from "@/assets/women-business-discussion.webp.asset.json";
 import womanGolf from "@/assets/woman-golf-swing.webp.asset.json";
 import breakingBread from "@/assets/breaking-bread.webp.asset.json";
 import kaiseki from "@/assets/japanese-kaiseki.webp.asset.json";
+import longevity from "@/assets/longevity-tai-chi.webp.asset.json";
+import lunarNewYear from "@/assets/lunar-new-year-family.webp.asset.json";
+import dimSum from "@/assets/chinese-dim-sum.webp.asset.json";
+import songkran from "@/assets/songkran-water-blessing.webp.asset.json";
 import pilatesStudio from "@/assets/luxe-pilates-studio.webp.asset.json";
 import golfCourse from "@/assets/coastal-golf-course.webp.asset.json";
 import changiAirport from "@/assets/changi-airport.webp.asset.json";
@@ -53,6 +57,26 @@ const pillars = [
 ];
 
 const worlds = [
+  {
+    title: "Longevity", kicker: "", line: "", image: longevity.url,
+    alt: "A senior woman practising tai chi outdoors in traditional clothing",
+    width: 2400, height: 1600,
+  },
+  {
+    title: "Lunar New Year", kicker: "", line: "", image: lunarNewYear.url,
+    alt: "A grandmother and children preparing dumplings together for Lunar New Year",
+    width: 2400, height: 1600,
+  },
+  {
+    title: "Chinese food", kicker: "", line: "", image: dimSum.url,
+    alt: "Chinese dim sum in bamboo steamers arranged on a warm wooden dining table",
+    width: 2400, height: 1600,
+  },
+  {
+    title: "Songkran", kicker: "", line: "", image: songkran.url,
+    alt: "A flower-filled water bowl and Buddha statue prepared for Songkran water blessings in Thailand",
+    width: 1793, height: 2400,
+  },
   {
     title: "Himeji Castle",
     kicker: "",
@@ -650,7 +674,18 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
-  ...photoPassage("curated-circle-experience", ["Shared culture", "Breaking bread", "Kaiseki", "Shared tradition", "Shared perspectives", "Pilates studio", "Golf", "Golf together"]),
+  ...photoPassage("curated-circle-experience", ["Shared culture", "Breaking bread", "Kaiseki", "Chinese food", "Lunar New Year", "Songkran", "Shared tradition", "Shared perspectives", "Longevity", "Pilates studio", "Golf", "Golf together"]),
+  {
+    label: "Shared beginnings",
+    place: PLACES.away,
+    className: "scene-centre scene-long",
+    content: (
+      <Statement kicker="Shared traditions" title="Small hands. New possibilities.">
+        <p className="voyage-line">Zhuazhou. A first birthday, symbolic objects and a family’s hopes for the future.</p>
+        <p className="voyage-note">A Chinese cultural tradition, not a prediction of a child’s career.</p>
+      </Statement>
+    ),
+  },
   ...releaseOne.slice(1).map((feature, i): Scene => ({
     label: feature.kicker,
     place: PLACES.under,
