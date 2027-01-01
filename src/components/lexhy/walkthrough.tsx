@@ -10,7 +10,7 @@ export const memberSteps = [
   },
   { title: "Start with a question", text: "Use private Lexhy AI for general information and read the latest legal and tax updates." },
   { title: "Find the right firm", text: "Pick a topic and country, and see your matched firm." },
-  { title: "Free 30-minute scoping calls", text: "Scope your question with a Lexhy network firm on Microsoft Teams." },
+  { title: "Top lawyers on demand", text: "Access Lexhy network firms for free 30-minute scoping calls on Microsoft Teams, subject to firm availability." },
   { title: "Keep the important points", text: "Read your call summary and organise documents and context in collaborative workspaces." },
   { title: "Meet your network", text: "Curated Circle networking events, member discovery swipes and opt-in geolocation." },
 ];

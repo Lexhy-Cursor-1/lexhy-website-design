@@ -34,13 +34,14 @@ export const guideScenes: Scene[] = [
         kicker="Release 1 · By invitation"
         title={
           <>
-            Human expertise.
+            Top lawyers.
             <br />
-            AI-enabled operations.
+            On demand.
           </>
         }
       >
         <p className="voyage-aside">Free 30-minute scoping calls with Lexhy network firms. Curated Circle networking events, member discovery swipes and opt-in geolocation. Latest legal and tax updates and collaborative workspaces. Human expertise supported by AI-enabled operations.</p>
+        <p className="voyage-note">Access through independent Lexhy network firms, subject to firm availability. The law firm provides advice.</p>
         <p className="voyage-note">Cadence networking trackers · Planned Release 2. Not part of Release 1.</p>
         <div className="voyage-actions"><JudgmentDetails /></div>
       </Statement>

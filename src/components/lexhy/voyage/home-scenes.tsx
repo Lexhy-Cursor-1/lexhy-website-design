@@ -471,8 +471,8 @@ const releaseOne = [
   },
   {
     title: "Lawyer calls",
-    kicker: "Human expertise",
-    line: "Free 30-minute scoping calls with Lexhy network firms on Microsoft Teams.",
+    kicker: "Release 1 · Top lawyers on demand",
+    line: "Access top lawyers on demand through Lexhy network firms. Free 30-minute scoping calls on Microsoft Teams, subject to firm availability.",
     image: laptop.url,
     alt: "An open laptop on a wooden table by a window",
     width: 1067,
@@ -507,7 +507,7 @@ const tiers = [
     per: "/ month",
     points: [
       "Curated Circle networking events, swipes & opt-in geolocation",
-      "Free 30-minute scoping calls with Lexhy network firms",
+      "Top lawyers on demand & free 30-minute scoping calls with Lexhy network firms",
       "Latest legal and tax updates & collaborative workspaces",
       "Human expertise supported by AI-enabled operations",
     ],
@@ -661,7 +661,7 @@ export const homeScenes: Scene[] = [
       <Statement kicker="Release 1 · Member features" title="What membership includes.">
         <Index
           items={[
-            { title: "Free 30-minute scoping calls with Lexhy network firms." },
+            { title: "Access to top lawyers on demand. Free 30-minute scoping calls with Lexhy network firms." },
             { title: "Curated Circle networking events, swipes and opt-in geolocation." },
             { title: "Latest legal and tax updates, collaborative workspaces and human expertise supported by AI-enabled operations." },
           ]}
@@ -709,12 +709,12 @@ export const homeScenes: Scene[] = [
     anchors: ["release-1"],
     className: "scene-release",
     content: (
-      <Statement kicker="Release 1 · Available now" title="Your member features.">
+      <Statement kicker="Release 1 · Key feature" title="Top lawyers. On demand.">
         <p className="voyage-aside">
           Free 30-minute scoping calls with Lexhy network firms. Curated Circle networking events. Member discovery swipes. Opt-in geolocation. Latest legal and tax updates. Collaborative workspaces. Human expertise supported by AI-enabled operations.
         </p>
         <p className="voyage-note">
-          Lexhy connects you with independent network lawyers; the law firm provides advice.
+          Access through independent Lexhy network firms, subject to firm availability. The law firm provides advice.
         </p>
         <div className="voyage-actions"><FeatureCatalogue label="See the complete feature list" /></div>
       </Statement>

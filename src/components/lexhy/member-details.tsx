@@ -6,6 +6,7 @@ const groups = [
     title: "Release 1",
     note: "The current member offering · strictly by invitation",
     items: [
+      ["Access to top lawyers on demand · Key feature", "Connect with independent Lexhy network firms by topic and country, subject to firm availability. Free 30-minute scoping calls help frame your question. The law firm provides any legal advice."],
       ["Curated Circles", "Small, invitation-only groups around shared interests and values."],
       ["Opt-in geolocation · Nearby members", "Find nearby members on a dark-green globe. Location sharing and visibility are opt-in."],
       ["Private Lexhy AI", "Singapore-hosted AI for general legal and market information, not legal advice."],
