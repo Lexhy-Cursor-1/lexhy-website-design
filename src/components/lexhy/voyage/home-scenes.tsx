@@ -172,20 +172,20 @@ function contextPassage(group: "readiness" | "jurisdictions" | "substance"): Sce
 
 const inheritanceScenes: Scene[] = [
   {
-    label: "Faraid and testamentary freedom", place: PLACES.away, className: "scene-centre scene-long",
-    content: <Statement kicker="Southeast Asia · Faith, family & succession" title="Inheritance is not one-size-fits-all.">
-      <p className="voyage-line">Testamentary freedom and Faraid follow different rules.</p>
-      <p className="voyage-aside">For Muslim families, Faraid determines heirs and shares. Singapore MUIS guidance describes a wasiat of up to one-third for beneficiaries other than Faraid heirs. A will does not simply override those entitlements.</p>
-      <p className="voyage-note">Singapore: Syariah Court inheritance certificates and civil probate serve different roles. Malaysia, Indonesia and Brunei have their own procedures—not one regional template.</p>
+    label: "Family succession", place: PLACES.away, className: "scene-centre scene-long",
+    content: <Statement kicker="APAC · Family & succession" title="Plan for continuity.">
+      <p className="voyage-line">Family values. Clear intentions. Local expertise.</p>
+      <p className="voyage-aside">Succession rules differ across jurisdictions. Bring ownership, family expectations and business leadership into one conversation.</p>
+      <p className="voyage-note">Detailed inheritance rules and local procedures in sources. Independent firms provide advice.</p>
       <StewardshipEvidence />
     </Statement>,
   },
   {
     label: "Continuity and lawful structures", place: PLACES.away, className: "scene-centre scene-long",
     content: <Statement kicker="Business continuity · Independent local advice" title="Preserve purpose. Respect rights.">
-      <p className="voyage-line">Hibah. Trusts and waqf. Holding structures. Agreed heir settlements.</p>
-      <p className="voyage-aside">Lifetime gifts require valid completion and local review. Trusts, waqf, holding companies and shareholder agreements raise distinct ownership, control and succession questions—not guaranteed exemptions. Takharruj depends on the consent of the heirs involved.</p>
-      <p className="voyage-note">Singapore’s 2004 Mohamed Ismail case illustrates contested testamentary declarations. Heritage continuity and disputed estates are context, not Lexhy outcomes. Lexhy connects; independent firms advise.</p>
+      <p className="voyage-line">Ownership. Leadership. Shared responsibilities.</p>
+      <p className="voyage-aside">Consider how an enterprise is owned and led as generations change. Structures need local review and respect for family rights.</p>
+      <p className="voyage-note">Planning options and historical examples in sources—not guaranteed outcomes. Lexhy connects; independent firms advise.</p>
       <StewardshipEvidence />
     </Statement>,
   },
