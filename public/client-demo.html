@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="LEXHY client app — demonstration.">
+<style>
+/* host reset — mirrors what the preview platform injects, so the page renders
+   identically on Lovable, Netlify, Vercel or any plain static host */
+html{color-scheme:light dark}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<title>Counsel and Context</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#F8F8F6;--card:#FFFFFF;--ink:#102D26;--ink-2:#102D26;--muted:#65736E;
+  --line:#DDE3DF;--line-soft:#EEF2EF;
+  --burgundy:#173D33;--ochre:#88734A;--teal:#1E6A58;--brand:#173D33;--sage:#EEF2EF;--held:#65736E;
+  --shadow:0 1px 2px rgba(31,25,20,.05),0 8px 24px rgba(31,25,20,.06);
+  --display:"Lora",Georgia,serif;
+  --body:"Nunito Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"Nunito Sans",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:15px;
+  line-height:1.55;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;overflow:hidden}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.015em;margin:0;text-wrap:balance}
+.tnum{font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit}
+:is(button,select):focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+.dot.live{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(30,106,88,.45)}50%{box-shadow:0 0 0 6px rgba(30,106,88,0)}}
+
+/* ---------- mobile-first chrome ---------- */
+.topbar{flex:0 0 auto;background:var(--card);border-bottom:1px solid var(--line);
+  padding:calc(9px + env(safe-area-inset-top,0px)) 16px 9px;display:flex;align-items:center;gap:11px}
+.appbar{display:flex;align-items:center;gap:11px;width:100%;margin:0 auto;min-width:0}
+.brand{display:flex;align-items:center;gap:8px;flex:0 0 auto;color:var(--brand)}
+.logo{width:26px;height:26px;flex:0 0 auto}
+.wm{font-family:var(--display);font-size:19px;font-weight:600;letter-spacing:.04em;color:var(--ink)}
+.who{font-size:11px;color:var(--muted);line-height:1.25;flex:1 1 auto;min-width:0}
+.who b{display:block;color:var(--ink);font-weight:600;font-size:12px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.credits{flex:0 0 auto;text-align:right;font-size:11px;color:var(--muted);line-height:1.2}
+.credits b{display:block;font-family:var(--display);font-size:17px;color:var(--burgundy)}
+
+main{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain}
+.page{max-width:1060px;margin:0 auto;padding:18px 16px 26px}
+
+/* bottom tabs on phone, top pills on wide */
+#nav{flex:0 0 auto;display:flex;background:var(--card);border-top:1px solid var(--line);
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));gap:2px;z-index:6}
+#nav button{position:relative;flex:1 1 0;border:0;background:transparent;padding:7px 2px;border-radius:11px;
+  cursor:pointer;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-size:10px;font-weight:500;min-height:46px;transition:.16s}
+#nav button svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round}
+#nav button[aria-current="page"]{color:var(--burgundy);background:var(--line-soft)}
+.badge{position:absolute;top:3px;left:50%;transform:translateX(3px);background:var(--burgundy);color:#fff;
+  font-size:8.5px;font-weight:700;border-radius:999px;padding:1px 4px;line-height:1.4}
+
+.view[hidden]{display:none!important}
+.view{animation:vin .26s cubic-bezier(.22,.7,.3,1)}
+@keyframes vin{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.push{animation:pin .28s cubic-bezier(.22,.7,.3,1)}
+@keyframes pin{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+h2.vt{font-size:22px}
+.lede{color:var(--ink-2);max-width:62ch;margin:7px 0 0;font-size:13.5px}
+.eyebrow{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--burgundy);margin:0 0 6px}
+h3.sec{font-size:16px;margin-top:22px}
+
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;margin-top:14px;
+  background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stats div{background:var(--card);padding:13px 14px}
+.stats .v{font-family:var(--display);font-size:23px;line-height:1.1}
+.stats .k{font-size:10.5px;color:var(--muted);margin-top:3px}
+
+.term{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.termhead{display:flex;align-items:center;gap:8px;padding:10px 14px;
+  border-bottom:1px solid var(--line-soft);font-size:11px;color:var(--muted)}
+.feed{font-family:var(--mono);font-size:11.5px;max-height:320px;overflow-y:auto}
+.ev{display:flex;gap:9px;padding:9px 14px;border-bottom:1px solid var(--line-soft);align-items:baseline}
+.ev:last-child{border-bottom:0}
+.ev.new{animation:evin .45s cubic-bezier(.22,.7,.3,1)}
+@keyframes evin{from{opacity:0;transform:translateY(-7px);background:var(--line-soft)}to{opacity:1;transform:none}}
+.ev .ts{color:var(--muted);flex:0 0 auto}
+.ev .tp{flex:0 0 62px;font-weight:500;font-size:10px;letter-spacing:.03em}
+.ev .msg{color:var(--ink-2);flex:1 1 auto;font-family:var(--body);font-size:12.5px;line-height:1.45}
+.ev .msg b{color:var(--ink);font-weight:600}
+
+.gantt{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:var(--card);
+  padding:14px;overflow-x:auto}
+svg.gc,svg.cg{display:block;width:100%;height:auto}
+svg.gc{min-width:600px}svg.cg{min-width:610px}
+
+select{padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--card);
+  color:var(--ink);font-size:12.5px;font-weight:500;min-height:38px}
+.bench{display:grid;grid-template-columns:1fr;gap:11px;margin-top:14px}
+.lw{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;
+  text-align:left;cursor:pointer;width:100%;transition:transform .16s,box-shadow .16s,border-color .16s;
+  animation:cin .3s backwards cubic-bezier(.22,.7,.3,1)}
+@keyframes cin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.lw:active{transform:scale(.99)}
+.lw .nm{font-family:var(--display);font-size:17px}
+.lw .fm{font-size:11.5px;color:var(--muted);margin-top:1px}
+.av{display:flex;align-items:center;gap:6px;font-size:11.5px;margin-top:8px;font-weight:500}
+.ranks{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.rk{font-size:10px;font-weight:600;padding:3px 7px;border-radius:5px}
+.rk.ch{background:color-mix(in srgb,var(--burgundy) 11%,transparent);color:var(--burgundy)}
+.rk.l5{background:color-mix(in srgb,var(--teal) 13%,transparent);color:var(--teal)}
+.stars{color:var(--ochre);font-size:11px;letter-spacing:1px}
+.sp{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.tag{font-size:10px;padding:3px 7px;border-radius:999px;background:var(--line-soft);color:var(--ink-2)}
+.arrow{float:right;color:var(--muted)}
+
+.back{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 15px;
+  font-size:12.5px;font-weight:500;cursor:pointer;min-height:38px}
+.pcall{padding:14px;margin-top:14px}
+.cta{margin-top:10px;width:100%;padding:13px;border:0;border-radius:10px;background:var(--burgundy);
+  color:#fff;font-weight:600;font-size:13.5px;cursor:pointer;min-height:46px;transition:.18s}
+.cta[disabled]{background:var(--teal);cursor:default}
+.panels{display:grid;grid-template-columns:1fr;gap:11px;margin-top:16px}
+.panel{padding:15px}
+.panel h3{font-size:15px}.panel .sub{font-size:10.5px;color:var(--muted);margin-top:2px}
+.rrow{display:flex;justify-content:space-between;gap:11px;padding:8px 0;
+  border-bottom:1px solid var(--line-soft);font-size:12.5px;align-items:baseline}
+.rrow:last-child{border-bottom:0}
+.rrow .area{color:var(--muted);font-size:11.5px}
+.kv{display:flex;gap:10px;font-size:12.5px;padding:6px 0}
+.kv .k{min-width:92px;color:var(--muted);font-size:11px;flex:0 0 auto}
+
+/* pricing tiers */
+.tiers{display:grid;grid-template-columns:1fr;gap:9px;margin-top:10px}
+.tier{border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;cursor:pointer;
+  background:var(--card);text-align:left;width:100%;transition:.16s}
+.tier[aria-pressed="true"]{border-color:var(--burgundy);
+  background:color-mix(in srgb,var(--burgundy) 5%,var(--card))}
+.tier .tn{font-size:13px;font-weight:600;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.tier .tp2{font-family:var(--display);font-size:16px;white-space:nowrap}
+.tier .td{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.45}
+
+/* money */
+.row{display:flex;flex-wrap:wrap;gap:11px;align-items:center;padding:14px;
+  border-bottom:1px solid var(--line-soft)}
+.row:last-child{border-bottom:0}
+.row .main{flex:1 1 180px;min-width:0}
+.row .ref{font-family:var(--display);font-size:16px}
+.row .sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+.amt{font-family:var(--display);font-size:20px;white-space:nowrap}
+.pill{font-size:10px;font-weight:600;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.pill.due{background:color-mix(in srgb,var(--ochre) 14%,transparent);color:var(--ochre)}
+.pill.paid{background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--teal)}
+.pill.ok{background:color-mix(in srgb,var(--sage) 42%,transparent);color:#173D33}
+.pay{padding:11px 16px;border:0;border-radius:9px;background:var(--burgundy);color:#fff;
+  font-weight:600;font-size:12.5px;cursor:pointer;min-height:42px}
+.pay[disabled]{background:var(--teal);cursor:default}
+.ghost{padding:10px 14px;border:1px solid var(--line);border-radius:9px;background:transparent;
+  font-size:12.5px;font-weight:500;cursor:pointer;min-height:40px}
+
+/* the passport, compact */
+.pp{border:1px solid var(--line);border-radius:11px;overflow:hidden;margin-top:11px;background:var(--ground)}
+.pp .top{background:#173D33;color:#EEF2EF;padding:9px 12px;display:flex;align-items:baseline;gap:9px;
+  font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase}
+.pp .top b{font-weight:500;letter-spacing:.1em}
+.pp .top .code{margin-left:auto}
+.pp .body{padding:12px}
+.pp .fld{margin-top:9px}
+.pp .fld:first-child{margin-top:0}
+.pp .l{font-family:var(--mono);font-size:8px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--muted);margin:0}
+.pp .v{font-size:12.5px;margin:1px 0 0;line-height:1.45}
+.pp .v.big{font-family:var(--display);font-size:17px;letter-spacing:-.01em}
+.pp .mrz{margin-top:11px;padding-top:9px;border-top:1px solid var(--line-soft);font-family:var(--mono);
+  font-size:8.5px;letter-spacing:.07em;color:var(--ink-2);overflow-x:auto;white-space:nowrap;line-height:1.8}
+.stamps{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:8px;
+  padding:0 12px 12px}
+.stamp{border:1.3px solid var(--burgundy);color:var(--burgundy);border-radius:4px;padding:7px 5px 6px;
+  text-align:center;font-family:var(--mono);transform:rotate(-1.4deg)}
+.stamp:nth-child(2n){transform:rotate(1.2deg);border-color:var(--teal);color:var(--teal)}
+.stamp .f{font-size:9px;font-weight:500;text-transform:uppercase;line-height:1.3;letter-spacing:.03em}
+.stamp .d{font-size:8px;margin-top:5px;padding-top:4px;border-top:1px solid currentColor;opacity:.9}
+.stamp.pend{border-style:dashed;border-color:var(--ochre);color:var(--ochre)}
+.stamp.none{border-style:dashed;border-color:var(--line);color:var(--muted);transform:none}
+
+/* ask composer, news scanner */
+#ask{width:100%;margin-top:11px;padding:11px 12px;border:1px solid var(--line);border-radius:11px;
+  background:var(--ground);color:var(--ink);font:inherit;font-size:13.5px;resize:vertical;min-height:74px}
+#ask:focus{outline:2px solid var(--teal);outline-offset:1px}
+.askbtns{display:flex;gap:9px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.askbtns .sigbtn{flex:1 1 150px;margin-top:0}
+.sigbtn.alt{background:var(--card);color:var(--burgundy);border:1px solid var(--burgundy)}
+.sigbtn.alt[disabled]{background:var(--card);border-color:var(--teal);color:var(--teal)}
+.gc{margin-top:13px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;
+  background:var(--ground);display:flex;gap:11px;align-items:flex-start}
+.gc .ini{flex:0 0 40px;height:40px;border-radius:50%;background:var(--burgundy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:15px}
+.gc h4{margin:0;font-size:14px;font-family:var(--body);font-weight:600}
+.gc .r{font-size:11px;color:var(--muted);margin:2px 0 0}
+.gc ul{margin:9px 0 0;padding:0;list-style:none;font-size:11.5px;color:var(--ink-2);line-height:1.6}
+.gc li{position:relative;padding-left:13px;margin-top:4px}
+.gc li::before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;
+  border-radius:50%;background:var(--teal)}
+.why{font-size:10.5px;color:var(--teal);font-weight:600;margin:0 0 5px;
+  letter-spacing:.02em;display:flex;gap:6px;flex-wrap:wrap}
+.news{padding:13px 14px;border-bottom:1px solid var(--line-soft);display:flex;gap:11px}
+.news:last-child{border-bottom:0}
+.news .rail{flex:0 0 3px;border-radius:2px;background:var(--ochre)}
+.news h4{font-size:13.5px;font-weight:600;margin:0;line-height:1.4;font-family:var(--body)}
+.news .meta{font-size:10px;color:var(--muted);margin:3px 0 0;letter-spacing:.03em;text-transform:uppercase}
+.news .exp{font-size:11.5px;color:var(--ink-2);margin:7px 0 0;line-height:1.5}
+.news .exp b{color:var(--ink)}
+.news .ask{margin-top:8px;padding:6px 11px;border:1px solid var(--line);border-radius:999px;
+  background:var(--card);font-size:11.5px;font-weight:600;cursor:pointer;min-height:32px;color:var(--burgundy)}
+.scan{display:flex;gap:14px;padding:12px 14px;border-bottom:1px solid var(--line);align-items:center;flex-wrap:wrap}
+.scan p{margin:0;font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.scan b{display:block;font-family:var(--display);font-size:19px;color:var(--ink);letter-spacing:-.01em}
+
+/* narrate, deadlines, performance */
+.nar{margin-top:14px;padding:14px;display:flex;gap:12px;align-items:flex-start}
+.mic{flex:0 0 52px;height:52px;border-radius:50%;border:0;background:var(--burgundy);color:#fff;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s}
+.mic[data-on="1"]{background:var(--teal);animation:micp 1.6s ease-in-out infinite}
+@keyframes micp{0%,100%{box-shadow:0 0 0 0 rgba(30,106,88,.4)}50%{box-shadow:0 0 0 12px rgba(30,106,88,0)}}
+.mic svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round}
+.wave{display:flex;gap:3px;align-items:flex-end;height:20px;margin-top:8px}
+.wave i{width:3px;background:var(--teal);border-radius:2px;animation:wv .9s ease-in-out infinite}
+@keyframes wv{0%,100%{height:4px}50%{height:18px}}
+.tx{font-size:13px;color:var(--ink-2);margin-top:8px;line-height:1.5}
+.shareto{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.sh{padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);
+  font-size:11.5px;font-weight:500;cursor:pointer;min-height:32px}
+.sh[aria-pressed="true"]{background:var(--burgundy);border-color:var(--burgundy);color:#fff}
+.dl{display:flex;gap:11px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line-soft)}
+.dl:last-child{border-bottom:0}
+.dl .bd{flex:1 1 auto;min-width:0}
+.dl .t1{display:block;font-size:12.5px;font-weight:600}
+.dl .t2{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45}
+.cd{font-family:var(--mono);font-size:14px;font-weight:500;white-space:nowrap;text-align:right}
+.cd small{display:block;font-size:9px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);font-family:var(--body);margin-top:1px}
+.perf{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:9px;
+  background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.perf div{background:var(--card);padding:10px}
+.perf .pv{font-family:var(--display);font-size:18px}
+.perf .pk{font-size:9.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+
+/* buy signal + inbox watch */
+.signal{margin-top:14px;padding:14px}
+.sigbtn{width:100%;margin-top:9px;padding:12px;border:0;border-radius:10px;background:var(--burgundy);
+  color:#fff;font-weight:600;font-size:13px;cursor:pointer;min-height:44px}
+.sigbtn[disabled]{background:var(--teal);cursor:default}
+.match{display:flex;gap:9px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line-soft);font-size:12.5px}
+.match:last-child{border-bottom:0}
+.drop{display:flex;gap:11px;padding:12px 14px;border-bottom:1px solid var(--line-soft)}
+.drop:last-child{border-bottom:0}
+.drop .sev{flex:0 0 3px;border-radius:2px}
+.drop .bd{flex:1 1 auto;min-width:0}
+.drop .t1{font-size:12.5px;font-weight:600}
+.drop .t2{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+.drop .ac{margin-top:7px;display:flex;gap:6px;flex-wrap:wrap}
+.mini{padding:6px 11px;border:1px solid var(--line);border-radius:8px;background:transparent;
+  font-size:11.5px;font-weight:500;cursor:pointer;min-height:32px}
+.mini.p{background:var(--burgundy);border-color:var(--burgundy);color:#fff}
+
+/* updates — mobile push styling */
+.ping{display:flex;gap:11px;padding:13px 14px;border-bottom:1px solid var(--line-soft);
+  animation:cin .3s backwards}
+.ping:last-child{border-bottom:0}
+.ping .ic{flex:0 0 32px;height:32px;border-radius:9px;display:flex;align-items:center;
+  justify-content:center;font-size:13px;font-weight:700;color:#fff}
+.ping .bd{flex:1 1 auto;min-width:0}
+.ping .hd{display:flex;gap:8px;align-items:baseline;justify-content:space-between}
+.ping .ti{font-size:13px;font-weight:600;line-height:1.35}
+.ping .tm{font-size:10px;color:var(--muted);white-space:nowrap}
+.ping .bo{font-size:12.5px;color:var(--ink-2);margin-top:3px;line-height:1.5}
+.ping .wy{font-size:11px;color:var(--teal);margin-top:6px;display:flex;gap:5px;align-items:baseline}
+
+.graphwrap{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);
+  padding:14px;overflow-x:auto}
+.cg .edge{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);
+  animation:draw .7s .1s forwards cubic-bezier(.4,.5,.2,1)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.legend{display:flex;flex-wrap:wrap;gap:10px 17px;margin-top:11px;font-size:11px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:6px}
+.tablewrap{margin-top:13px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:500px}
+th,td{text-align:left;padding:10px 13px;border-bottom:1px solid var(--line-soft)}
+th{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+.note{font-size:11.5px;color:var(--muted);margin-top:12px;max-width:70ch}
+.std{display:grid;grid-template-columns:1fr;gap:1px;margin-top:14px;background:var(--line);
+  border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.std div{background:var(--card);padding:15px}
+.std .v{font-family:var(--display);font-size:22px;color:var(--burgundy)}
+.std .k{font-size:12px;font-weight:600;margin-top:5px}
+.std .d{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+.foot{font-size:11px;color:var(--muted);margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
+
+/* ---------- wider screens ---------- */
+@media (min-width:760px){
+  body{font-size:15px}
+  .topbar{padding:10px 20px}
+  .topbar{order:-2}
+  #nav{order:-1;border-top:0;border-bottom:1px solid var(--line);background:var(--card);
+    padding:7px 20px calc(7px + 0px);gap:3px;flex:0 0 auto;justify-content:flex-start}
+  .appbar{gap:14px;max-width:1060px}
+  #nav button{flex:0 0 auto;flex-direction:row;gap:7px;font-size:12.5px;padding:8px 14px;
+    border-radius:999px;min-height:38px}
+  #nav button svg{width:15px;height:15px}
+  .page{padding:22px 20px 56px}
+  h2.vt{font-size:26px}.lede{font-size:14px}
+  .stats{grid-template-columns:repeat(5,1fr)}
+  .bench{grid-template-columns:repeat(auto-fill,minmax(256px,1fr))}
+  .panels{grid-template-columns:repeat(auto-fit,minmax(272px,1fr))}
+  .tiers{grid-template-columns:repeat(3,1fr)}
+  .std{grid-template-columns:repeat(auto-fit,minmax(202px,1fr))}
+  .lw:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--burgundy)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>:root{--ground:#F8F8F6;--card:#FFFFFF;--ink:#102D26;--ink-2:#102D26;--muted:#65736E;--line:#DDE3DF;--line-soft:#EEF2EF;--burgundy:#173D33;--ochre:#88734A;--teal:#1E6A58;--brand:#173D33;--display:"Lora",Georgia,serif;--body:"Nunito Sans",Arial,sans-serif;--mono:"Nunito Sans",Arial,sans-serif;color-scheme:light}body{background:#F8F8F6;color:#102D26}h1,h2,h3{font-weight:400}*{scrollbar-color:#65736E #EEF2EF}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style></head>
+<body>
+<div class="topbar"><div class="appbar">
+  <div class="brand"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><rect x="5" y="15" width="30" height="75" rx="9"/><rect x="5" y="62" width="53" height="28" rx="9"/><rect x="65" y="10" width="30" height="75" rx="9"/><rect x="42" y="10" width="53" height="28" rx="9"/></g><g stroke="var(--ground)" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="1.5 4"><line x1="11" y1="83" x2="50" y2="83"/><line x1="50" y1="17" x2="89" y2="17"/></g></svg><span class="wm">LEXHY</span></div>
+  <div class="who"><b>Guan Heng Holdings Pte Ltd</b>H Teo</div>
+  <div class="credits"><b id="cred" class="tnum">240</b>credits</div>
+</div></div>
+
+<main id="main"><div class="page">
+
+  <div class="view" id="v-live">
+    <p class="eyebrow">Operations</p>
+    <h2 class="vt">Everything happening on your matters, as it happens</h2>
+    <p class="lede">Lawyers starting and finishing, work handed between firms, agents running,
+      documents built. Nothing here is a status someone remembered to update.</p>
+    <div class="card nar">
+      <button class="mic" type="button" id="mic" data-on="0" aria-label="Start narrating">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/>
+        <path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
+      <div style="flex:1 1 auto;min-width:0">
+        <h3 style="font-size:15px">Narrate an update</h3>
+        <p style="font-size:11.5px;color:var(--muted);margin:3px 0 0">Say what changed. It is
+          transcribed, added to your context, and reaches the firms you pick immediately.</p>
+        <div id="nar-out"></div></div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="term"><div class="termhead">
+      <span class="dot live" style="background:var(--teal)"></span><span>Live activity</span>
+      <span style="margin-left:auto" class="tnum" id="now"></span></div>
+      <div class="feed" id="feed"></div></div>
+    <h3 class="sec">Deadlines and delivery</h3>
+    <p class="lede">Statutory dates the app tracks for you, and what counsel has committed to
+      deliver. Both count down in real time.</p>
+    <div class="card" id="dls" style="margin-top:11px"></div>
+    <h3 class="sec">Inbox watch</h3>
+    <p class="lede">A context-aware agent reads your mailbox for instructions that went out and never
+      came back. It looks only at threads involving counsel, and it never replies on your behalf.</p>
+    <div class="card" id="drops" style="margin-top:11px"></div>
+    <h3 class="sec">How your counsel and agents are performing</h3>
+    <p class="lede">Measured by the platform on your matters, not reported by the firms. A committed
+      date that slips is recorded whether or not anyone mentions it.</p>
+    <div class="card" id="scorecard" style="margin-top:11px"></div>
+    <h3 class="sec">Workstreams</h3>
+    <div class="gantt"><svg class="gc" id="gc" role="img"
+      aria-label="Gantt chart of five workstreams with progress against planned dates"></svg></div>
+  </div>
+
+  <div class="view" id="v-find" hidden>
+    <p class="eyebrow">Counsel</p>
+    <h2 class="vt">Say what is happening. Your GC takes it, or six people who could.</h2>
+    <p class="lede">There is no directory to browse. You describe the situation in your own words.
+      Hand it to your own general counsel, or see who in the network the platform puts against it,
+      read off the context you have already released.</p>
+    <div class="card signal">
+      <h3 style="font-size:15.5px">What is happening</h3>
+      <p style="font-size:12px;color:var(--muted);margin:4px 0 0">Type it or say it. Half a sentence
+        is enough. Either see who could take it, or hand it straight to your own general counsel
+        and let her decide. Nothing is instructed, and your name is not disclosed to anyone you do
+        not pick.</p>
+      <textarea id="ask" rows="3" placeholder="Our Vietnamese distributor wants to be bought out instead of renewed, and they are claiming the trademark over there is theirs."></textarea>
+      <div class="askbtns">
+        <button class="mic" type="button" id="mic2" data-on="0" aria-label="Narrate the situation">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/>
+          <path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
+        <button class="sigbtn" type="button" id="ask-go">Suggest counsel</button>
+        <button class="sigbtn alt" type="button" id="ask-gc">Route to your GC</button>
+      </div>
+      <div id="ask-out"></div>
+    </div>
+    <div class="bench" id="bench"></div>
+    <h3 class="sec">Who is awake</h3>
+    <p class="lede">Nine time zones, Dubai to Auckland. Availability is part of the match, not a
+      separate thing you have to check.</p>
+    <div class="card" id="clocks" style="display:flex;margin-top:11px;overflow-x:auto"></div>
+    <h3 class="sec">Who gets on this platform</h3>
+    <p class="lede">Four gates, applied to the <em>practice</em> rather than the individual, and retested each year. The fourth is new, and it is the one most firms now fail.</p>
+    <div class="std">
+      <div><p class="v">70%</p><p class="k">Of each firm's fee earners</p>
+        <p class="d">Qualified and trained at an Am&nbsp;Law&nbsp;100 or Magic Circle firm. Below that, a practice is not admitted, however well regarded locally.</p></div>
+      <div><p class="v">5 years+</p><p class="k">Minimum post-qualification</p>
+        <p class="d">No one reaches a client here while they are still learning the job. Median across the network is eleven.</p></div>
+      <div><p class="v">Ranked</p><p class="k">Chambers and Legal&nbsp;500</p>
+        <p class="d">Firm and individual rankings recorded at admission, refreshed each edition.</p></div>
+      <div><p class="v">Fluent</p><p class="k">Working with agents</p>
+        <p class="d">Runs supervised agents on live matters and signs personally for what they produce. The platform records the override rate &mdash; never changing an agent's output is not reviewing it.</p></div>
+      <div><p class="v">One each</p><p class="k">Deliberately different</p>
+        <p class="d">Members are admitted for the specialism the network lacks, one firm per market.</p></div>
+    </div>
+  </div>
+
+  <div class="view" id="v-prof" hidden></div>
+
+  <div class="view" id="v-upd" hidden>
+    <p class="eyebrow">Targeted to you</p>
+    <h2 class="vt">Only what touches your structure or your business</h2>
+    <p class="lede">The platform reads your group, your trade lanes and your open matters, then
+      watches the sources that move them &mdash; tariff schedules, gazettes, regulators. What lands
+      here is what has exposure behind it. Everything else is filtered out.</p>
+    <div class="card" id="news" style="margin-top:14px"></div>
+    <h3 class="sec">From the lawyer who acts for you</h3>
+    <div class="card" id="pings" style="margin-top:11px"></div>
+    <p class="note">Every item names the thing in your own file that put it there. Nothing is sent
+      on a topic you have no exposure to, and nothing is inferred from data you have not released.</p>
+  </div>
+
+  <div class="view" id="v-money" hidden>
+    <p class="eyebrow">One place</p>
+    <h2 class="vt">Identity, engagement and payment, without leaving the app</h2>
+    <p class="lede">Verified once, relied on by every firm you release it to. Engage and pay in the
+      same session as the call.</p>
+    <div class="card" id="kyc" style="margin-top:14px;padding:15px"></div>
+    <h3 class="sec">Credits</h3>
+    <div class="card" id="creditbox" style="margin-top:10px;padding:15px"></div>
+    <h3 class="sec">Engagement letters</h3>
+    <div class="card" id="letters" style="margin-top:10px"></div>
+    <h3 class="sec">Invoices</h3>
+    <div class="card" id="invs" style="margin-top:10px"></div>
+  </div>
+
+  <div class="view" id="v-ctx" hidden>
+    <p class="eyebrow">Your context</p>
+    <h2 class="vt">What travels with you, and what does not</h2>
+    <p class="lede">A lawyer three time zones away is useful within the hour because they are not
+      starting from nothing. What you gave us once can travel &mdash; where you release it, for the
+      matter named, and never onward.</p>
+    <div class="graphwrap"><svg class="cg" id="cg" role="img"
+      aria-label="Map of six categories of your information and which network firms may see each"></svg>
+      <div class="legend">
+        <span><svg width="18" height="8" aria-hidden="true"><line x1="0" y1="4" x2="18" y2="4" stroke="var(--burgundy)" stroke-width="2"/></svg>Released</span>
+        <span><svg width="18" height="8" aria-hidden="true"><line x1="0" y1="4" x2="18" y2="4" stroke="var(--ochre)" stroke-width="2" stroke-dasharray="5 4"/></svg>Requested</span>
+        <span><span class="dot" style="background:var(--held)"></span>Held privately</span>
+        <span>Tap any card to isolate.</span></div></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>What</th><th>Firm</th><th>Status</th><th>For</th></tr></thead>
+      <tbody id="grid"></tbody></table></div>
+    <p class="note">A release lets that firm read one category for the matter named. It carries no
+      billing information and cannot be passed to a third firm. Withdraw it and the firm is told.</p>
+    <p class="foot">Prototype for discussion. People, firms, rankings, pricing and activity shown
+      are illustrative. LEXHY is the technology platform, not a law firm. Counsel labels are anonymous examples.</p>
+  </div>
+
+</div></main>
+
+<nav id="nav" aria-label="Sections">
+  <button type="button" data-v="live" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>Live</button>
+  <button type="button" data-v="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Counsel</button>
+  <button type="button" data-v="upd"><span class="badge" id="badge">3</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>Updates</button>
+  <button type="button" data-v="money"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/></svg>Money</button>
+  <button type="button" data-v="ctx"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M8.3 7.2l7.4 3.6M8.3 16.8l7.4-3.6"/></svg>Context</button>
+</nav>
+
+<script>
+const FIRMS=[
+ {id:"bh",name:"Singapore counsel",city:"Singapore",tz:"Asia/Singapore",anchor:true,cost:1,
+  ch:[["Private Wealth Law, Singapore","Band 3"]],l5:[["Private Client, Singapore","Tier 3"]],
+  note:"STEP Private Client Awards 2025 — Boutique Firm of the Year"},
+ {id:"kr",name:"Malaysia counsel",city:"Kuala Lumpur",tz:"Asia/Kuala_Lumpur",cost:.62,
+  ch:[["Corporate/M&A, Malaysia","Band 3"],["Private Wealth Law, Malaysia","Band 2"]],
+  l5:[["Corporate and M&A, Malaysia","Tier 3"]]},
+ {id:"sd",name:"Indonesia counsel",city:"Jakarta",tz:"Asia/Jakarta",cost:.55,
+  ch:[["Corporate/M&A, Indonesia","Band 4"]],l5:[["Corporate and M&A, Indonesia","Tier 4"]]},
+ {id:"mc",name:"Hong Kong counsel",city:"Hong Kong",tz:"Asia/Hong_Kong",cost:1.15,
+  ch:[["Dispute Resolution, Hong Kong","Band 2"]],l5:[["Dispute Resolution, Hong Kong","Tier 1"]]},
+ {id:"kw",name:"New Zealand counsel",city:"Auckland",tz:"Pacific/Auckland",cost:.78,
+  ch:[["Private Wealth Law, New Zealand","Band 2"]],l5:[["Private Client and Trusts, NZ","Tier 2"]]},
+ {id:"em",name:"UAE counsel",city:"Dubai",tz:"Asia/Dubai",cost:1.05,
+  ch:[["Private Wealth Law, UAE","Band 3"]],l5:[["Private Client, UAE","Tier 2"]]}];
+
+const LAWYERS=[
+ {perf:[97,"2.8d","9 min"],f:"kw",n:"Aroha Whitiora",t:"Partner",pqe:11,rate:780,stars:5,rev:23,trained:"Freshfields, London",
+  centres:"London · Hong Kong",langs:"English, te reo Māori",sp:["Trusts","Succession"],onCall:true,
+  ch:[["Private Wealth Law, New Zealand","Band 2"]],l5:[["Private Client and Trusts","Leading Individual"]],
+  bio:"Advises founding families on cross-border trust structures and the New Zealand foreign trust regime. Sits on two family councils as independent adviser."},
+ {perf:[94,"3.4d","14 min"],f:"kr",n:"Nadia Rahman",t:"Partner",pqe:12,rate:640,stars:5,rev:31,trained:"Linklaters, Singapore",
+  centres:"Singapore · Kuala Lumpur",langs:"English, Bahasa Malaysia",sp:["Corporate","Family business"],onCall:false,
+  ch:[["Corporate/M&A, Malaysia","Band 3"]],l5:[["Corporate and M&A, Malaysia","Next Generation Partner"]],
+  bio:"Acts for Malaysian family groups on intergenerational share transfers and the governance that follows. Regular counsel on Bursa-listed family holdings."},
+ {perf:[88,"5.1d","41 min"],f:"mc",n:"Gregory Tam",t:"Senior Counsel",pqe:16,rate:1150,stars:4,rev:44,trained:"Skadden, New York",
+  centres:"New York · Hong Kong",langs:"English, Cantonese, Mandarin",sp:["Disputes","Corporate"],onCall:false,
+  ch:[["Dispute Resolution, Hong Kong","Band 1"]],l5:[["Dispute Resolution, Hong Kong","Hall of Fame"]],
+  bio:"Shareholder and estate disputes in Hong Kong and offshore, frequently where a succession plan has failed. Appears in the Court of Final Appeal."},
+ {perf:[91,"4.2d","26 min"],f:"sd",n:"Bimo Hartono",t:"Partner",pqe:8,rate:480,stars:4,rev:12,trained:"Allen & Overy, London",
+  centres:"London · Jakarta",langs:"English, Bahasa Indonesia",sp:["Corporate","Real assets"],onCall:false,
+  ch:[["Corporate/M&A, Indonesia","Up and Coming"]],l5:[["Corporate and M&A, Indonesia","Rising Star"]],
+  bio:"Indonesian holding structures, foreign ownership limits and land tenure for families investing outside the operating business."},
+ {perf:[96,"3.0d","12 min"],f:"em",n:"Layla Haddad",t:"Partner",pqe:10,rate:920,stars:5,rev:18,trained:"Clifford Chance, Dubai",
+  centres:"London · Dubai",langs:"English, Arabic",sp:["Funds","Family business"],onCall:true,
+  ch:[["Private Wealth Law, UAE","Band 3"]],l5:[["Private Client, UAE","Leading Individual"]],
+  bio:"DIFC foundations and family office establishment, and the redeployment of family capital into funds and real assets across the Gulf."},
+ {perf:[98,"2.4d","7 min"],f:"bh",n:"Teo Hui Ling",t:"Head of Corporate & Financial",pqe:14,rate:850,stars:5,rev:37,
+  trained:"Latham & Watkins, Singapore",centres:"Singapore · Hong Kong",langs:"English, Mandarin",
+  sp:["Corporate","Funds"],onCall:false,ch:[["Chambers Asia-Pacific","Ranked since 2019"]],
+  l5:[["Corporate and M&A, Singapore","Recommended"]],
+  bio:"Fourteen years in M&A and finance across multiple jurisdictions. Leads the corridor work where a family's operating company crosses a border."},
+ {perf:[93,"3.9d","19 min"],f:"mc",n:"Priya Raghavan",t:"Counsel",pqe:6,rate:520,stars:4,rev:9,trained:"Davis Polk, Hong Kong",
+  centres:"Hong Kong · Singapore",langs:"English, Tamil, Hindi",sp:["Disputes","Real assets"],onCall:false,
+  ch:[["Dispute Resolution, Hong Kong","Associate to Watch"]],l5:[["Dispute Resolution, Hong Kong","Rising Star"]],
+  bio:"Trust and estate litigation, with a growing practice in cross-border asset tracing for family disputes."}];
+
+const SPECS=["Succession","Corporate","Disputes","Funds","Family business","Trusts","Real assets"];
+const ITEMS=[{id:"struct",cat:"Structure",label:"Group and shareholding chart"},
+ {id:"auth",cat:"Authority",label:"Who may instruct, and for what"},
+ {id:"kyc",cat:"Identity",label:"Verified identity and source of wealth"},
+ {id:"hist",cat:"History",label:"Matters closed, and their outcomes"},
+ {id:"docs",cat:"Documents",label:"Constitutional documents"},
+ {id:"pref",cat:"Preferences",label:"Billing currency, reporting, contact"}];
+const GRANTS=[{i:"struct",f:"kr",s:"granted",m:"Share transfer — Malaysian subsidiary"},
+ {i:"auth",f:"kr",s:"granted",m:"Share transfer — Malaysian subsidiary"},
+ {i:"kyc",f:"kr",s:"granted",m:"Share transfer — Malaysian subsidiary"},
+ {i:"docs",f:"kr",s:"granted",m:"Share transfer — Malaysian subsidiary"},
+ {i:"struct",f:"bh",s:"granted",m:"All matters"},{i:"auth",f:"bh",s:"granted",m:"All matters"},
+ {i:"kyc",f:"bh",s:"granted",m:"All matters"},{i:"hist",f:"bh",s:"granted",m:"All matters"},
+ {i:"docs",f:"bh",s:"granted",m:"All matters"},{i:"pref",f:"bh",s:"granted",m:"All matters"},
+ {i:"kyc",f:"sd",s:"pending",m:"Jakarta holding review"},
+ {i:"struct",f:"sd",s:"pending",m:"Jakarta holding review"}];
+const WORK=[
+ {n:"Share transfer — Malaysian subsidiary",firm:"Malaysia counsel",s:-26,e:14,p:.72},
+ {n:"Singapore law opinion on transfer",firm:"Singapore counsel",s:-12,e:5,p:.55},
+ {n:"Wills, LPA and succession pack",firm:"Singapore counsel",s:-40,e:-4,p:1},
+ {n:"Jakarta holding review",firm:"Indonesia counsel",s:2,e:30,p:0},
+ {n:"Fractional GC — rolling queue",firm:"Singapore counsel",s:-50,e:45,p:.48}];
+const EVENTS=[
+ ["work","<b>Nadia Rahman</b> opened <b>Share transfer</b> — drafting the transfer instrument",-4],
+ ["agent","Agent <b>cap-table reconcile</b> finished — 3 discrepancies flagged",-11],
+ ["build","Artifact built: <b>Shareholders' agreement v3</b> — ready for your review",-26],
+ ["handoff","Handoff <b>Malaysia counsel → Singapore counsel</b> — Singapore law opinion",-48],
+ ["clear","Conflicts cleared for <b>Indonesia counsel</b> — no client name disclosed",-63],
+ ["work","<b>Teo Hui Ling</b> logged 2.4h — review of Malaysian counsel's draft",-92],
+ ["agent","Agent <b>deadline-watch</b> armed — ACRA filing due 14 days",-140],
+ ["build","Artifact built: <b>Group structure chart v2</b> — released to Malaysia counsel",-185],
+ ["work","<b>Aroha Whitiora</b> closed <b>Wills, LPA and succession pack</b> — executed copies filed",-240]];
+const QUEUE=[
+ ["work","<b>Gregory Tam</b> joined the call — shareholder dispute, preliminary view"],
+ ["agent","Agent <b>bundle-prepare</b> started — assembling 41 documents"],
+ ["build","Artifact built: <b>Board resolution — capital increase</b> — awaiting signature"],
+ ["clear","Conflicts cleared for <b>Hong Kong counsel</b> — corridor reference issued"],
+ ["handoff","Handoff <b>Singapore counsel → New Zealand counsel</b> — NZ trust review"]];
+const TYPE={work:["var(--burgundy)","WORK"],agent:["var(--teal)","AGENT"],build:["var(--ochre)","BUILD"],
+ handoff:["var(--burgundy)","HANDOFF"],clear:["var(--teal)","CLEARED"],
+ ctx:["var(--ochre)","CONTEXT"]};
+const PINGS=[
+ {t:"Malaysia raises the threshold for foreign shareholding consent",
+  b:"The Ministry of Investment has lifted the review threshold for transfers involving non-resident holders. Your pending transfer sits below the new line, so consent is no longer required.",
+  w:"You released Structure to Malaysia counsel — Malaysian subsidiary",by:"Nadia Rahman",m:12,c:"var(--burgundy)",i:"MY"},
+ {t:"Singapore: GST rate change confirmed for 2027",
+  b:"Announced at Budget. Affects invoicing on Singapore-supplied services from 1 January. Your fractional GC subscription will be re-rated automatically.",
+  w:"You are billed in SGD on a Singapore engagement",by:"Teo Hui Ling",m:190,c:"var(--teal)",i:"SG"},
+ {t:"Indonesia tightens beneficial ownership reporting",
+  b:"New filing obligation for holding entities with foreign UBOs, first returns due within 90 days of incorporation. Relevant before the Jakarta structure is settled.",
+  w:"Jakarta holding review is on your workstream list",by:"Bimo Hartono",m:1420,c:"var(--ochre)",i:"ID"}];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&(?!(amp|lt|gt|#?\w+);)/g,"&amp;").replace(/<(?!\/?b>)/g,"&lt;");
+const firmOf=id=>FIRMS.find(f=>f.id===id);
+const T=tz=>new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:tz}).format(new Date());
+const Hr=tz=>+new Intl.DateTimeFormat("en-GB",{hour:"2-digit",hour12:false,timeZone:tz}).format(new Date());
+const Dy=tz=>new Intl.DateTimeFormat("en-GB",{weekday:"short",timeZone:tz}).format(new Date());
+const isOpen=tz=>{const h=Hr(tz),d=Dy(tz);return h>=9&&h<18&&d!=="Sat"&&d!=="Sun"};
+const avail=l=>isOpen(firmOf(l.f).tz)?"in hours":(l.onCall?"on call":null);
+const aCol=a=>a==="in hours"?"var(--teal)":a==="on call"?"var(--ochre)":"var(--muted)";
+const clock=m=>T2(new Date(Date.now()+m*60000));
+const T2=d=>new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",hour12:false,
+  timeZone:"Asia/Singapore"}).format(d);
+const ago=m=>m<60?m+"m":m<1440?Math.round(m/60)+"h":Math.round(m/1440)+"d";
+const stars=n=>"★".repeat(n)+"☆".repeat(5-n);
+const money=n=>"S$"+n.toLocaleString("en-SG");
+
+let iso=null,view="live",feed=[...EVENTS],qi=0,credits=240,tier="base";
+
+function go(v,push){
+  ["live","find","prof","upd","money","ctx"].forEach(k=>$("v-"+k).hidden=(k!==v));
+  [...$("nav").children].forEach(b=>b.setAttribute("aria-current",
+    (b.dataset.v===v||(v==="prof"&&b.dataset.v==="find"))?"page":"false"));
+  const el=$("v-"+v);el.classList.remove("view","push");void el.offsetWidth;
+  el.classList.add(push?"push":"view");view=v;$("main").scrollTop=0;
+  if(v==="ctx")drawGraph();if(v==="live")drawGantt();
+  if(v==="upd"){const b=$("badge");if(b)b.remove()}
+}
+$("nav").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b)go(b.dataset.v)});
+
+function drawStats(){
+  const n=LAWYERS.filter(l=>avail(l)==="in hours").length;
+  $("stats").innerHTML=`<div><p class="v" style="color:var(--teal)">${n}</p><p class="k">Lawyers in hours</p></div>
+   <div><p class="v">2</p><p class="k">Agents running</p></div>
+   <div><p class="v">3</p><p class="k">Artifacts this week</p></div>
+   <div><p class="v">4</p><p class="k">Open workstreams</p></div>
+   <div><p class="v tnum">S$3,201</p><p class="k">Outstanding</p></div>`;
+}
+function renderFeed(isNew){
+  $("feed").innerHTML=feed.map((e,i)=>{const[c,lb]=TYPE[e[0]];
+    return `<div class="ev${isNew&&i===0?" new":""}"><span class="ts tnum">${clock(e[2])}</span>
+      <span class="tp" style="color:${c}">${lb}</span><span class="msg">${e[1]}</span></div>`}).join("");
+  $("now").textContent=clock(0)+" SGT";
+}
+function drawGantt(){
+  const W=880,rowH=44,top=34,LX=236,pad=14,H=WORK.length*rowH+top+20,D0=-56,D1=52,span=D1-D0;
+  const x=d=>LX+((d-D0)/span)*(W-LX-pad);let ticks="";
+  for(let d=D0;d<=D1;d+=14)ticks+=`<line x1="${x(d)}" y1="${top-8}" x2="${x(d)}" y2="${H-14}"
+    stroke="var(--line-soft)"/><text x="${x(d)}" y="${top-14}" font-size="9.5" text-anchor="middle"
+    fill="var(--muted)" font-family="Inter,sans-serif">${d===0?"today":(d<0?d:"+"+d)+"d"}</text>`;
+  const bars=WORK.map((w,i)=>{const y=top+i*rowH,x0=x(w.s),bw=Math.max(x(w.e)-x0,6);
+    const done=w.p>=1,col=done?"var(--teal)":w.p>0?"var(--burgundy)":"var(--held)";
+    return `<g><text x="0" y="${y+15}" font-size="11" font-weight="600" fill="var(--ink)"
+       font-family="Inter,sans-serif">${esc(w.n.length>30?w.n.slice(0,29)+"…":w.n)}</text>
+      <text x="0" y="${y+28}" font-size="9.5" fill="var(--muted)" font-family="Inter,sans-serif">${esc(w.firm)}</text>
+      <rect x="${x0}" y="${y+6}" width="${bw}" height="17" rx="5" fill="var(--line-soft)"/>
+      <rect x="${x0}" y="${y+6}" width="${(bw*w.p).toFixed(1)}" height="17" rx="5" fill="${col}"/>
+      <text x="${x0+bw+6}" y="${y+19}" font-size="9.5" fill="var(--muted)"
+        font-family="Inter,sans-serif">${done?"complete":Math.round(w.p*100)+"%"}</text></g>`}).join("");
+  const s=$("gc");s.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  s.innerHTML=ticks+bars+`<line x1="${x(0)}" y1="${top-8}" x2="${x(0)}" y2="${H-14}"
+    stroke="var(--burgundy)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+}
+function drawClocks(){
+  $("clocks").innerHTML=FIRMS.map(f=>{const o=isOpen(f.tz);
+    return `<div style="flex:1 0 98px;padding:11px 12px;border-right:1px solid var(--line-soft)">
+      <p style="font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0">${esc(f.city)}</p>
+      <p class="tnum" style="font-family:var(--display);font-size:17px;margin:2px 0 0">${T(f.tz)}</p>
+      <p style="font-size:9.5px;margin:2px 0 0;display:flex;align-items:center;gap:5px">
+        <span class="dot ${o?"live":""}" style="background:${o?"var(--teal)":"var(--held)"}"></span>
+        <span style="color:${o?"var(--teal)":"var(--muted)"}">${o?"in hours":"closed"}</span></p></div>`}).join("");
+}
+// The situation, read against released context. There is no browse mode and no
+// ranked league table: six names come back, each carrying the reason it is there.
+const KW=[
+ [/vietnam|haiphong|hanoi/i,"Vietnam exposure",["kr","bh"],["Corporate"]],
+ [/malaysia|bursa|kuala|johor/i,"Malaysia",["kr"],["Corporate","Family business"]],
+ [/indonesia|jakarta|nickel/i,"Indonesia",["sd"],["Corporate","Real assets"]],
+ [/hong kong|china|prc/i,"Hong Kong",["mc"],["Corporate"]],
+ [/dispute|litigat|sue|suing|claim|arbitrat|breach|deadlock|fell out/i,"Contentious",["mc"],["Disputes"]],
+ [/trust|succession|estate|inherit|will\b|next generation|children|father|mother/i,"Succession",["kw"],["Trusts","Succession"]],
+ [/fund|family office|difc|gulf|uae|dubai|abu dhabi/i,"Funds and family office",["em"],["Funds"]],
+ [/tariff|customs|duty|duties|export|import|supply chain|distributor|shipment/i,"Trade and supply chain",["bh","kr"],["Corporate"]],
+ [/buy|bought|acquir|sell|sale|merger|m&a|shareholder|share transfer|stake/i,"Transaction",[],["Corporate"]],
+ [/trademark|brand|ip\b|patent|licence|license/i,"Brand and IP",[],["Corporate","Disputes"]],
+ [/land|property|lease|real estate|factory|warehouse/i,"Real assets",[],["Real assets"]],
+ [/singapore/i,"Singapore",["bh"],[]],
+ [/new zealand|auckland|kiwi/i,"New Zealand",["kw"],[]],
+ [/urgent|immediat|this week|today|deadline|shutdown|lunar new year/i,"Time-critical",[],[]]];
+
+function suggest(text){
+  const hits=KW.filter(k=>k[0].test(text));
+  const urgent=/urgent|immediat|today|this week|deadline/i.test(text);
+  const scored=LAWYERS.map(l=>{
+    let sc=0;const why=[];
+    hits.forEach(([,label,firms,specs])=>{
+      if(firms.includes(l.f)){sc+=3;why.push(label)}
+      else if(specs.some(x=>l.sp.includes(x))){sc+=2;why.push(label)}});
+    const a=avail(l);
+    if(a==="in hours")sc+=urgent?2.5:1.2; else if(a==="on call")sc+=urgent?1.5:.6;
+    sc+=l.perf[0]/200+l.pqe/60;
+    return {l,sc,why:[...new Set(why)]}});
+  scored.sort((x,y)=>y.sc-x.sc);
+  return scored.slice(0,6);
+}
+
+function drawBench(res){
+  if(!res){$("bench").innerHTML="";return}
+  $("bench").innerHTML=res.map(({l,why},i)=>{const f=firmOf(l.f),a=avail(l),c=aCol(a);
+    return `<button class="lw" type="button" data-n="${esc(l.n)}" style="animation-delay:${i*34}ms">
+      <span class="arrow" aria-hidden="true">&rsaquo;</span>
+      <p class="why">${(why.length?why:["Closest fit in the network"]).map(w=>`<span>${esc(w)}</span>`).join("<span style=\"color:var(--line)\">/</span>")}</p>
+      <p class="nm">${esc(l.n)}</p><p class="fm">${esc(l.t)}, ${esc(f.name)} &middot; ${esc(f.city)}</p>
+      <p class="av" style="color:${c}"><span class="dot ${a==="in hours"?"live":""}" style="background:${c}"></span>
+        ${a||"opens 09:00"} &middot; <span class="tnum" style="color:var(--muted)">${T(f.tz)} local</span>
+        &middot; <span class="tnum" style="color:var(--ink-2)">${money(l.rate)}/h</span></p>
+      <p class="ranks"><span class="rk ch">Chambers &middot; ${esc(l.ch[0][1])}</span>
+        <span class="rk l5">Legal 500 &middot; ${esc(l.l5[0][1])}</span>
+        <span class="stars">${stars(l.stars)}<span style="color:var(--muted);font-size:10px"> ${l.rev}</span></span></p>
+      <p class="sp">${l.sp.map(x=>`<span class="tag">${x}</span>`).join("")}</p></button>`}).join("");
+}
+
+function runAsk(){
+  const text=$("ask").value.trim()||$("ask").placeholder;
+  $("ask-gc").textContent="Route to your GC";$("ask-gc").disabled=false;
+  const res=suggest(text);
+  const open=res.filter(r=>avail(r.l)==="in hours").length;
+  $("ask-out").innerHTML=`<p style="font-size:11.5px;color:var(--muted);margin:11px 0 0;line-height:1.5">
+    Read against your released context &mdash; structure, trade lanes and open matters.
+    <b style="color:var(--ink)">${open}</b> of the six can speak now; the rest are on call.
+    Conflicts cleared without your name.</p>`;
+  drawBench(res);
+  $("bench").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+// The default for anyone who does not want to choose. The fractional GC is already
+// engaged and already holds the context, so routing to her instructs nobody new.
+const GC=LAWYERS.find(l=>l.n==="Teo Hui Ling");
+function routeGC(){
+  const text=$("ask").value.trim()||$("ask").placeholder;
+  const a=avail(GC),open=a==="in hours";
+  const mins=open?11:47;
+  $("ask-gc").textContent="Routed";$("ask-gc").disabled=true;$("bench").innerHTML="";
+  $("ask-out").innerHTML=`<div class="gc">
+    <span class="ini" aria-hidden="true">TH</span>
+    <div style="flex:1 1 auto;min-width:0">
+      <h4>${esc(GC.n)} has it</h4>
+      <p class="r">Your fractional general counsel &middot; ${esc(firmOf(GC.f).name)} &middot;
+        ${open?"at her desk now":"opens 09:00 SGT"}</p>
+      <ul>
+        <li>First response inside <b>${mins} minutes</b>&nbsp;&mdash; her median is ${esc(GC.perf[2])}.</li>
+        <li>Already engaged under your subscription. No new engagement letter, no conflicts check,
+            no fee estimate to approve.</li>
+        <li>She holds all six context categories, so nothing needs re-explaining.</li>
+        <li>If this needs someone in-country she instructs them herself, on your rates, and stays
+            on the file.</li>
+      </ul>
+      <p style="font-size:11px;color:var(--muted);margin:10px 0 0">Routed at ${clock(0)} SGT.
+        It is on her queue, ahead of standard work, and counting down on your Live view.</p>
+    </div></div>`;
+  DEADLINES.unshift({k:"Delivery",t:"First response — routed to your GC",
+    s:GC.n+", "+firmOf(GC.f).name+" · subscription, "+mins+" minutes",due:Date.now()+mins*6e4});
+  drawDL();
+  feed.unshift(["work",`Routed to <b>${esc(GC.n)}</b> — ${esc(text.slice(0,68))}${text.length>68?"…":""}`,0]);
+  renderFeed(true);
+}
+$("ask-gc").addEventListener("click",routeGC);
+$("ask-go").addEventListener("click",runAsk);
+$("ask").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.metaKey||e.ctrlKey))runAsk()});
+
+$("bench").addEventListener("click",e=>{const b=e.target.closest(".lw");if(b)profile(b.dataset.n)});
+
+function tierCards(l){
+  const cheap=FIRMS.filter(f=>f.cost<.8).sort((a,b)=>a.cost-b.cost)[0];
+  const T3=[
+   ["base","Base",l.rate,"Direct with "+firmOf(l.f).name+". Standard turnaround, five business days."],
+   ["deleg","Delegated",Math.round(l.rate*cheap.cost),
+    "Routine drafting runs at "+cheap.city+" rates, supervised and signed off by "+l.n.split(" ")[0]+"."],
+   ["surge","Surge",Math.round(l.rate*1.75),
+    "High-stakes. Senior-only, work begins within the hour, 24-hour turnaround, queue jumped."]];
+  return T3.map(([k,nm,p,d])=>`<button class="tier" type="button" data-t="${k}" aria-pressed="${tier===k}">
+    <span class="tn">${nm}<span class="tp2 tnum">${money(p)}/h</span></span>
+    <span class="td">${esc(d)}</span></button>`).join("");
+}
+function profile(name){
+  const l=LAWYERS.find(x=>x.n===name);if(!l)return;tier="base";
+  const f=firmOf(l.f),a=avail(l),c=aCol(a);
+  const rel=GRANTS.filter(g=>g.f===l.f&&g.s==="granted").map(g=>ITEMS.find(i=>i.id===g.i).cat);
+  const pend=GRANTS.filter(g=>g.f===l.f&&g.s==="pending").map(g=>ITEMS.find(i=>i.id===g.i).cat);
+  const held=ITEMS.filter(i=>!GRANTS.some(g=>g.i===i.id&&g.f===l.f&&g.s==="granted")).map(i=>i.cat);
+  const rows=(arr,v)=>arr.map(([ar,b])=>`<div class="rrow"><span class="area">${esc(ar)}</span>
+    <span style="font-weight:600;color:var(${v})">${esc(b)}</span></div>`).join("");
+  $("v-prof").innerHTML=`<button class="back" type="button" id="back">&lsaquo; All counsel</button>
+   <h2 class="vt" style="margin-top:13px;font-size:26px">${esc(l.n)}</h2>
+   <p class="lede" style="margin-top:3px">${esc(l.t)}, ${esc(f.name)} &middot; ${esc(f.city)}</p>
+   <p class="ranks" style="margin-top:9px"><span class="rk ch">Chambers &middot; ${esc(l.ch[0][1])}</span>
+     <span class="rk l5">Legal 500 &middot; ${esc(l.l5[0][1])}</span><span class="tag">${l.pqe} yrs PQE</span>
+     <span class="stars">${stars(l.stars)}<span style="color:var(--muted);font-size:10px"> ${l.rev} ratings</span></span></p>
+   <p style="margin:12px 0 0;font-size:13.5px;color:var(--ink-2);max-width:56ch">${esc(l.bio)}</p>
+   <div class="card pcall"><p class="av" style="color:${c};margin-top:0">
+      <span class="dot ${a==="in hours"?"live":""}" style="background:${c}"></span>
+      ${a?a+" in "+esc(f.city):"Opens 09:00 "+esc(f.city)} &middot;
+      <span class="tnum" style="color:var(--muted)">${T(f.tz)} local</span></p>
+     <p style="font-size:11.5px;color:var(--muted);margin:9px 0 0;font-weight:600">How you want it run</p>
+     <div class="tiers" id="tiers">${tierCards(l)}</div>
+     <button class="cta" type="button" id="cta">Request a call with ${esc(l.n.split(" ")[0])}</button>
+     <p style="font-size:10.5px;color:var(--muted);margin:8px 0 0">Arrives with what you released
+       &mdash; never your billing. Rate the call afterwards and earn 20 credits.</p></div>
+   <div class="panels">
+    <div class="panel card"><h3>Individual rankings</h3><p class="sub">Directory results for ${esc(l.n)}</p>
+      <p class="sub" style="color:var(--burgundy);font-weight:600;margin:9px 0 0">Chambers</p>${rows(l.ch,"--burgundy")}
+      <p class="sub" style="color:var(--teal);font-weight:600;margin:10px 0 0">Legal 500</p>${rows(l.l5,"--teal")}</div>
+    <div class="panel card"><h3>${esc(f.name)}</h3><p class="sub">Firm rankings &middot; ${esc(f.city)}</p>
+      <p class="sub" style="color:var(--burgundy);font-weight:600;margin:9px 0 0">Chambers</p>${rows(f.ch,"--burgundy")}
+      <p class="sub" style="color:var(--teal);font-weight:600;margin:10px 0 0">Legal 500</p>${rows(f.l5,"--teal")}
+      ${f.note?`<p class="sub" style="margin-top:9px;color:var(--ink-2)">${esc(f.note)}</p>`:""}</div>
+    <div class="panel card"><h3>Performance</h3>
+      <p class="sub">Measured by LEXHY across every matter, not self-reported</p>
+      <div class="perf"><div><p class="pv" style="color:${l.perf[0]>=95?'var(--teal)':'var(--ink)'}">${l.perf[0]}%</p>
+        <p class="pk">Delivered on or before the committed date</p></div>
+        <div><p class="pv">${l.perf[1]}</p><p class="pk">Median turnaround, instruction to delivery</p></div>
+        <div><p class="pv">${l.perf[2]}</p><p class="pk">Median time to first response</p></div></div>
+      <p class="sub" style="margin-top:9px">Ratings ${stars(l.stars)} from ${l.rev} matters.</p></div>
+    <div class="panel card"><h3>Background</h3><p class="sub">Against the admission standard</p>
+      <div style="margin-top:5px"><div class="kv"><span class="k">Trained at</span><span>${esc(l.trained)}</span></div>
+      <div class="kv"><span class="k">Centres</span><span>${esc(l.centres)}</span></div>
+      <div class="kv"><span class="k">Languages</span><span>${esc(l.langs)}</span></div>
+      <div class="kv"><span class="k">Practice</span><span>${l.sp.join(", ")}</span></div></div></div>
+    <div class="panel card"><h3>Before they dial</h3><p class="sub">What ${esc(f.name)} holds of yours</p>
+      <div style="margin-top:5px"><div class="kv"><span class="k">Already has</span>
+        <span style="color:var(--burgundy)">${rel.length?rel.join(", "):"nothing yet"}</span></div>
+      ${pend.length?`<div class="kv"><span class="k">Asked for</span><span style="color:var(--ochre)">${pend.join(", ")}</span></div>`:""}
+      <div class="kv"><span class="k">Will not see</span><span style="color:var(--muted)">${held.length?held.join(", "):"—"}</span></div>
+      <div class="kv"><span class="k">Never sees</span><span style="color:var(--muted)">Billing, fees, invoices</span></div></div></div></div>`;
+  go("prof",true);
+  $("back").onclick=()=>go("find");
+  $("tiers").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;tier=b.dataset.t;
+    [...$("tiers").children].forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.t===tier)))};
+  $("cta").onclick=e=>{const lbl={base:"standard",deleg:"delegated",surge:"surge"}[tier];
+    e.target.textContent="Requested — "+lbl+" — desk notified";e.target.disabled=true;
+    credits+=20;$("cred").textContent=credits;drawCredits();
+    feed.unshift(["clear",`Call requested with <b>${esc(l.n)}</b> — ${lbl}, ${esc(f.city)}`,0]);renderFeed(true)};
+}
+
+$("pings").innerHTML=PINGS.map((p,i)=>`<div class="ping" style="animation-delay:${i*60}ms">
+  <span class="ic" style="background:${p.c}">${p.i}</span>
+  <span class="bd"><span class="hd"><span class="ti">${esc(p.t)}</span><span class="tm">${ago(p.m)}</span></span>
+    <span class="bo">${esc(p.b)}</span>
+    <span class="wy"><span aria-hidden="true">&#9679;</span><span>Sent to you because: ${esc(p.w)} &middot; ${esc(p.by)}</span></span>
+  </span></div>`).join("");
+
+$("kyc").innerHTML=`<h3 style="font-size:15.5px">Identity and source of wealth</h3>
+  <p style="font-size:12.5px;color:var(--muted);margin:5px 0 0">Verified once on LEXHY, then relied
+    on by every member firm you release it to &mdash; no second pack, no second wait. Asking does not
+    grant it, and a release can be withdrawn.</p>
+  <div class="pp">
+    <div class="top"><b>LEXHY</b><span>Verified identity</span><span class="code">SGP &middot; 4 of 6</span></div>
+    <div class="body">
+      <div class="fld"><p class="l">Holder</p><p class="v big">Guan Heng Holdings Pte Ltd</p></div>
+      <div class="fld"><p class="l">Source of wealth</p><p class="v">Operating business &mdash;
+        electrical components since 1987. Audited accounts 2021&ndash;2025 and both share transfers traced.</p></div>
+      <div class="fld"><p class="l">Verified by</p><p class="v">Singapore counsel &middot; MLRO
+        sign-off 14 Mar 2026 &middot; next review 14 Mar 2028</p></div>
+      <p class="mrz">P&lt;SGPGUAN&lt;HENG&lt;HOLDINGS&lt;PTE&lt;LTD&lt;<br>
+        LXH0042SG7SGP8702841M2803147&lt;&lt;&lt;&lt;04</p>
+    </div>
+    <div class="stamps">
+      <div class="stamp"><p class="f">Singapore counsel</p><p class="d">Verified 14 Mar</p></div>
+      <div class="stamp"><p class="f">Malaysia counsel</p><p class="d">Relied 6 Sep</p></div>
+      <div class="stamp"><p class="f">Hong Kong counsel</p><p class="d">Relied 2 Jul</p></div>
+      <div class="stamp"><p class="f">New Zealand counsel</p><p class="d">Relied 19 Aug</p></div>
+      <div class="stamp pend"><p class="f">Indonesia counsel</p><p class="d">Asked &mdash; awaiting you</p></div>
+      <div class="stamp none"><p class="f">UAE counsel</p><p class="d">Not released</p></div>
+    </div>
+  </div>
+  <p style="font-size:11px;color:var(--muted);margin:11px 0 0;line-height:1.5">Reliance is not
+    delegation. Each firm stays responsible for its own due diligence &mdash; the passport removes the
+    repetition, not the duty.</p>`;
+function drawCredits(){
+  $("creditbox").innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline">
+    <div><h3 style="font-size:15.5px">Platform credits</h3>
+      <p style="font-size:12px;color:var(--muted);margin:4px 0 0">Earned for rating counsel after a
+        call or a completed matter. Credits offset your next invoice.</p></div>
+    <p class="tnum" style="font-family:var(--display);font-size:29px;color:var(--burgundy);margin:0">${credits}</p></div>
+   <div style="margin-top:11px;font-size:12px;color:var(--muted)">
+     <p style="margin:0">+20 &middot; rated <b style="color:var(--ink)">Aroha Whitiora</b> ★★★★★ &mdash; 4 Sept</p>
+     <p style="margin:5px 0 0">+20 &middot; rated <b style="color:var(--ink)">Nadia Rahman</b> ★★★★★ &mdash; 28 Aug</p>
+     <p style="margin:5px 0 0">−100 &middot; applied to invoice BH-DEMO-1001 &mdash; 22 Jul</p></div>`;
+}
+const LETTERS=[["Fixed fee — Share transfer, Malaysian subsidiary","Accepted 10 Jul 2026","paid","Malaysia counsel"],
+ ["Subscription — Fractional General Counsel","Awaiting your acceptance","due","Singapore counsel"],
+ ["Fixed fee — Jakarta holding review","Issues on release of context","","Indonesia counsel"]];
+$("letters").innerHTML=LETTERS.map(([n,s,p,f])=>`<div class="row">
+  <div class="main"><p class="ref" style="font-size:14.5px">${n}</p><p class="sub">${f}</p></div>
+  <span class="pill ${p||""}" ${p?"":'style="background:var(--line-soft);color:var(--muted)"'}>${s}</span>
+  ${p==="due"?`<button class="ghost" type="button">Review and accept</button>`:""}</div>`).join("");
+const INVS=[["BH-DEMO-1002","Wills, LPA and succession planning","SGD 3,200.00","due","Issued 5 Sept · due 19 Sept"],
+ ["CLIO-2464","Share transfer — Malaysian subsidiary","SGD 1.64","due","Issued 6 Sept · due 13 Sept"],
+ ["BH-DEMO-1001","Share transfer — Malaysian subsidiary","SGD 12,500.00","paid","Paid 22 Jul · 100 credits applied"],
+ ["BH-DEMO-1004","Fractional GC — September","SGD 2,400.00","paid","Paid 1 Sept · card on file"]];
+$("invs").innerHTML=INVS.map(([r,m,a,st,sub])=>`<div class="row">
+  <div class="main"><p class="ref">${r}</p><p class="sub">${m} &middot; ${sub}</p></div>
+  <p class="amt tnum">${a}</p>
+  ${st==="due"?`<button class="pay" type="button" data-r="${r}">Pay now</button>`:`<span class="pill paid">Paid</span>`}</div>`).join("");
+$("invs").addEventListener("click",e=>{const b=e.target.closest(".pay");if(!b)return;
+  b.textContent="Paid — receipt issued";b.disabled=true;
+  feed.unshift(["clear",`Payment received — <b>${esc(b.dataset.r)}</b>, card`,0]);renderFeed(true)});
+
+function drawGraph(){
+  const W=860,rowH=62,top=24,LX=282,RX=580,CW=262;
+  const H=Math.max(ITEMS.length,FIRMS.length)*rowH+top+16;
+  const iy=i=>top+i*rowH,fy=i=>top+i*rowH+(ITEMS.length-FIRMS.length)*rowH/2;
+  const lit=(a,b)=>!iso||iso===a||iso===b;
+  const edges=GRANTS.map(g=>{const i=ITEMS.findIndex(x=>x.id===g.i),f=FIRMS.findIndex(x=>x.id===g.f);
+    if(i<0||f<0)return"";const y1=iy(i)+22,y2=fy(f)+22,mid=(LX+RX)/2,on=lit(g.i,g.f);
+    const len=Math.hypot(RX-LX,y2-y1)+80;
+    return `<path class="edge" style="--len:${len.toFixed(0)}" d="M${LX},${y1} C${mid},${y1} ${mid},${y2} ${RX},${y2}"
+      fill="none" stroke="${g.s==="pending"?"var(--ochre)":"var(--burgundy)"}" stroke-width="${on?2:1.2}"
+      ${g.s==="pending"?'stroke-dasharray="5 4"':""} opacity="${on?.85:.12}"/>`}).join("");
+  const left=ITEMS.map((it,i)=>{const gs=GRANTS.filter(g=>g.i===it.id),h=!gs.length;
+    const on=!iso||iso===it.id||gs.some(g=>g.f===iso);
+    return `<g class="node" data-id="${it.id}" opacity="${on?1:.3}" style="cursor:pointer">
+      <rect x="16" y="${iy(i)}" width="${CW}" height="44" rx="9" fill="var(--card)"
+        stroke="${h?"var(--line)":"var(--burgundy)"}" stroke-width="${h?1:1.5}"/>
+      <text x="32" y="${iy(i)+19}" font-size="12.5" font-weight="600" fill="var(--ink)" font-family="Inter,sans-serif">${esc(it.cat)}</text>
+      <text x="32" y="${iy(i)+34}" font-size="10.5" fill="var(--muted)" font-family="Inter,sans-serif">${esc(it.label)}</text>
+      <text x="${16+CW-13}" y="${iy(i)+27}" font-size="10.5" text-anchor="end" font-weight="600"
+        fill="${h?"var(--held)":"var(--burgundy)"}" font-family="Inter,sans-serif">${h?"held":gs.length}</text></g>`}).join("");
+  const right=FIRMS.map((f,i)=>{const gs=GRANTS.filter(g=>g.f===f.id);
+    const on=!iso||iso===f.id||gs.some(g=>g.i===iso);
+    return `<g class="node" data-id="${f.id}" opacity="${on?1:.3}" style="cursor:pointer">
+      <rect x="${RX}" y="${fy(i)}" width="${CW}" height="44" rx="9" fill="var(--card)"
+        stroke="${gs.length?"var(--teal)":"var(--line)"}" stroke-width="${gs.length?1.5:1}"/>
+      <text x="${RX+16}" y="${fy(i)+19}" font-size="12.5" font-weight="600" fill="var(--ink)" font-family="Inter,sans-serif">${esc(f.name)}</text>
+      <text x="${RX+16}" y="${fy(i)+34}" font-size="10.5" fill="var(--muted)" font-family="Inter,sans-serif">${esc(f.city)}${f.anchor?" · your firm":""}</text>
+      <text x="${RX+CW-13}" y="${fy(i)+27}" font-size="10.5" text-anchor="end" font-weight="600"
+        fill="${gs.length?"var(--teal)":"var(--held)"}" font-family="Inter,sans-serif">${gs.length||"none"}</text></g>`}).join("");
+  const s=$("cg");s.setAttribute("viewBox",`0 0 ${W} ${H}`);s.innerHTML=edges+left+right;
+}
+$("cg").addEventListener("click",e=>{const g=e.target.closest(".node");
+  iso=g?(iso===g.dataset.id?null:g.dataset.id):null;drawGraph()});
+$("grid").innerHTML=ITEMS.map(it=>{const gs=GRANTS.filter(g=>g.i===it.id);
+  if(!gs.length)return `<tr><td>${esc(it.label)}</td><td style="color:var(--muted)">&mdash;</td>
+    <td style="color:var(--muted)">Held privately</td><td style="color:var(--muted)">&mdash;</td></tr>`;
+  return gs.map(g=>`<tr><td>${esc(it.label)}</td><td>${esc(firmOf(g.f).name)}</td>
+    <td style="color:${g.s==="pending"?"var(--ochre)":"var(--burgundy)"}">${g.s==="pending"?"Requested":"Released"}</td>
+    <td style="color:var(--muted)">${esc(g.m)}</td></tr>`).join("")}).join("");
+
+
+/* ---- inbox watch: instructions that went out and never came back ---- */
+const DROPS=[
+ {sev:"var(--burgundy)",t:"No substantive reply in 12 days",
+  d:"You wrote to outside counsel on 7 Sept about the Vietnamese distributor agreement. Two chasers, an acknowledgement, no draft.",
+  who:"Thread — 'Distributor agreement — next steps' · 3 messages"},
+ {sev:"var(--ochre)",t:"Instruction sent, never acknowledged",
+  d:"Your 29 Aug email asking for a view on the ACRA filing deadline has no reply of any kind. The deadline is in 14 days.",
+  who:"Thread — 'ACRA — timing question' · 1 message"},
+ {sev:"var(--ochre)",t:"Answered, but the question was not",
+  d:"Counsel replied on the fee estimate and left the substantive point about the foreign shareholding cap unaddressed.",
+  who:"Thread — 'Malaysian subsidiary — cap' · 4 messages"}];
+function drawDrops(){
+  $("drops").innerHTML=`<div style="padding:11px 14px;border-bottom:1px solid var(--line-soft);
+     display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted)">
+     <span class="dot live" style="background:var(--teal)"></span>
+     <span>Connected to <b style="color:var(--ink)">hteo@lexhygroup.com</b> · read-only · last pass 4m ago</span></div>`
+   + DROPS.map(d=>`<div class="drop"><span class="sev" style="background:${d.sev}"></span>
+      <span class="bd"><span class="t1">${esc(d.t)}</span><span class="t2">${esc(d.d)}</span>
+        <span class="t2" style="color:var(--teal)">${esc(d.who)}</span>
+        <span class="ac"><button class="mini p" type="button" data-a="route">Reroute to network</button>
+          <button class="mini" type="button" data-a="chase">Send a chaser</button>
+          <button class="mini" type="button" data-a="dismiss">Not a drop-off</button></span></span></div>`).join("");
+}
+$("drops").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;
+  const box=b.closest(".drop"),a=b.dataset.a;
+  box.querySelector(".ac").innerHTML=`<span class="pill ${a==="dismiss"?"":"paid"}"
+    ${a==="dismiss"?'style="background:var(--line-soft);color:var(--muted)"':""}>${
+    a==="route"?"Rerouted — corridor desk placing it":a==="chase"?"Chaser queued for your approval":"Dismissed"}</span>`;
+  if(a!=="dismiss"){feed.unshift([a==="route"?"handoff":"agent",
+    a==="route"?"Drop-off <b>rerouted</b> — corridor desk placing with a member firm"
+               :"Agent <b>inbox-watch</b> drafted a chaser — awaiting your approval",0]);renderFeed(true)}});
+
+
+/* ---- what the platform watches on your behalf ---- */
+// Not a news feed. Each item is here because a line in your own context moved:
+// a tariff code you ship under, a jurisdiction you hold in, a matter that is open.
+const NEWS=[
+ {m:38,c:"var(--burgundy)",h:"US lifts the Section 301 rate on Vietnamese-assembled electrical components to 25%",
+  src:"Federal Register · effective 1 November",
+  exp:"You shipped under <b>HS 8536</b> and <b>8544</b> on your last three Haiphong consignments. On last year's volumes this is roughly <b>S$1.4m</b> of additional landed cost, and your distributor agreement puts the duty on you.",
+  ask:"The US has raised tariffs on the components we assemble in Vietnam and our distributor agreement leaves the duty with us. I need to know whether we can pass it on or exit."},
+ {m:194,c:"var(--ochre)",h:"Indonesia adds a beneficial-ownership filing to the foreign-holding regime",
+  src:"Ministry of Law gazette · 90-day window",
+  exp:"Your <b>Jakarta holding review</b> is open and unsettled. Filing before the structure is fixed means filing twice.",
+  ask:"Indonesia has added a beneficial ownership filing and our Jakarta holding structure is not settled yet. What order should we do these in?"},
+ {m:1490,c:"var(--teal)",h:"Vietnam ratifies the revised double tax protocol with Singapore",
+  src:"National Assembly · in force 1 January",
+  exp:"Withholding on service fees from your Vietnamese counterparty drops from 10% to 5%. Your current distribution agreement does not have a gross-up clause pointed at this.",
+  ask:"Vietnam has ratified a new double tax protocol with Singapore. Should we be repapering the distribution agreement to take the benefit?"},
+ {m:2760,c:"var(--sage)",h:"Malaysia opens consultation on the foreign shareholding consent threshold",
+  src:"Ministry of Investment · closes in 21 days",
+  exp:"Your Malaysian transfer sits just under the proposed line. If the threshold moves the other way, consent comes back.",
+  ask:"Malaysia is consulting on the foreign shareholding consent threshold and our Malaysian transfer sits near the line. Do we accelerate?"}];
+
+function drawNews(){
+  $("news").innerHTML=`<div class="scan">
+      <div><p>Tariff lines watched</p><b class="tnum">14</b></div>
+      <div><p>Moved this week</p><b class="tnum" style="color:var(--burgundy)">3</b></div>
+      <div><p>Jurisdictions</p><b class="tnum">6</b></div>
+      <div style="flex:1 1 130px;min-width:130px"><p>Last sweep</p>
+        <b style="font-size:13px;font-family:var(--body);font-weight:600">4 minutes ago</b></div>
+    </div>`
+  + NEWS.map((n,i)=>`<div class="news">
+      <span class="rail" style="background:${n.c}"></span>
+      <div style="flex:1 1 auto;min-width:0">
+        <h4>${esc(n.h)}</h4>
+        <p class="meta">${esc(n.src)} &middot; ${ago(n.m)} ago</p>
+        <p class="exp">${n.exp}</p>
+        <button class="ask" type="button" data-ask="${i}">Take this to counsel &rsaquo;</button>
+      </div></div>`).join("");
+}
+$("news").addEventListener("click",e=>{const b=e.target.closest("[data-ask]");if(!b)return;
+  $("ask").value=NEWS[+b.dataset.ask].ask;go("find");runAsk()});
+
+/* ---- deadlines and delivery clocks ---- */
+// One list. A statutory date the client must not miss and a delivery date counsel
+// has committed to are the same thing from where the client sits.
+const T0=Date.now();
+const DEADLINES=[
+ {k:"Delivery",t:"Vietnam distributor — conflicts and scope",
+  s:"Corridor desk agent · committed within the hour",due:T0+41*6e4+18e3},
+ {k:"Delivery",t:"Board resolution — Malaysian capital increase",
+  s:"Nadia Rahman, Malaysia counsel · surge, 24 hours",due:T0+3*36e5+14*6e4},
+ {k:"Delivery",t:"Trust deed review — first mark-up",
+  s:"Aroha Whitiora, New Zealand counsel · standard, five days",due:T0+21*36e5+40*6e4},
+ {k:"Statutory",t:"ACRA annual return — Singapore holding company",
+  s:"Filed by Singapore counsel · confirmed on the calendar",due:T0+13*864e5},
+ {k:"Statutory",t:"Indonesian beneficial-ownership first return",
+  s:"90 days from incorporation · not yet assigned",due:T0+31*864e5}];
+
+const pad=n=>String(n).padStart(2,"0");
+function cdown(ms){
+  if(ms<=0)return["delivered",""];
+  const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sc=Math.floor(ms/1e3)%60;
+  return d>0?[`${d}d ${pad(h)}:${pad(m)}`,"remaining"]:[`${pad(h)}:${pad(m)}:${pad(sc)}`,"remaining"];
+}
+function drawDL(){
+  const now=Date.now();
+  $("dls").innerHTML=DEADLINES.map(x=>{const left=x.due-now,[v,lab]=cdown(left);
+    const col=left<2*36e5?"var(--burgundy)":left<24*36e5?"var(--ochre)":"var(--ink)";
+    return `<div class="dl">
+      <span class="dot ${left<2*36e5?"live":""}" style="background:${col}"></span>
+      <span class="bd"><span class="t1">${esc(x.t)}</span>
+        <span class="t2">${esc(x.k)} &middot; ${esc(x.s)}</span></span>
+      <span class="cd tnum" style="color:${col}">${v}<small>${lab}</small></span></div>`}).join("");
+}
+
+/* ---- narration ---- */
+// Speech in, context out. The client says what changed; the firms they pick have it
+// before the sentence is finished being typed up.
+const SAID=[
+ "The Vietnamese distributor has come back asking to be bought out rather than renewed, and they are claiming the trademark over there is registered to them, not us. I want this sorted before the Lunar New Year shutdown, and my brother is to be copied on everything from here.",
+ "We are moving the Jakarta holding company up a level so the family trust sits above it. Nothing is signed yet and I do not want it discussed outside the two firms already on it."];
+let saidAt=0;
+const SHARE=["kr","bh","kw"];
+
+function narrate(btn,out,done){
+  if(btn.dataset.on==="1")return;
+  btn.dataset.on="1";btn.setAttribute("aria-label","Listening");
+  out.innerHTML=`<div class="wave" aria-live="polite">${
+    Array.from({length:18},(_,i)=>`<i style="animation-delay:${i*70}ms"></i>`).join("")}</div>
+    <p class="tx" style="color:var(--muted)">Listening&hellip;</p>`;
+  const text=SAID[saidAt++%SAID.length];
+  setTimeout(()=>{btn.dataset.on="0";btn.setAttribute("aria-label","Start narrating");done(text)},2600);
+}
+
+$("mic").addEventListener("click",()=>narrate($("mic"),$("nar-out"),text=>{
+  $("nar-out").innerHTML=`<p class="tx">&ldquo;${esc(text)}&rdquo;</p>
+    <p style="font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:10px 0 0">Share with</p>
+    <div class="shareto" id="shareto">${SHARE.map((id,i)=>
+      `<button class="sh" type="button" data-sh="${id}" aria-pressed="${i<2}">${esc(firmOf(id).name)}</button>`).join("")}</div>
+    <button class="sigbtn" type="button" id="nar-send" style="margin-top:11px">Share now</button>`;
+  $("shareto").addEventListener("click",e=>{const b=e.target.closest("[data-sh]");if(!b)return;
+    b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true")});
+  $("nar-send").addEventListener("click",()=>{
+    const picked=[...document.querySelectorAll('[data-sh][aria-pressed="true"]')].map(b=>firmOf(b.dataset.sh).name);
+    if(!picked.length)return;
+    $("nar-send").textContent="Shared";$("nar-send").disabled=true;
+    $("nar-out").insertAdjacentHTML("beforeend",
+      `<p style="font-size:11px;color:var(--teal);margin:9px 0 0;font-weight:600">
+        Added to your context and delivered to ${esc(picked.join(" and "))} &mdash; 0.4s.
+        Everyone else sees nothing.</p>`);
+    feed.unshift(["ctx",`Context updated by narration — released to <b>${esc(picked.join(", "))}</b>`,0]);
+    renderFeed(true);
+  });
+}));
+
+$("mic2").addEventListener("click",()=>{
+  const out=$("ask-out");
+  narrate($("mic2"),out,text=>{$("ask").value=text;out.innerHTML="";runAsk()});
+});
+
+
+/* ---- scorecard: the people and the agents, on the same measure ---- */
+const AGENTS=[
+ {n:"Inbox watch",d:"Reads counsel threads for instructions that went out and never came back",
+  a:["412 passes","3 drops caught","0 false"],ok:100},
+ {n:"Corridor desk",d:"Places a cleared instruction with a member firm and holds it to the hour",
+  a:["28 placements","41 min median","1 missed"],ok:96},
+ {n:"Artifact builder",d:"Drafts from your own precedent and context, for a lawyer to sign off",
+  a:["17 built","2.1 h median","0 rejected"],ok:100}];
+
+function drawScore(){
+  const seen=LAWYERS.filter(l=>["kr","bh","kw"].includes(l.f));
+  $("scorecard").innerHTML=
+   `<div class="scan"><div><p>On-time across your matters</p>
+      <b class="tnum" style="color:var(--teal)">${Math.round(seen.reduce((a,l)=>a+l.perf[0],0)/seen.length)}%</b></div>
+     <div><p>Committed dates missed</p><b class="tnum">1</b></div>
+     <div><p>Measured over</p><b class="tnum">14 weeks</b></div></div>`
+   + seen.map(l=>`<div class="dl">
+      <span class="bd"><span class="t1">${esc(l.n)}</span>
+        <span class="t2">${esc(firmOf(l.f).name)} &middot; ${l.perf[1]} median &middot; first reply ${l.perf[2]}</span></span>
+      <span class="cd tnum" style="color:${l.perf[0]>=95?"var(--teal)":l.perf[0]>=90?"var(--ink)":"var(--ochre)"}">
+        ${l.perf[0]}%<small>on time</small></span></div>`).join("")
+   + AGENTS.map(a=>`<div class="dl">
+      <span class="dot live" style="background:var(--teal)"></span>
+      <span class="bd"><span class="t1">${esc(a.n)}</span>
+        <span class="t2">${esc(a.d)}<br>${a.a.map(esc).join(" &middot; ")}</span></span>
+      <span class="cd tnum" style="color:${a.ok===100?"var(--teal)":"var(--ink)"}">${a.ok}%<small>clean</small></span></div>`).join("");
+}
+// The marketing site embeds this page and deep-links a view by hash.
+(function(){const h=location.hash.replace("#","");
+ if(["live","find","upd","money","ctx"].includes(h))go(h);
+ addEventListener("hashchange",()=>{const v=location.hash.replace("#","");
+   if(["live","find","upd","money","ctx"].includes(v))go(v)});})();
+
+drawDrops();
+drawStats();renderFeed(false);drawGantt();drawClocks();drawCredits();drawNews();drawDL();drawScore();
+setInterval(()=>{drawClocks();drawStats()},30000);
+setInterval(drawDL,1000);
+setInterval(()=>{if(qi<QUEUE.length){const q=QUEUE[qi++];feed.unshift([q[0],q[1],0]);
+  if(feed.length>14)feed.pop();renderFeed(true)}},9000);
+</script>
+</body>
+</html>

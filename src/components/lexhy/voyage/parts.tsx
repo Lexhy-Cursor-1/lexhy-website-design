@@ -1,0 +1,66 @@
+// Building blocks shared by the scroll journeys.
+import type { ReactNode } from "react";
+
+export type Picture = { image: string; alt: string; width: number; height: number };
+
+/** A large photograph with a giant name across it, for scenes that slide past. */
+export function PictureCard({
+  index,
+  kicker,
+  title,
+  line,
+  note,
+  image,
+  alt,
+  width,
+  height,
+  quiet = false,
+}: Picture & { index: number; kicker: string; title: string; line: string; note?: string; quiet?: boolean }) {
+  return (
+    <article className={quiet ? "voyage-card voyage-card-quiet" : "voyage-card"} data-fit>
+      {!quiet && <p className="voyage-kicker">
+        <b>(0{index})</b> {kicker}
+      </p>}
+      <img src={image} alt={alt} width={width} height={height} loading="lazy" />
+      {!quiet && <h2 data-drift>{title}</h2>}
+      {!quiet && <p className="voyage-card-line">{line}</p>}
+      {!quiet && note && <p className="voyage-note">{note}</p>}
+    </article>
+  );
+}
+
+/** A giant statement with a few short lines under it. */
+export function Statement({
+  kicker,
+  title,
+  children,
+}: {
+  kicker: string;
+  title: ReactNode;
+  children?: ReactNode;
+}) {
+  return (
+    <div className="voyage-statement" data-fit>
+      <p className="voyage-kicker">{kicker}</p>
+      <h2>{title}</h2>
+      {children}
+    </div>
+  );
+}
+
+/** Numbered lines, set large. */
+export function Index({ items }: { items: { title: string; text?: string }[] }) {
+  return (
+    <ol className="voyage-index">
+      {items.map(({ title, text }, i) => (
+        <li key={title}>
+          <b>0{i + 1}</b>
+          <div>
+            <strong>{title}</strong>
+            {text && <span>{text}</span>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}

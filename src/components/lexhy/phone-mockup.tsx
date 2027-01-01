@@ -1,0 +1,235 @@
+import {
+  MessageCircle,
+  ArrowUpRight,
+  Check,
+  Video,
+  Globe2,
+  Users,
+  ShieldCheck,
+  CalendarDays,
+  Network,
+} from "lucide-react";
+import { LexhyMark } from "./brand";
+
+export function PhoneMockup({ step = 0, firm = false }: { step?: number; firm?: boolean }) {
+  const titles = firm
+    ? ["Your invitation", "Your availability", "Call requests", "A considered call"]
+    : [
+        "Your membership",
+        "Ask Lexhy",
+        "Your matched firm",
+        "Join your call",
+        "Your call summary",
+        "Your community",
+      ];
+  return (
+    <div
+      className="mock-phone"
+      aria-label={`${firm ? "Law firm" : "Member"} phone illustration: ${titles[step] ?? titles[0]}`}
+      role="img"
+    >
+      <div className="phone-island" />
+      <div className="phone-status">
+        <span>9:41</span>
+        <span>▮▮▮ ▰</span>
+      </div>
+      <div className="phone-brand">
+        <LexhyMark />
+        <span>LEXHY</span>
+        <span className="phone-avatar">{firm ? "LF" : "JL"}</span>
+      </div>
+      <div className="phone-content" key={`${firm}-${step}`}>
+        <p className="phone-eyebrow">{firm ? "THE NETWORK" : "YOUR LEXHY"}</p>
+        <h4>{titles[step] ?? titles[0]}</h4>
+        {firm ? (
+          <>
+            <div className="mock-feature">
+              <span className="icon-box">
+                {step === 0 ? (
+                  <ShieldCheck size={25} />
+                ) : step === 1 ? (
+                  <CalendarDays size={25} />
+                ) : step === 2 ? (
+                  <Network size={25} />
+                ) : (
+                  <Video size={25} />
+                )}
+              </span>
+              <strong>
+                {
+                  [
+                    "By invitation only",
+                    "Make time for members",
+                    "A new connection",
+                    "Conflict check complete",
+                  ][step]
+                }
+              </strong>
+              <p>
+                {
+                  [
+                    "Private admission process",
+                    "Corporate · Singapore",
+                    "Corporate advice · Singapore",
+                    "Ready to join on Teams",
+                  ][step]
+                }
+              </p>
+            </div>
+            <div className="mock-row">
+              <span>
+                {step === 1
+                  ? "Tuesday, 10:00–12:00"
+                  : step === 2
+                    ? "Call request"
+                    : "Network profile"}
+              </span>
+              <Check size={15} />
+            </div>
+            <div className="mock-row">
+              <span>
+                {step === 1
+                  ? "Thursday, 14:00–16:00"
+                  : step === 3
+                    ? "Share call summary"
+                    : "Professional details"}
+              </span>
+              <Check size={15} />
+            </div>
+            <div className="phone-primary">
+              {
+                [
+                  "Review your invitation",
+                  "Save availability",
+                  "Accept request",
+                  "Join on Microsoft Teams",
+                ][step]
+              }
+              <ArrowUpRight size={14} />
+            </div>
+          </>
+        ) : step === 0 ? (
+          <>
+            <p className="phone-copy">For invited members.</p>
+            <div className="mock-plan">
+              <span>Standard</span>
+              <strong>
+                S$800 <small>/ month</small>
+              </strong>
+              <Check size={15} />
+            </div>
+            <div className="mock-plan selected">
+              <span>Plus</span>
+              <strong>
+                + S$300 <small>/ month</small>
+              </strong>
+              <Check size={15} />
+            </div>
+            <p className="phone-fine">Plus: 60 minutes with network lawyers each week.</p>
+            <div className="phone-primary">
+              Review your invitation <ArrowUpRight size={14} />
+            </div>
+          </>
+        ) : step === 1 ? (
+          <>
+            <div className="chat-question">
+              What should I consider before expanding into Singapore?
+            </div>
+            <div className="chat-answer">
+              <MessageCircle size={17} />
+              <p>Start with your business structure, local requirements and the people you need.</p>
+              <span>General information, not legal advice.</span>
+            </div>
+            <div className="mock-input">
+              Ask your next question <ArrowUpRight size={15} />
+            </div>
+          </>
+        ) : step === 2 ? (
+          <>
+            <div className="mock-row">
+              <span>Topic</span>
+              <strong>Corporate</strong>
+            </div>
+            <div className="mock-row">
+              <span>Country</span>
+              <strong>Singapore</strong>
+            </div>
+            <div className="mock-feature">
+              <span className="icon-box">
+                <Network size={24} />
+              </span>
+              <strong>Your network firm</strong>
+              <p>Matched to your topic and country</p>
+              <span className="match-label">
+                <Check size={12} /> Vetted Lexhy network
+              </span>
+            </div>
+            <div className="phone-primary">
+              View firm <ArrowUpRight size={14} />
+            </div>
+          </>
+        ) : step === 3 ? (
+          <>
+            <div className="mock-feature call-feature">
+              <div className="call-avatar">LF</div>
+              <strong>Your network lawyer</strong>
+              <p>Ready when you are.</p>
+              <span className="match-label">
+                <Video size={12} /> MICROSOFT TEAMS
+              </span>
+            </div>
+            <div className="phone-primary">
+              Call now <Video size={15} />
+            </div>
+            <p className="phone-fine">Join directly from your phone.</p>
+          </>
+        ) : step === 4 ? (
+          <>
+            <div className="mock-feature">
+              <span className="icon-box">
+                <Check size={24} />
+              </span>
+              <strong>Your call, summarised</strong>
+              <p>Keep the important points in one place.</p>
+            </div>
+            {["Key points discussed", "Agreed next steps", "Documents to review"].map((t) => (
+              <div className="mock-row" key={t}>
+                <Check size={14} />
+                <span>{t}</span>
+              </div>
+            ))}
+            <div className="phone-primary">
+              Read summary <ArrowUpRight size={14} />
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="mock-globe">
+              <Globe2 size={110} strokeWidth={0.65} />
+              <span className="globe-dot one" />
+              <span className="globe-dot two" />
+              <span className="globe-dot three" />
+              <span>MEMBERS NEAR YOU</span>
+            </div>
+            <div className="mock-row">
+              <Users size={17} />
+              <span>Curated Circles</span>
+              <ArrowUpRight size={13} />
+            </div>
+            <p className="phone-fine">Your visibility. Your choice.</p>
+            <div className="phone-primary">
+              Explore your community <ArrowUpRight size={14} />
+            </div>
+          </>
+        )}
+      </div>
+      <div className="phone-bottom">
+        <MessageCircle size={16} />
+        <Network size={16} />
+        <Users size={16} />
+        <span className="mini-profile" />
+      </div>
+      <div className="home-indicator" />
+    </div>
+  );
+}

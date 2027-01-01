@@ -1,11 +1,8 @@
-# Lexhy Felix-inspired redesign
+# Lexhy rebuild from uploaded source
 
-- [x] Preserve all existing content and interactions.
-- [x] Apply the warm-white and deep-green product-editorial system.
-- [x] Center and simplify the opening screen.
-- [x] Elevate the live app into the main product showcase.
-- [x] Verify desktop and mobile rendering, demo controls, firm page, and form.
-- [x] Keep the site unpublished.
-- [x] Align the firm invitation page with the deck's public-safe information only.
-- [x] Preserve the current visual system and remove commercially sensitive membership details.
-- [x] Describe LEXHY as a technology company, not a management company, everywhere it appears.
+- [x] Replace the static single-page site with the uploaded three-page site (Home, How it works, For law firms).
+- [x] Re-acquire all 32 photographs from their original sources and store them for this project.
+- [x] Verify pages, photos, tests and phone/desktop rendering.
+- [ ] Ski point-of-view photograph: waiting on a verified free commercial-use image (see OPEN-ITEMS.md).
+- [ ] Release 2 date: waiting on the owner.
+- [ ] Publishing: waiting on Firm Compliance CLEAR and HL OK.

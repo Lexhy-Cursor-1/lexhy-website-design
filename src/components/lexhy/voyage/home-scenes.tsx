@@ -1,0 +1,747 @@
+// The home page, told as one journey. Every section is a scene.
+import { Link } from "@tanstack/react-router";
+import { ArrowRight, ArrowUpRight, Check, ShieldCheck } from "lucide-react";
+import { useEffect, useState } from "react";
+import dinner from "@/assets/shared-dinner.webp.asset.json";
+import galleryPeople from "@/assets/gallery-conversation.webp.asset.json";
+import teaCeremony from "@/assets/shared-tea-ceremony.webp.asset.json";
+import hotelConversation from "@/assets/hotel-conversation.webp.asset.json";
+import engineers from "@/assets/engineering-together.webp.asset.json";
+import singapore from "@/assets/singapore-marina-bay-night.webp.asset.json";
+import hands from "@/assets/phone-on-desk.webp.asset.json";
+import laptop from "@/assets/laptop-by-window.webp.asset.json";
+import library from "@/assets/historic-library-hall.webp.asset.json";
+import aviation from "@/assets/aviation-runway.webp.asset.json";
+import night from "@/assets/donner-lake-night.webp.asset.json";
+import philanthropy from "@/assets/planting-together.webp.asset.json";
+import retreat from "@/assets/kyoto-heritage.webp.asset.json";
+import borobudur from "@/assets/borobudur-heritage.webp.asset.json";
+import angkor from "@/assets/angkor-heritage.webp.asset.json";
+import hoiAn from "@/assets/hoi-an-heritage.webp.asset.json";
+import meeting from "@/assets/private-meeting-room.webp.asset.json";
+import australia from "@/assets/sydney-opera-heritage.webp.asset.json";
+import newZealand from "@/assets/milford-heritage.webp.asset.json";
+import fineArt from "@/assets/fine-art-gallery.webp.asset.json";
+import children from "@/assets/children-hands-planting.webp.asset.json";
+import transformation from "@/assets/technical-design-hands.webp.asset.json";
+import growth from "@/assets/young-seedlings.webp.asset.json";
+import cycling from "@/assets/cycling-together.webp.asset.json";
+import engineering from "@/assets/precision-gears.webp.asset.json";
+import raffles from "@/assets/raffles-place-square.webp.asset.json";
+import climbing from "@/assets/cliff-overhang-climbing.webp.asset.json";
+import skiing from "@/assets/skiing-together.webp.asset.json";
+import surfing from "@/assets/surfing-wave.webp.asset.json";
+import marina from "@/assets/superyacht-marina.webp.asset.json";
+import castle from "@/assets/himeji-castle.webp.asset.json";
+import river from "@/assets/singapore-river.webp.asset.json";
+import { MoreDialogs } from "../more-dialogs";
+import { PhoneMockup } from "../phone-mockup";
+import type { Scene } from "./journey";
+import { Index, PictureCard, Statement } from "./parts";
+import { PLACES } from "./timeline";
+
+const pillars = [
+  { title: "Time", line: "Make room for what matters.", place: PLACES.right },
+  { title: "Clients", line: "See the person, not just the matter.", place: PLACES.left },
+  { title: "Network", line: "Turn proximity into possibility.", place: PLACES.low },
+];
+
+const worlds = [
+  {
+    title: "Himeji Castle",
+    kicker: "",
+    line: "",
+    image: castle.url,
+    alt: "Himeji Castle rising above stone walls and trees in Japan",
+    width: 1600,
+    height: 1067,
+  },
+  {
+    title: "Singapore River",
+    kicker: "",
+    line: "",
+    image: river.url,
+    alt: "A traditional boat on Singapore River beside historic waterfront buildings and the city skyline",
+    width: 1600,
+    height: 1200,
+  },
+  {
+    title: "Raffles Place",
+    kicker: "",
+    line: "",
+    image: raffles.url,
+    alt: "Raffles Place square with its central green lawn, historic MRT entrance and surrounding financial-district towers",
+    width: 1600,
+    height: 1200,
+  },
+  {
+    title: "Shared table",
+    kicker: "",
+    line: "",
+    image: dinner.url,
+    alt: "Three women sharing conversation around a table in an elegant restaurant",
+    width: 1600,
+    height: 1018,
+  },
+  {
+    title: "Shared culture",
+    kicker: "",
+    line: "",
+    image: galleryPeople.url,
+    alt: "Two people talking together beside photographs at a gallery",
+    width: 1600,
+    height: 1224,
+  },
+  {
+    title: "Children",
+    kicker: "",
+    line: "",
+    image: children.url,
+    alt: "Close-up of a child’s hands planting seeds in soil, with no face shown",
+    width: 1800,
+    height: 1200,
+  },
+  {
+    title: "Shared tradition",
+    kicker: "",
+    line: "",
+    image: teaCeremony.url,
+    alt: "Two women in kimono sharing a Japanese tea ceremony beside a painted folding screen",
+    width: 1600,
+    height: 1068,
+  },
+  {
+    title: "Shared perspectives",
+    kicker: "",
+    line: "",
+    image: hotelConversation.url,
+    alt: "Three professionals, including a woman wearing a headscarf, discussing documents in an elegant wood-panelled hotel lounge",
+    width: 1600,
+    height: 1067,
+  },
+  {
+    title: "Growth",
+    kicker: "",
+    line: "",
+    image: growth.url,
+    alt: "Young green seedlings emerging from rich soil in sunlight",
+    width: 1800,
+    height: 1058,
+  },
+  {
+    title: "Business transformation",
+    kicker: "",
+    line: "",
+    image: transformation.url,
+    alt: "Hands developing a detailed technical drawing with a pen on architectural plans",
+    width: 1800,
+    height: 1200,
+  },
+  {
+    title: "Shared ideas",
+    kicker: "",
+    line: "",
+    image: engineers.url,
+    alt: "Two engineers discussing a technical drawing and a component together",
+    width: 1600,
+    height: 1067,
+  },
+  {
+    title: "Engineering",
+    kicker: "",
+    line: "",
+    image: engineering.url,
+    alt: "A close view of precisely interlocking metal transmission gears",
+    width: 1800,
+    height: 2700,
+  },
+  {
+    title: "Private-market setting",
+    kicker: "",
+    line: "",
+    image: meeting.url,
+    alt: "A discreet wood-panelled meeting room with a long table and leather chairs",
+    width: 1800,
+    height: 1200,
+  },
+  {
+    title: "Aviation",
+    kicker: "Private aviation",
+    line: "A world in motion.",
+    image: aviation.url,
+    alt: "Private jet on a runway with mountains behind it",
+    width: 1800,
+    height: 1085,
+  },
+  {
+    title: "Kyoto",
+    kicker: "",
+    line: "",
+    image: retreat.url,
+    alt: "Kinkaku-ji pavilion reflected in its garden pond in Kyoto, Japan",
+    width: 1800,
+    height: 1201,
+  },
+  {
+    title: "Borobudur",
+    kicker: "",
+    line: "",
+    image: borobudur.url,
+    alt: "Ancient stone stupas at Borobudur with misty mountains in Java, Indonesia",
+    width: 1800,
+    height: 1200,
+  },
+  {
+    title: "Angkor",
+    kicker: "",
+    line: "",
+    image: angkor.url,
+    alt: "The stone causeway and towers of Angkor Wat in Cambodia",
+    width: 1800,
+    height: 1200,
+  },
+  {
+    title: "Hoi An",
+    kicker: "",
+    line: "",
+    image: hoiAn.url,
+    alt: "Traditional riverside buildings and boats in Hoi An Ancient Town, Vietnam",
+    width: 1800,
+    height: 1012,
+  },
+  {
+    title: "Philanthropy",
+    kicker: "Philanthropy",
+    line: "Purpose that connects.",
+    image: philanthropy.url,
+    alt: "A group of adults planting a young tree together outdoors",
+    width: 1800,
+    height: 2700,
+  },
+  {
+    title: "Australia",
+    kicker: "",
+    line: "",
+    image: australia.url,
+    alt: "The sculptural shells of Sydney Opera House beside the harbour in Australia",
+    width: 1800,
+    height: 1200,
+  },
+  {
+    title: "Yacht marina",
+    kicker: "",
+    line: "",
+    image: marina.url,
+    alt: "A large dark-hulled superyacht with white decks moored beside a marina quay",
+    width: 1600,
+    height: 1067,
+  },
+  {
+    title: "New Zealand",
+    kicker: "",
+    line: "",
+    image: newZealand.url,
+    alt: "Forested cliffs and still waters at Milford Sound in Te Wahipounamu, New Zealand",
+    width: 1800,
+    height: 1200,
+  },
+  {
+    title: "Fine art",
+    kicker: "",
+    line: "",
+    image: fineArt.url,
+    alt: "Classical sculpture beneath a glass roof in a light-filled art museum",
+    width: 1800,
+    height: 1200,
+  },
+  {
+    title: "Bicycles",
+    kicker: "",
+    line: "",
+    image: cycling.url,
+    alt: "Friends gathered with bicycles beneath the cliffs of Yosemite Valley",
+    width: 1600,
+    height: 2399,
+  },
+  {
+    title: "Cliff climbing",
+    kicker: "",
+    line: "",
+    image: climbing.url,
+    alt: "A climber gripping an overhanging rock face above a mountain valley",
+    width: 1800,
+    height: 1233,
+  },
+  {
+    title: "Skiing together",
+    kicker: "",
+    line: "",
+    image: skiing.url,
+    alt: "Three skiers carving through powder together on a snowy mountain slope",
+    width: 1800,
+    height: 1200,
+  },
+  {
+    title: "Surfing",
+    kicker: "",
+    line: "",
+    image: surfing.url,
+    alt: "A surfer performing an aerial manoeuvre above a breaking ocean wave",
+    width: 1800,
+    height: 1200,
+  },
+];
+
+function photoPassage(run: string, titles: string[]): Scene[] {
+  return worlds.filter(world => titles.includes(world.title))
+    .sort((a, b) => titles.indexOf(a.title) - titles.indexOf(b.title))
+    .map((world, i): Scene => ({
+    label: world.title,
+    hideLabel: true,
+    place: PLACES.away,
+    run,
+    content: <PictureCard {...world} index={i + 1} quiet />,
+  }));
+}
+
+const releaseOne = [
+  {
+    title: "Circles",
+    kicker: "Curated Circles",
+    line: "Shared interests. A meeting of minds in small, invitation-only groups.",
+    image: dinner.url,
+    alt: "Three women sharing conversation around a table in an elegant restaurant",
+    width: 1600,
+    height: 1018,
+  },
+  {
+    title: "Nearby",
+    kicker: "Members near me",
+    line: "Closer in distance. Find nearby members, with opt-in visibility.",
+    image: singapore.url,
+    alt: "Singapore’s Marina Bay skyline lit at night",
+    width: 1400,
+    height: 787,
+  },
+  {
+    title: "Ask Lexhy",
+    kicker: "Private AI",
+    line: "Room to think. Private Lexhy AI, hosted in Singapore.",
+    image: hands.url,
+    alt: "A hand on a phone resting on a laptop at a wooden desk",
+    width: 1400,
+    height: 933,
+  },
+  {
+    title: "Lawyer calls",
+    kicker: "Human expertise",
+    line: "A human perspective. Speak with vetted network lawyers on Microsoft Teams.",
+    image: laptop.url,
+    alt: "An open laptop on a wooden table by a window",
+    width: 1067,
+    height: 1600,
+  },
+  {
+    title: "Matching",
+    kicker: "AI firm matching",
+    line: "The right mind for the matter. Match with a firm by topic and country.",
+    image: library.url,
+    alt: "A long, warmly lit historic library hall",
+    width: 1400,
+    height: 933,
+  },
+];
+
+const releaseTwo = [
+  { title: "Southeast Asian languages", text: "Regional languages with AI Singapore’s SEA-LION." },
+  {
+    title: "Independent AI safety testing",
+    text: "Testing with AI Verify Foundation’s Moonshot toolkit.",
+  },
+  { title: "AI council", text: "Multiple models cross-check important answers." },
+  { title: "Cadence", text: "A networking fitness tracker for dealmakers." },
+  { title: "Stronger member safety", text: "Improved community protections." },
+];
+
+const tiers = [
+  {
+    name: "Standard",
+    price: "S$800",
+    per: "/ month",
+    points: [
+      "Curated Circles and nearby members",
+      "Private AI",
+      "Firm matching & lawyer access",
+    ],
+  },
+  {
+    name: "Plus",
+    price: "+ S$300",
+    per: "/ month",
+    note: "An add-on to Standard.",
+    points: ["Everything in Standard", "60 minutes of calls with network lawyers each week"],
+  },
+  {
+    name: "Founding members",
+    price: "S$3,800",
+    per: "/ year one",
+    points: ["Then S$635 a month"],
+  },
+];
+
+const cities = [
+  ["Singapore", "Asia/Singapore"],
+  ["Kuala Lumpur", "Asia/Kuala_Lumpur"],
+  ["Jakarta", "Asia/Jakarta"],
+  ["Hong Kong", "Asia/Hong_Kong"],
+  ["Auckland", "Pacific/Auckland"],
+  ["Dubai", "Asia/Dubai"],
+] as const;
+
+function Clocks() {
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => {
+    setNow(new Date());
+    const timer = window.setInterval(() => setNow(new Date()), 30000);
+    return () => window.clearInterval(timer);
+  }, []);
+  return (
+    <ul className="voyage-clocks">
+      {cities.map(([city, timeZone]) => {
+        const time = now
+          ? new Intl.DateTimeFormat("en-GB", {
+              timeZone,
+              hour: "2-digit",
+              minute: "2-digit",
+              hour12: false,
+            }).format(now)
+          : "—:—";
+        const hour = Number(time.slice(0, 2));
+        return (
+          <li key={city}>
+            <span>{city}</span>
+            <strong>{time}</strong>
+            <small>{hour >= 9 && hour < 18 ? "in hours" : "closed"}</small>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+const opening: Scene = {
+  label: "Invite only",
+  place: PLACES.away,
+  className: "scene-invite-opening",
+  content: (
+      <div className="voyage-statement" data-fit>
+        <h1>Invite only.</h1>
+        <p className="voyage-line">A meeting of minds.</p>
+        <div className="voyage-actions">
+          <Link to="/" hash="release-1" className="voyage-button">
+            Explore the circle <ArrowRight size={15} />
+          </Link>
+        </div>
+      </div>
+  ),
+};
+
+export const homeScenes: Scene[] = [
+  opening,
+  {
+    label: "Your network",
+    place: PLACES.away,
+    className: "scene-centre",
+    content: (
+      <Statement kicker="Private wealth · Private markets" title="Your network is your currency.">
+        <p className="voyage-line">Shared interests. A curated circle.</p>
+      </Statement>
+    ),
+  },
+  ...photoPassage("network-currency-luxury", ["Aviation", "Yacht marina", "Philanthropy"]),
+  {
+    label: "Your judgement",
+    place: PLACES.away,
+    className: "scene-centre scene-long",
+    content: (
+      <Statement kicker="APAC · Legal & tax minds" title="Speed of judgment, your moat.">
+        <p className="voyage-line">Regional perspective. Independent legal and tax minds.</p>
+        <p className="voyage-aside">Match with a network firm by topic and country. Lexhy connects you; the law firm provides advice.</p>
+      </Statement>
+    ),
+  },
+  ...photoPassage("judgement-apac", ["Himeji Castle", "Singapore River", "Raffles Place", "Kyoto"]),
+  ...pillars.map(({ title, line, place }, i): Scene => ({
+    label: title,
+    place: title === "Clients" ? {
+      wide: { ...place.wide, assembly: 8, turn: 0, pitch: 0, labels: 0, focus: -1 },
+      tall: { ...place.tall, assembly: 8, turn: 0, pitch: 0, labels: 0, focus: -1 },
+    } : place,
+    className: `scene-pillar scene-${title.toLowerCase()}`,
+    content: (
+      <>
+        <p className="voyage-kicker">Your performance engine · 0{i + 1}</p>
+        <h2>{title}</h2>
+        <p className="voyage-line">{line}</p>
+      </>
+    ),
+  })),
+  ...[
+    { title: "View", line: "Different minds. A wider view.", assembly: 4, place: PLACES.right, className: "scene-time" },
+    { title: "Together", line: "Connected through shared values.", assembly: 5, place: PLACES.left, className: "scene-clients" },
+    { title: "Forward", line: "Move forward, together.", assembly: 6, place: PLACES.right, className: "scene-time" },
+  ].map(({ title, line, assembly, place, className }): Scene => ({
+    label: title,
+    place: {
+      wide: { ...place.wide, assembly, yaw: 0, turn: 0, pitch: 0, labels: 0, focus: -1 },
+      tall: { ...place.tall, assembly, yaw: 0, turn: 0, pitch: 0, labels: 0, focus: -1 },
+    },
+    className: `scene-pillar ${className}`,
+    content: (
+      <>
+        <p className="voyage-kicker">A curated circle</p>
+        <h2>{title}</h2>
+        <p className="voyage-line">{line}</p>
+      </>
+    ),
+  })),
+  ...photoPassage("performance-growth", ["Children", "Growth"]),
+  {
+    label: "Local time",
+    place: PLACES.under,
+    className: "scene-centre",
+    content: (
+      <Statement kicker="Across your network" title="Local time.">
+        <Clocks />
+      </Statement>
+    ),
+  },
+  {
+    label: "Why Lexhy",
+    place: PLACES.away,
+    tone: "paper",
+    anchors: ["thesis"],
+    className: "scene-centre",
+    content: (
+      <Statement kicker="Your performance engine" title="Transform how you do business.">
+        <Index
+          items={[
+            { title: "Time for better judgement." },
+            { title: "Deeper client relationships." },
+            { title: "A curated network. New possibilities." },
+          ]}
+        />
+      </Statement>
+    ),
+  },
+  ...photoPassage("judgement-craft", ["Business transformation", "Shared ideas", "Engineering"]),
+  {
+    label: "Nearby",
+    place: PLACES.away,
+    tone: "paper",
+    className: "scene-nearby",
+    content: (
+      <div className="voyage-split" data-fit>
+        <div>
+          <p className="voyage-kicker">Your network, nearby</p>
+          <h2>
+            Meet nearby.
+            <br />
+            Connect in a Circle.
+          </h2>
+          <p className="voyage-line">Shared ground. A meeting of minds, wherever you are.</p>
+          <div className="voyage-actions">
+            <Link to="/how-it-works" className="voyage-button">
+              See how it works <ArrowRight size={15} />
+            </Link>
+          </div>
+          <p className="voyage-note">
+            <ShieldCheck size={15} /> Location sharing is opt-in.
+          </p>
+        </div>
+        <figure className="voyage-phone">
+          <PhoneMockup step={5} />
+          <figcaption>Illustration of the member experience</figcaption>
+        </figure>
+      </div>
+    ),
+  },
+  {
+    label: "Release 1",
+    place: PLACES.below,
+    anchors: ["release-1"],
+    className: "scene-release",
+    content: (
+      <Statement kicker="Release 1 · Available now" title="A meeting of minds.">
+        <p className="voyage-aside">
+          Curated Circles. Nearby members. Private AI. Lawyer calls. Firm matching.
+        </p>
+        <p className="voyage-note">
+          Lexhy connects you with independent network lawyers; the law firm provides advice.
+        </p>
+      </Statement>
+    ),
+  },
+  ...releaseOne.slice(0, 1).map((feature, i): Scene => ({
+    label: feature.kicker,
+    place: PLACES.under,
+    run: "release",
+    content: <PictureCard {...feature} index={i + 1} />,
+  })),
+  {
+    label: "A closer circle",
+    place: PLACES.away,
+    className: "scene-centre",
+    content: (
+      <Statement kicker="Curated Circles · By invitation" title="A closer circle.">
+        <p className="voyage-line">An interest shared. A conversation opened. A meeting of minds.</p>
+        <p className="voyage-note">Illustrative shared interests, not photographs of Lexhy members or organised events.</p>
+      </Statement>
+    ),
+  },
+  ...photoPassage("curated-circle-experience", ["Shared culture", "Shared tradition", "Shared table", "Shared perspectives"]),
+  ...releaseOne.slice(1).map((feature, i): Scene => ({
+    label: feature.kicker,
+    place: PLACES.under,
+    run: "release",
+    content: <PictureCard {...feature} index={i + 2} />,
+  })),
+  {
+    label: "Membership",
+    place: PLACES.aside,
+    tone: "paper",
+    anchors: ["pricing"],
+    className: "scene-membership",
+    content: (
+      <Statement
+        kicker="Membership"
+        title={
+          <>
+            A place in
+            <br />
+            the network.
+          </>
+        }
+      >
+        <p className="voyage-line">One circle. By invitation.</p>
+        <p className="voyage-aside">For invited members only. All prices in Singapore dollars.</p>
+      </Statement>
+    ),
+  },
+  ...tiers.map((tier, i): Scene => ({
+    label: tier.name,
+    place: PLACES.away,
+    tone: "paper",
+    run: "tiers",
+    className: "scene-tier",
+    content: (
+      <article className={`voyage-tier tier-${i}`} data-fit>
+        <p className="voyage-kicker">{tier.name}</p>
+        <h2 className="voyage-tier-price">
+          {tier.price} <span>{tier.per}</span>
+        </h2>
+        {tier.note && <p>{tier.note}</p>}
+        <ul>
+          {tier.points.map((point) => (
+            <li key={point}>
+              <Check size={16} />
+              {point}
+            </li>
+          ))}
+        </ul>
+        {i === 2 ? (
+          <a
+            className="voyage-button"
+            href="mailto:contact@lexhygroup.com?subject=Founding%20membership"
+          >
+            Discuss your invitation <ArrowUpRight size={15} />
+          </a>
+        ) : (
+          <Link to="/how-it-works" hash="walkthrough" className="voyage-button">
+            Explore {tier.name} <ArrowUpRight size={15} />
+          </Link>
+        )}
+      </article>
+    ),
+  })),
+  ...photoPassage("network-as-capital-opportunity", ["Private-market setting", "Fine art"]),
+  {
+    label: "For law firms",
+    place: PLACES.beside,
+    className: "scene-firms",
+    content: (
+      <Statement
+        kicker="For lawyers and law firms"
+        title={
+          <>
+            Independent by design.
+            <br />
+            Connected by invitation.
+          </>
+        }
+      >
+        <p className="voyage-line">A considered network. Your firm remains your own.</p>
+        <div className="voyage-actions">
+          <Link to="/law-firms" className="voyage-button">
+            Explore the network <ArrowUpRight size={15} />
+          </Link>
+        </div>
+      </Statement>
+    ),
+  },
+  {
+    label: "Also with Lexhy",
+    place: PLACES.away,
+    tone: "paper",
+    anchors: ["app", "passport", "standard"],
+    className: "scene-centre",
+    content: (
+      <Statement kicker="Also with Lexhy" title="The matter portal.">
+        <p className="voyage-line">Manage matters and shared context. Sample data only.</p>
+        <MoreDialogs />
+      </Statement>
+    ),
+  },
+  ...photoPassage("shared-cycling", ["Bicycles"]),
+  ...photoPassage("apac-destinations", ["Borobudur", "Angkor", "Hoi An", "Australia", "New Zealand"]),
+  ...photoPassage("release-two-pursuits", ["Cliff climbing", "Surfing", "Skiing together"]),
+  {
+    label: "Release 2",
+    place: PLACES.away,
+    anchors: ["coming-soon"],
+    className: "scene-centre",
+    content: (
+      <Statement kicker="Launch date to be announced" title="Coming in Release 2">
+        <Index items={releaseTwo} />
+        <p className="voyage-aside">Planned features. Independent testing is not certification.</p>
+      </Statement>
+    ),
+  },
+  {
+    label: "Invitation",
+    place: PLACES.end,
+    photo: { src: night.url, position: "68% center" },
+    className: "scene-invitation",
+    content: (
+      <Statement
+        kicker="Smarter minds. Sovereign AI."
+        title={
+          <>
+            Strictly by
+            <br />
+            invitation.
+          </>
+        }
+      >
+        <div className="voyage-actions">
+          <a
+            className="voyage-button is-brass"
+            href="mailto:contact@lexhygroup.com?subject=Invitation%20to%20Lexhy"
+          >
+            Discuss your invitation <ArrowUpRight size={15} />
+          </a>
+        </div>
+      </Statement>
+    ),
+  },
+];

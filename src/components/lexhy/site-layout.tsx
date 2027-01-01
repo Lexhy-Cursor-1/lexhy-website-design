@@ -1,0 +1,91 @@
+import { Link, useRouterState } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Brand } from "./brand";
+
+export function SiteHeader() {
+  const [open, setOpen] = useState(false);
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  useEffect(() => setOpen(false), [pathname]);
+  const close = () => setOpen(false);
+  return (
+    <header className="site-header">
+      <div className="container header-inner">
+        <Brand />
+        <button
+          className="menu-button"
+          aria-label={open ? "Close navigation" : "Open navigation"}
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X size={22} /> : <Menu size={22} />}
+        </button>
+        <nav className={open ? "site-nav is-open" : "site-nav"} aria-label="Main navigation">
+          <Link to="/" hash="thesis" onClick={close}>
+            Why Lexhy
+          </Link>
+          <Link to="/" hash="release-1" onClick={close}>
+            Release 1
+          </Link>
+          <Link
+            to="/how-it-works"
+            onClick={close}
+            className={pathname === "/how-it-works" ? "active" : ""}
+          >
+            How it works
+          </Link>
+          <Link to="/" hash="coming-soon" onClick={close}>
+            Coming soon
+          </Link>
+          <Link to="/" hash="pricing" onClick={close}>
+            Membership
+          </Link>
+          <Link to="/law-firms" onClick={close} className="button header-cta">
+            For law firms <ArrowUpRight size={14} />
+          </Link>
+        </nav>
+      </div>
+    </header>
+  );
+}
+export function SiteFooter() {
+  return (
+    <footer className="site-footer">
+      <div className="container">
+        <div className="footer-top">
+          <Brand />
+          <span className="footer-tagline">Independent by design. Connected by invitation.</span>
+          <a href="mailto:contact@lexhygroup.com">
+            Contact us <ArrowUpRight size={14} />
+          </a>
+        </div>
+        <div className="footer-links">
+          <Link to="/" hash="thesis">
+            Why
+          </Link>
+          <Link to="/" hash="app">
+            The app
+          </Link>
+          <Link to="/" hash="passport">
+            Identity
+          </Link>
+          <Link to="/" hash="standard">
+            The standard
+          </Link>
+          <Link to="/how-it-works">How it works</Link>
+          <Link to="/law-firms">For law firms</Link>
+        </div>
+        <span className="footer-wordmark" aria-hidden="true">
+          LEXHY
+        </span>
+        <div className="footer-bottom">
+          <p>
+            LEXHY is a technology company, not a law firm. General legal and market information
+            only, not legal advice.
+          </p>
+          <span>© {new Date().getFullYear()} LEXHY</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
