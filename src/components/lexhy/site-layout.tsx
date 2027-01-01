@@ -88,6 +88,9 @@ export function SiteFooter() {
             <br />
             Singapore Grand Prix photograph: <a href="https://www.pexels.com/photo/formula-1-race-car-on-singapore-track-41005154/">Max Zhang via Pexels</a>,{" "}
             <a href="https://www.pexels.com/license/">Pexels License</a>. No affiliation with Formula 1, teams or sponsors. No event access implied.
+            <br />
+            Australian Open photograph: <a href="https://commons.wikimedia.org/wiki/File:Rod_Laver_Arena_Melbourne_Park_Australian_Open_2023_quarter_final.jpg">Gracchus250 via Wikimedia Commons</a>,{" "}
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Resized and colour-treated; adapted photograph under the same licence. No tournament affiliation, player endorsement or event access implied.
           </p>
           <span>© {new Date().getFullYear()} LEXHY</span>
         </div>

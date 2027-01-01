@@ -362,5 +362,12 @@
   "original_source": "https://www.pexels.com/photo/formula-1-race-car-on-singapore-track-41005154/",
   "licence": "Pexels License — https://www.pexels.com/license/ — free commercial website use and modification; no endorsement implied. Separate event, trademark and property rights not independently verified.",
   "source_record": "Max Zhang | Real photograph of Singapore Grand Prix, resized and WebP encoded. Unlabelled shared-interest imagery; no Formula 1, team or sponsor affiliation and no event-access entitlement."
+},
+{
+  "pointer": "src/assets/australian-open.webp.asset.json",
+  "current_url": "/__l5e/assets-v1/ed88ce55-f0bd-4f7c-9e5f-0f823ef7bf99/australian-open.webp",
+  "original_source": "https://commons.wikimedia.org/wiki/File:Rod_Laver_Arena_Melbourne_Park_Australian_Open_2023_quarter_final.jpg",
+  "licence": "CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/ — commercial reuse with attribution and share-alike. Adapted photograph released under CC BY-SA 4.0.",
+  "source_record": "Gracchus250 | Australian Open 2023 quarter-final at Rod Laver Arena, Melbourne | Resized, WebP encoded and colour-treated. Footer attribution. No tournament affiliation, player endorsement or event-access entitlement. Separate event/property/trademark rights not independently verified."
 }
 ]

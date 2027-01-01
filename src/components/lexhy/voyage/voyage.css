@@ -460,12 +460,17 @@
   object-position: 53% center;
 }
 .voyage [data-run="curated-circle-experience"] img[alt="Four suited professionals in discussion around a table in a refined contemporary meeting space"],
-.voyage [data-run="curated-circle-experience"] img[alt="Formula 1 racing car taking a corner at the Singapore Grand Prix"] {
+.voyage [data-run="curated-circle-experience"] img[alt="Formula 1 racing car taking a corner at the Singapore Grand Prix"],
+.voyage [data-run="curated-circle-experience"] img[alt="Australian Open tennis match in a packed Rod Laver Arena in Melbourne"] {
   filter: saturate(0.8) sepia(0.06) brightness(1) contrast(1.03);
 }
 .voyage .voyage-card img[alt="Formula 1 racing car taking a corner at the Singapore Grand Prix"] {
   height: auto;
   aspect-ratio: 2800 / 1805;
+}
+.voyage .voyage-card img[alt="Australian Open tennis match in a packed Rod Laver Arena in Melbourne"] {
+  height: auto;
+  aspect-ratio: 4 / 3;
 }
 .voyage [data-run="curated-circle-experience"] img[alt="Close-up of hands gently breaking fresh bread, with no face shown"],
 .voyage [data-run="curated-circle-experience"] img[alt="Japanese kaiseki appetisers arranged in delicate ceramic bowls and dishes on a warm-toned tray"] {
