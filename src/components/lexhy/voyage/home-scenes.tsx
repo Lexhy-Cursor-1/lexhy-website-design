@@ -441,7 +441,6 @@ const opening: Scene = {
           <Link to="/" hash="release-1" className="voyage-button">
             Explore the circle <ArrowRight size={15} />
           </Link>
-          <FeatureCatalogue />
         </div>
       </div>
   ),
