@@ -25,7 +25,9 @@ export function PictureCard({
       {!quiet && <p className="voyage-kicker">
         <b>(0{index})</b> {kicker}
       </p>}
-      <img src={near ? image : undefined} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+      {/* SceneNear already limits downloads to the nearby scenes. Native lazy
+          loading can defer transformed, off-screen cards until after arrival. */}
+      <img src={near ? image : undefined} alt={alt} width={width} height={height} loading={near ? "eager" : "lazy"} decoding="async" />
       {!quiet && <h2 data-drift>{title}</h2>}
       {!quiet && <p className="voyage-card-line">{line}</p>}
       {!quiet && note && <p className="voyage-note">{note}</p>}

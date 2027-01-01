@@ -1,5 +1,9 @@
 # Lexhy current work
 
+- [x] Preload nearby sports photographs without loading the whole journey at once.
+- [x] Improve the same dining-table photograph's source quality and colour treatment.
+- [x] Verify photo loading and appearance on phone and desktop.
+
 - [x] Make the complete feature catalogue accessible without travelling through every scene.
 - [x] Explain how information, context and independent expertise support the judgment moat, without invented statistics.
 - [x] Check the feature catalogue and judgment explanation on desktop and phone.

@@ -385,7 +385,7 @@ export function Journey({ scenes, label }: { scenes: Scene[]; label: string }) {
                 alt=""
                 decoding="async"
                 style={{ objectPosition: scene.photo.position }}
-                loading={i === 0 ? "eager" : "lazy"}
+                loading={!still && Math.abs(i - near) <= PHOTO_REACH ? "eager" : "lazy"}
               />
             </div>
           ) : null,

@@ -2,7 +2,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Check, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
-import dinner from "@/assets/shared-dinner.webp.asset.json";
+import dinner from "@/assets/shared-dinner-detail.webp.asset.json";
 import galleryPeople from "@/assets/gallery-conversation.webp.asset.json";
 import teaCeremony from "@/assets/shared-tea-ceremony.webp.asset.json";
 import hotelConversation from "@/assets/hotel-conversation.webp.asset.json";
