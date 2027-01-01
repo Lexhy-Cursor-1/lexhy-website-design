@@ -240,6 +240,7 @@ export const homeScenes: Scene[] = [
     ),
   },
   ...contextPassage("jurisdictions"),
+  ...photoPassage("industry-interest", ["Construction", "Manufacturing", "Precision"]),
   ...inheritanceScenes,
   {
     label: "Workspaces",
@@ -262,6 +263,7 @@ export const homeScenes: Scene[] = [
       </div>
     ),
   },
+  ...photoPassage("member-feature-details", ["Nearby connections", "Lawyer-call audio", "Shared workspace"]),
   {
     label: "Succession gap",
     place: PLACES.away,
@@ -351,7 +353,6 @@ export const homeScenes: Scene[] = [
       </div>
     ),
   })),
-  ...photoPassage("industry-interest", ["Construction", "Manufacturing", "Precision"]),
   {
     label: "Capital in transition",
     place: PLACES.away,
@@ -391,7 +392,6 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
-  ...photoPassage("member-feature-details", ["Nearby connections", "Lawyer-call audio", "Shared workspace"]),
   ...tiers.map((tier, i): Scene => ({
     label: tier.name,
     place: PLACES.away,
