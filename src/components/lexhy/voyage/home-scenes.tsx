@@ -374,6 +374,29 @@ export const homeScenes: Scene[] = [
     ),
   },
   ...photoPassage("curated-circle-experience", ["Yacht deck", "Shared tradition", "Golf", "Tennis"]),
+  ...[
+    { label: "Swipe right", title: "A shared interest.", line: "Swipe right to show interest in connecting.", step: 7 },
+    { label: "Mutual match", title: "A meeting of minds.", line: "A mutual match opens the possibility of a conversation.", step: 8 },
+  ].map(({ label, title, line, step }): Scene => ({
+    label,
+    place: PLACES.away,
+    tone: "paper",
+    className: "scene-networking",
+    content: (
+      <div className="voyage-split" data-fit>
+        <div>
+          <p className="voyage-kicker">Release 1 · Member discovery swipes</p>
+          <h2>{title}</h2>
+          <p className="voyage-line">{line}</p>
+          <p className="voyage-aside">Within the invitation-only community.</p>
+        </div>
+        <figure className="voyage-phone">
+          <PhoneMockup step={step} />
+          <figcaption>Networking concept · fictional profiles, not live member activity</figcaption>
+        </figure>
+      </div>
+    ),
+  })),
   ...releaseOne.slice(1).map((feature): Scene => ({
     label: feature.kicker,
     place: PLACES.away,

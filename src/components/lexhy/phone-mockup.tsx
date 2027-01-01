@@ -9,6 +9,7 @@ import {
   CalendarDays,
   Network,
   MapPin,
+  ArrowRight,
 } from "lucide-react";
 import { LexhyMark } from "./brand";
 
@@ -23,6 +24,8 @@ export function PhoneMockup({ step = 0, firm = false }: { step?: number; firm?: 
         "Your call summary",
         "Your community",
         "Shared workspace",
+        "Swipe right",
+        "A mutual match",
       ];
   return (
     <div
@@ -203,6 +206,33 @@ export function PhoneMockup({ step = 0, firm = false }: { step?: number; firm?: 
             <div className="phone-primary">
               Read summary <ArrowUpRight size={14} />
             </div>
+          </>
+        ) : step === 7 ? (
+          <>
+            <p className="phone-copy">Discover a meeting of minds.</p>
+            <div className="network-profile">
+              <span className="network-initials">AC</span>
+              <strong>Alex Chen</strong>
+              <p>Singapore · Private markets</p>
+              <div className="network-interests"><span>Golf</span><span>Art</span><span>APAC</span></div>
+              <span className="network-swipe-stamp">INTERESTED <ArrowRight size={14} /></span>
+            </div>
+            <div className="network-swipe-direction">Swipe right <ArrowRight size={24} /></div>
+            <p className="phone-fine">Show interest in connecting.</p>
+            <p className="phone-fine">Fictional profile · illustrative screen.</p>
+          </>
+        ) : step === 8 ? (
+          <>
+            <div className="network-match">
+              <div className="network-match-people"><span className="network-initials">JL</span><span className="network-initials">AC</span></div>
+              <span className="match-label"><Check size={14} /> MUTUAL INTEREST</span>
+              <strong>You and Alex matched.</strong>
+              <p>A shared interest.<br />A new conversation.</p>
+              <div className="network-interests"><span>Golf</span><span>Private markets</span></div>
+            </div>
+            <div className="phone-primary">Start a conversation <MessageCircle size={14} /></div>
+            <p className="phone-fine">Both members have shown interest.</p>
+            <p className="phone-fine">Fictional match · illustrative screen.</p>
           </>
         ) : step === 6 ? (
           <>

@@ -1,5 +1,7 @@
 # Lexhy current work
 
+- [x] Show networking swipe-right and mutual-match phone illustrations; verified phone and desktop with fictional-profile notices.
+
 - [x] Add a screened royalty-free collaborative-workspace photo and illustrative phone timeline/shared checklist; verified phone and desktop, matching photo frame, nearby-only loading and credits.
 
 - [x] Restore four compact free-photo details for work, solar energy, travel and golf; screened sources and enlarged images, updated credits and verified phone/desktop frames, natural-colour grade and nearby-only loading. Omit named venues, events and identifiable people without separate clearance.
