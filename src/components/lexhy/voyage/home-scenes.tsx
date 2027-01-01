@@ -121,6 +121,7 @@ const tiers = [
     name: "Standard",
     price: "S$800",
     per: "/ month",
+    note: "For other invited members after the first 200 founding members.",
     points: [
       "Curated Circle networking events, swipes & opt-in geolocation",
       "Top lawyers on demand & free 30-minute scoping calls with Lexhy network firms",
@@ -139,7 +140,8 @@ const tiers = [
     name: "Founding members",
     price: "S$3,800",
     per: "/ year one",
-    points: ["Then S$635 a month"],
+    note: "Founding-member invitation waitlist now open.",
+    points: ["Only 200 founding members will be selected", "S$3,800 for the first year, then S$635 a month thereafter", "Waitlist interest does not guarantee selection. Membership remains by invitation."],
   },
 ];
 
@@ -365,17 +367,18 @@ export const homeScenes: Scene[] = [
     className: "scene-membership",
     content: (
       <Statement
-        kicker="Membership"
+        kicker="Founding-member invitations · Waitlist now open"
         title={
           <>
-            A place in
+            200 places.
             <br />
-            the network.
+            A curated circle.
           </>
         }
       >
-        <p className="voyage-line">One circle. By invitation.</p>
-        <p className="voyage-aside">For invited members only. All prices in Singapore dollars.</p>
+        <p className="voyage-line">Only 200 founding members will be selected.</p>
+        <p className="voyage-aside">S$3,800 for the first year, then S$635 per month thereafter. Other invited members join at S$800 per month after the first 200.</p>
+        <p className="voyage-note">All prices in Singapore dollars. Joining the waitlist does not guarantee an invitation.</p>
       </Statement>
     ),
   },
@@ -403,9 +406,9 @@ export const homeScenes: Scene[] = [
         {i === 2 ? (
           <a
             className="voyage-button"
-            href="mailto:contact@lexhygroup.com?subject=Founding%20membership"
+            href="mailto:contact@lexhygroup.com?subject=Founding%20member%20waitlist"
           >
-            Discuss your invitation <ArrowUpRight size={15} />
+            Join the founding waitlist <ArrowUpRight size={15} />
           </a>
         ) : (
           <Link to="/how-it-works" hash="walkthrough" className="voyage-button">
@@ -481,12 +484,13 @@ export const homeScenes: Scene[] = [
           </>
         }
       >
+        <p className="voyage-aside">Founding-member invitation waitlist now open. Only 200 founding members will be selected.</p>
         <div className="voyage-actions">
           <a
             className="voyage-button is-brass"
-            href="mailto:contact@lexhygroup.com?subject=Invitation%20to%20Lexhy"
+            href="mailto:contact@lexhygroup.com?subject=Founding%20member%20waitlist"
           >
-            Discuss your invitation <ArrowUpRight size={15} />
+            Join the founding waitlist <ArrowUpRight size={15} />
           </a>
         </div>
       </Statement>

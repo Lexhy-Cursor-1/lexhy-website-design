@@ -68,10 +68,11 @@ export function FeatureCatalogue({ label = "View all features" }: { label?: stri
         ))}
         <section className="member-detail-group">
           <h3>Options for invited members</h3>
+          <p className="member-detail-note">Founding-member invitation waitlist now open. Only 200 founding members will be selected. Joining the waitlist does not guarantee an invitation.</p>
           <dl className="member-feature-list">
-            <div><dt>Standard · S$800/month</dt><dd>Free 30-minute scoping calls with Lexhy network firms; Curated Circle networking events, swipes and opt-in geolocation; latest legal and tax updates; collaborative workspaces; human expertise supported by AI-enabled operations.</dd></div>
+            <div><dt>Standard · S$800/month</dt><dd>For other invited members after the first 200 founding members. Free 30-minute scoping calls with Lexhy network firms; Curated Circle networking events, swipes and opt-in geolocation; latest legal and tax updates; collaborative workspaces; human expertise supported by AI-enabled operations.</dd></div>
             <div><dt>Plus · extra S$300/month</dt><dd>An add-on to Standard, including 60 minutes with network lawyers each week.</dd></div>
-            <div><dt>Founding members · S$3,800 year one</dt><dd>Then S$635/month. All prices are in Singapore dollars; paying does not grant admission.</dd></div>
+            <div><dt>Founding members · S$3,800 year one</dt><dd>Limited to 200 selected founding members. S$3,800 for the first year, then S$635/month thereafter. All prices are in Singapore dollars; paying does not grant admission.</dd></div>
           </dl>
         </section>
         <p className="member-detail-note">Curated Circle networking events are distinct from the sporting and cultural photographs, which do not promise tickets, travel benefits or partner access. LEXHY is a technology company, not a law firm; it does not practise law or provide legal advice.</p>
