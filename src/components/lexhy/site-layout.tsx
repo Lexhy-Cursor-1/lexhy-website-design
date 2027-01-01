@@ -83,6 +83,10 @@ export function SiteFooter() {
               <DialogTitle className="more-dialog-title">Photography credits</DialogTitle>
               <DialogDescription>Photograph sources, licences and usage notices.</DialogDescription>
               <section className="member-detail-group">
+                <h3>Heritage, generations and art</h3>
+                <p className="member-detail-note"><a href="https://www.pexels.com/photo/close-up-of-hands-in-woodworking-craftsmanship-30907888/">Heritage craftsmanship · Đậu Photograph</a>; <a href="https://www.pexels.com/photo/closeup-of-women-holding-hands-19810784/">Across generations · Ekam Juneja</a>; <a href="https://www.pexels.com/photo/vibrant-art-palette-with-brushes-in-studio-29218917/">Art palette · Jean-Philippe Canto</a>, via Pexels under the <a href="https://www.pexels.com/license/">Pexels License</a>, permitting commercial website use. Cropped and colour-treated. Illustrative craft, generational connection and art-making details; not named heritage businesses, evidence of a wealth transfer, actual Lexhy members or endorsement. No identifiable faces, visible brands or finished artworks in the displayed crops.</p>
+              </section>
+              <section className="member-detail-group">
                 <h3>Collaborative workspace</h3>
                 <p className="member-detail-note"><a href="https://www.pexels.com/photo/collaborative-team-meeting-with-casual-notes-32074767/">Muhammad Jawadur Rahman via Pexels</a>, under the <a href="https://www.pexels.com/license/">Pexels License</a>. Cropped and colour-treated. Non-identifiable hands arranging notes, used illustratively; not Lexhy members, an endorsement or a live workspace. The phone timeline and checklist are original illustrative sample screens.</p>
               </section>

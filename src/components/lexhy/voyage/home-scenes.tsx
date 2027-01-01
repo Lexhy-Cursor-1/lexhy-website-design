@@ -20,6 +20,9 @@ import foundingInvitation from "@/assets/founding-invitation.webp.asset.json";
 import nearbyMobile from "@/assets/marble-mobile.webp.asset.json";
 import callAudio from "@/assets/private-call-detail.webp.asset.json";
 import sharedPlanning from "@/assets/shared-planning.webp.asset.json";
+import heritageCraft from "@/assets/heritage-craft.webp.asset.json";
+import generationalHands from "@/assets/generational-hands.webp.asset.json";
+import artistPalette from "@/assets/artist-palette.webp.asset.json";
 
 import newZealand from "@/assets/milford-heritage.webp.asset.json";
 import { MoreDialogs } from "../more-dialogs";
@@ -30,6 +33,9 @@ import { Index, PictureCard, Statement } from "./parts";
 import { PLACES } from "./timeline";
 
 const worlds = [
+  { title: "Heritage craftsmanship", kicker: "", line: "", image: heritageCraft.url, alt: "Non-identifiable craftsperson's hands working with a traditional wooden plane", width: 900, height: 1200 },
+  { title: "Across generations", kicker: "", line: "", image: generationalHands.url, alt: "Close-up of older and younger hands held together, illustrating connection across generations", width: 900, height: 1200 },
+  { title: "Art and creation", kicker: "", line: "", image: artistPalette.url, alt: "Artist's paint palette and brushes with natural colour against a dark background", width: 900, height: 1200 },
   { title: "Shared planning", kicker: "", line: "", image: sharedPlanning.url, alt: "Hands arranging coloured notes together around a shared workspace table", width: 900, height: 1200 },
   { title: "Founding invitation", kicker: "", line: "", image: foundingInvitation.url, alt: "Blank invitation card and envelope on a soft neutral surface", width: 900, height: 1200 },
   { title: "Nearby connections", kicker: "", line: "", image: nearbyMobile.url, alt: "Smartphone beside a black journal on a veined marble table", width: 900, height: 1200 },
@@ -186,6 +192,7 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
+  ...photoPassage("heritage-stewardship", ["Heritage craftsmanship", "Across generations", "Art and creation"]),
   {
     label: "Your judgement",
     place: PLACES.away,

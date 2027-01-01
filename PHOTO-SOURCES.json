@@ -647,5 +647,35 @@
     "licence_url": "https://www.pexels.com/license/",
     "rights_review": "Source and licence checked 2027-01-01. Final crop inspected: generic furnishing and unbranded objects, no identifiable people or prominent protected artwork; telephone crop excludes decorative wall sculpture. Used illustratively, not endorsement or live member activity. No independent property release supplied; not blanket legal clearance.",
     "adaptations": "Cropped to 900 \u00d7 1200, compressed as WebP; shared natural-colour treatment."
+  },
+  {
+    "pointer": "src/assets/heritage-craft.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/7b9f49a6-163a-4268-b20d-b2db376f885a/heritage-craft.webp",
+    "original_source": "https://www.pexels.com/photo/close-up-of-hands-in-woodworking-craftsmanship-30907888/",
+    "photographer": "\u0110\u1eadu Photograph",
+    "licence": "Pexels License \u2014 free commercial website use and modification; retain restrictions",
+    "licence_url": "https://www.pexels.com/license/",
+    "rights_review": "Source and Pexels commercial-use guidance checked 2027-01-01. Displayed crop visually screened: no identifiable faces, visible brands, named venue or finished artwork. Used as illustrative craftsmanship, generational connection and art-making, not named heritage businesses or a documented wealth transfer. No independent releases supplied; not blanket legal clearance. Key exchange and hammer candidates excluded for visible brand names; document exchange excluded for visible device branding.",
+    "adaptations": "Cropped to 900 \u00d7 1200 and WebP compressed; shared warm muted natural-colour treatment."
+  },
+  {
+    "pointer": "src/assets/generational-hands.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/68f036a8-1a7e-46bf-bcde-1589b8e2d8f4/generational-hands.webp",
+    "original_source": "https://www.pexels.com/photo/closeup-of-women-holding-hands-19810784/",
+    "photographer": "Ekam Juneja",
+    "licence": "Pexels License \u2014 free commercial website use and modification; retain restrictions",
+    "licence_url": "https://www.pexels.com/license/",
+    "rights_review": "Source and Pexels commercial-use guidance checked 2027-01-01. Displayed crop visually screened: no identifiable faces, visible brands, named venue or finished artwork. Used as illustrative craftsmanship, generational connection and art-making, not named heritage businesses or a documented wealth transfer. No independent releases supplied; not blanket legal clearance. Key exchange and hammer candidates excluded for visible brand names; document exchange excluded for visible device branding.",
+    "adaptations": "Cropped to 900 \u00d7 1200 and WebP compressed; shared warm muted natural-colour treatment."
+  },
+  {
+    "pointer": "src/assets/artist-palette.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/05c9683d-9f4b-4dfa-a259-2dd5cf90eb8f/artist-palette.webp",
+    "original_source": "https://www.pexels.com/photo/vibrant-art-palette-with-brushes-in-studio-29218917/",
+    "photographer": "Jean-Philippe Canto",
+    "licence": "Pexels License \u2014 free commercial website use and modification; retain restrictions",
+    "licence_url": "https://www.pexels.com/license/",
+    "rights_review": "Source and Pexels commercial-use guidance checked 2027-01-01. Displayed crop visually screened: no identifiable faces, visible brands, named venue or finished artwork. Used as illustrative craftsmanship, generational connection and art-making, not named heritage businesses or a documented wealth transfer. No independent releases supplied; not blanket legal clearance. Key exchange and hammer candidates excluded for visible brand names; document exchange excluded for visible device branding.",
+    "adaptations": "Cropped to 900 \u00d7 1200 and WebP compressed; shared warm muted natural-colour treatment."
   }
 ]
