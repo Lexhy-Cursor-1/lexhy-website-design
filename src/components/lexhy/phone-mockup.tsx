@@ -10,6 +10,7 @@ import {
   Network,
   MapPin,
   ArrowRight,
+  Scale,
 } from "lucide-react";
 import { LexhyMark } from "./brand";
 
@@ -22,7 +23,7 @@ export function PhoneMockup({ step = 0, firm = false }: { step?: number; firm?: 
         "Your matched firm",
         "Join your call",
         "Your call summary",
-        "Your community",
+        "Nearby members and lawyers",
         "Shared workspace",
         "Swipe right",
         "A mutual match",
@@ -273,19 +274,30 @@ export function PhoneMockup({ step = 0, firm = false }: { step?: number; firm?: 
               <MapPin size={17} />
               <span>Changi Airport · Singapore</span>
             </div>
-            <div className="mock-globe">
-              <Globe2 size={110} strokeWidth={0.65} />
-              <span className="globe-dot one" />
-              <span className="globe-dot two" />
-              <span className="globe-dot three" />
-              <span>MEMBERS NEAR YOU</span>
+            <div className="mock-globe" aria-label="Overlaid member and lawyer geolocation map · sample locations">
+              <Globe2 size={150} strokeWidth={0.65} aria-hidden="true" />
+              <div className="geo-layer" data-testid="member-map-layer" aria-label="Member locations · illustrative">
+                <span className="geo-marker geo-member" style={{ left: "36%", top: "30%" }}><Users size={12} /></span>
+                <span className="geo-marker geo-member" style={{ left: "60%", top: "43%" }}><Users size={12} /></span>
+                <span className="geo-marker geo-member" style={{ left: "45%", top: "67%" }}><Users size={12} /></span>
+              </div>
+              <div className="geo-layer" data-testid="lawyer-map-layer" aria-label="Independent network lawyer locations · illustrative">
+                <span className="geo-marker geo-lawyer" style={{ left: "47%", top: "39%" }}><Scale size={12} /></span>
+                <span className="geo-marker geo-lawyer" style={{ left: "64%", top: "61%" }}><Scale size={12} /></span>
+              </div>
+              <span className="geo-map-caption">ONE MAP · TWO NETWORKS</span>
+            </div>
+            <div className="geo-legend">
+              <span><i className="geo-member"><Users size={11} /></i> Members</span>
+              <span><i className="geo-lawyer"><Scale size={11} /></i> Lawyers</span>
             </div>
             <div className="mock-row">
               <Users size={17} />
               <span>Curated Circles</span>
               <ArrowUpRight size={13} />
             </div>
-            <p className="phone-fine">Geolocation · opt-in visibility. Only discover members who choose to be visible.</p>
+            <p className="phone-fine">Opt-in visibility · members and independent network lawyers.</p>
+            <p className="phone-fine">Sample locations · not live data or availability.</p>
             <div className="phone-primary">
               Explore your community <ArrowUpRight size={14} />
             </div>

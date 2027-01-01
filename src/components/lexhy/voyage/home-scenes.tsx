@@ -322,7 +322,7 @@ export const homeScenes: Scene[] = [
             <br />
             Connect in a Circle.
           </h2>
-          <p className="voyage-line">Discover nearby members using opt-in geolocation and member discovery swipes.</p>
+          <p className="voyage-line">Members and independent network lawyers. Two layers, one map. Opt-in geolocation and member discovery swipes.</p>
           <div className="voyage-actions">
             <Link to="/how-it-works" className="voyage-button">
               See how it works <ArrowRight size={15} />
@@ -334,7 +334,7 @@ export const homeScenes: Scene[] = [
         </div>
         <figure className="voyage-phone">
           <PhoneMockup step={5} />
-          <figcaption>Airport example · illustration, not live member data</figcaption>
+          <figcaption>Airport map concept · sample member and lawyer locations, not live data</figcaption>
         </figure>
       </div>
     ),

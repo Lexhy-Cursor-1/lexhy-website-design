@@ -1,5 +1,7 @@
 # Lexhy current work
 
+- [x] Overlay member and independent network-lawyer locations on the same phone map illustration; verified distinct markers, legends, sample-data notices and phone/desktop fit.
+
 - [x] Replace the rejected isolated phone and earphones with a marble-desk mobile and classic green telephone; verified royalty-free sources, matching frames, nearby loading and credits on phone and desktop.
 
 - [x] Show networking swipe-right and mutual-match phone illustrations; verified phone and desktop with fictional-profile notices.

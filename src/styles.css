@@ -643,31 +643,53 @@ svg {
   border-radius: 7px;
   position: relative;
 }
-.mock-globe > span:last-child {
+.geo-map-caption {
   position: absolute;
   bottom: 12px;
   font-size: 7px;
   letter-spacing: 1.2px;
 }
-.globe-dot {
+.geo-layer {
   position: absolute;
-  width: 6px;
-  height: 6px;
+  inset: 0;
+}
+.geo-marker {
+  position: absolute;
+  width: 23px;
+  height: 23px;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+}
+.geo-member {
   border-radius: 50%;
-  background: var(--on-green-body);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--on-green-body) 20%, transparent);
+  background: var(--background);
+  color: var(--primary);
 }
-.globe-dot.one {
-  top: 59px;
-  left: 95px;
+.geo-lawyer {
+  border-radius: 4px;
+  background: var(--teal);
+  color: var(--background);
+  border: 1px solid var(--on-green-label);
 }
-.globe-dot.two {
-  top: 75px;
-  left: 135px;
+.geo-legend {
+  display: flex;
+  gap: 15px;
+  margin-top: 9px;
+  font-size: 9px;
+  font-weight: 700;
 }
-.globe-dot.three {
-  top: 110px;
-  left: 117px;
+.geo-legend > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.geo-legend i {
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
 }
 @keyframes phone-appear {
   from {
