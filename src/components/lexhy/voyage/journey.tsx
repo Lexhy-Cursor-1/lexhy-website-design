@@ -11,6 +11,7 @@ import {
 } from "react";
 import { LexhyMark } from "../brand";
 import type { NetworkScene } from "./network-scene";
+import { SceneNear } from "./parts";
 import { buildPoses, clamp01, poseAt, smooth, type Placement } from "./timeline";
 
 export type Scene = {
@@ -30,6 +31,10 @@ export type Scene = {
   content: ReactNode;
 };
 
+/** Photographs load only for scenes this close to the one on screen: a phone
+ * cannot hold every full-size photograph of a long journey in memory at once. */
+const PHOTO_REACH = 2;
+
 const nodeNames = ["Curated members", "Nearby connections", "Legal & tax minds", "Sovereign AI"];
 
 /** A pinned full-screen stage: scrolling travels through the scenes. */
@@ -40,6 +45,7 @@ export function Journey({ scenes, label }: { scenes: Scene[]; label: string }) {
   const drag = useRef({ active: false, lastX: 0, lastY: 0, yaw: 0, pitch: 0, speed: 0 });
   const [motion, setMotion] = useState(true);
   const [reduced, setReduced] = useState(false);
+  const [near, setNear] = useState(0);
   const still = reduced || !motion;
   const last = scenes.length - 1;
 
@@ -98,6 +104,7 @@ export function Journey({ scenes, label }: { scenes: Scene[]; label: string }) {
     let target = 0;
     let previous = 0;
     let clock = 0;
+    let shownScene = -1;
 
     const readScroll = () => {
       const bounds = voyage.getBoundingClientRect();
@@ -187,6 +194,10 @@ export function Journey({ scenes, label }: { scenes: Scene[]; label: string }) {
           else delete tone["voyageTone"];
         }
         const scene = Math.round(s);
+        if (scene !== shownScene) {
+          shownScene = scene;
+          setNear(scene);
+        }
         if (counter)
           counter.textContent = `(${String(scene + 1).padStart(2, "0")}) ${scenes[scene]?.hideLabel ? "" : scenes[scene]?.label ?? ""}`;
         if (progress) progress.style.transform = `translateY(${(s / Math.max(1, last)) * 500}%)`;
@@ -353,8 +364,9 @@ export function Journey({ scenes, label }: { scenes: Scene[]; label: string }) {
           scene.photo ? (
             <div className="voyage-photo" data-photo={i} aria-hidden="true" key={scene.label}>
               <img
-                src={scene.photo.src}
+                src={!still && Math.abs(i - near) <= PHOTO_REACH ? scene.photo.src : undefined}
                 alt=""
+                decoding="async"
                 style={{ objectPosition: scene.photo.position }}
                 loading={i === 0 ? "eager" : "lazy"}
               />
@@ -403,7 +415,9 @@ export function Journey({ scenes, label }: { scenes: Scene[]; label: string }) {
               {still && scene.photo && (
                 <img className="voyage-still-photo" src={scene.photo.src} alt="" loading="lazy" />
               )}
-              {scene.content}
+              <SceneNear.Provider value={still || Math.abs(i - near) <= PHOTO_REACH}>
+                {scene.content}
+              </SceneNear.Provider>
             </div>
           ))}
         </div>
