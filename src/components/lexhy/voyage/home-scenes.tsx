@@ -26,7 +26,7 @@ import transformation from "@/assets/technical-design-hands.webp.asset.json";
 import growth from "@/assets/young-seedlings.webp.asset.json";
 import cycling from "@/assets/cycling-together.webp.asset.json";
 import engineering from "@/assets/precision-gears.webp.asset.json";
-import raffles from "@/assets/raffles-place-square.webp.asset.json";
+import prambanan from "@/assets/prambanan-heritage.webp.asset.json";
 import climbing from "@/assets/cliff-overhang-climbing.webp.asset.json";
 import skiing from "@/assets/skiing-together.webp.asset.json";
 import surfing from "@/assets/surfing-wave.webp.asset.json";
@@ -66,13 +66,13 @@ const worlds = [
     height: 1200,
   },
   {
-    title: "Raffles Place",
+    title: "Prambanan",
     kicker: "",
     line: "",
-    image: raffles.url,
-    alt: "Raffles Place square with its central green lawn, historic MRT entrance and surrounding financial-district towers",
-    width: 1600,
-    height: 1200,
+    image: prambanan.url,
+    alt: "Ancient carved stone temples at Prambanan in Indonesia, viewed along a central stone path",
+    width: 2400,
+    height: 1306,
   },
   {
     title: "Shared table",
@@ -472,7 +472,7 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
-  ...photoPassage("judgement-apac", ["Himeji Castle", "Singapore River", "Raffles Place", "Kyoto"]),
+  ...photoPassage("judgement-apac", ["Himeji Castle", "Singapore River", "Prambanan", "Kyoto"]),
   ...pillars.map(({ title, line, place }, i): Scene => ({
     label: title,
     place: title === "Clients" ? {

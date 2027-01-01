@@ -1,5 +1,8 @@
 # Lexhy current work
 
+- [x] Replace Raffles Place with real ancient Prambanan temple photography.
+- [x] Verify the heritage replacement on phone and desktop.
+
 - [x] Replace social dining imagery with a mixed-gender business group in a refined hotel lounge.
 - [x] Check the replacement photograph on phone and desktop.
 

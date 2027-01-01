@@ -222,5 +222,12 @@
     "original_source": "https://www.pexels.com/photo/green-seedlings-in-ground-in-pot-13533598/",
     "licence": "Pexels License \u2014 retain restrictions and check separate rights",
     "source_record": "| `young-seedlings.webp.asset.json` | Mateusz Feliksik | [Green Seedlings in Ground in Pot](https://www.pexels.com/photo/green-seedlings-in-ground-in-pot-13533598/) |"
+  },
+  {
+    "pointer": "src/assets/prambanan-heritage.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/791f107a-6aec-4695-a8d2-83f32f5a804a/prambanan-heritage.webp",
+    "original_source": "https://www.pexels.com/photo/the-prambanan-temples-in-indonesia-6488342/",
+    "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free website and commercial use; no endorsement implied; separate property rights not verified",
+    "source_record": "Charl Durand \u2014 The Prambanan Temples in Indonesia. Temple identity and ancient history: https://whc.unesco.org/en/list/642/. Replaces the rejected Raffles Place scene; photograph remains unlabelled."
   }
 ]
