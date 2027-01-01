@@ -318,8 +318,8 @@
     "pointer": "src/assets/chinese-stone-inscription.webp.asset.json",
     "current_url": "/__l5e/assets-v1/b3a9fe5b-5fb4-45ad-87af-520efcd79000/chinese-stone-inscription.webp",
     "original_source": "https://commons.wikimedia.org/wiki/File:Ancient_Chinese_Writing_on_Stone_with_Small_Characters.jpg",
-    "licence": "CC0 1.0 Universal Public Domain Dedication — https://creativecommons.org/publicdomain/zero/1.0/ — free commercial use and modification without permission. File-page licence and Flickr review verified; separate property rights not independently verified.",
-    "source_record": "Gary Todd — Ancient Chinese Writing on Stone with Small Characters, Chinese Writing Museum, Anyang, 13 December 2011. Real 5184×3456 photograph cropped to engraved stone, resized to 2400×1920 quality-93 WebP and colour-treated. Replaces the rocket after Speed of judgment, your moat. No museum affiliation or endorsement implied."
+    "licence": "CC0 1.0 Universal Public Domain Dedication \u2014 https://creativecommons.org/publicdomain/zero/1.0/ \u2014 free commercial use and modification without permission. File-page licence and Flickr review verified; separate property rights not independently verified.",
+    "source_record": "Gary Todd \u2014 Ancient Chinese Writing on Stone with Small Characters, Chinese Writing Museum, Anyang, 13 December 2011. Real 5184\u00d73456 photograph cropped to engraved stone, resized to 2400\u00d71920 quality-93 WebP and colour-treated. Replaces the rocket after Speed of judgment, your moat. No museum affiliation or endorsement implied."
   },
   {
     "pointer": "src/assets/longevity-tai-chi.webp.asset.json",
@@ -349,250 +349,273 @@
     "licence": "CC BY 3.0 \u2014 https://creativecommons.org/licenses/by/3.0/ \u2014 commercial reuse and modification permitted with attribution; credited in footer.",
     "source_record": "Theerawat Sangprakarn \u2014 Real photograph resized and encoded as quality-92 WebP. Unlabelled shared-interest imagery, not actual Lexhy members, events or medical advice."
   },
-{
-  "pointer": "src/assets/tea-ceremony-pots.webp.asset.json",
-  "current_url": "/__l5e/assets-v1/e1d634f3-ef27-4cca-9813-183e7a6b02bf/tea-ceremony-pots.webp",
-  "original_source": "https://www.pexels.com/photo/traditional-chinese-tea-ceremony-setup-37411382/",
-  "licence": "Pexels License — free website and commercial use; retain restrictions and check separate rights",
-  "source_record": "Li Chunyu | Traditional Chinese Tea Ceremony Setup | https://www.pexels.com/photo/traditional-chinese-tea-ceremony-setup-37411382/ | https://www.pexels.com/license/"
-},
-{
-  "pointer": "src/assets/singapore-grand-prix.webp.asset.json",
-  "current_url": "/__l5e/assets-v1/47299e13-bd7d-44bb-a7b1-c52e7841f8ea/singapore-grand-prix.webp",
-  "original_source": "https://www.pexels.com/photo/formula-1-race-car-on-singapore-track-41005154/",
-  "licence": "Pexels License — https://www.pexels.com/license/ — free commercial website use and modification; no endorsement implied. Separate event, trademark and property rights not independently verified.",
-  "source_record": "Max Zhang | Real photograph of Singapore Grand Prix, resized and WebP encoded. Unlabelled shared-interest imagery; no Formula 1, team or sponsor affiliation and no event-access entitlement."
-},
-{
-  "pointer": "src/assets/australian-open.webp.asset.json",
-  "current_url": "/__l5e/assets-v1/ed88ce55-f0bd-4f7c-9e5f-0f823ef7bf99/australian-open.webp",
-  "original_source": "https://commons.wikimedia.org/wiki/File:Rod_Laver_Arena_Melbourne_Park_Australian_Open_2023_quarter_final.jpg",
-  "licence": "CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/ — commercial reuse with attribution and share-alike. Adapted photograph released under CC BY-SA 4.0.",
-  "source_record": "Gracchus250 | Australian Open 2023 quarter-final at Rod Laver Arena, Melbourne | Resized, WebP encoded and colour-treated. Footer attribution. No tournament affiliation, player endorsement or event-access entitlement. Separate event/property/trademark rights not independently verified."
-},
-{
-  "pointer": "src/assets/data-centre.webp.asset.json",
-  "current_url": "/__l5e/assets-v1/2138a2e7-f5e4-413a-a856-1004eb75b3dc/data-centre.webp",
-  "original_source": "https://www.pexels.com/photo/data-center-server-racks-with-active-equipment-37730212/",
-  "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification; no endorsement implied. Separate property and trademark rights not independently verified.",
-  "source_record": "panumas nikhomkhai | Real industry photograph, resized and WebP encoded; shared colour treatment. Illustrative only, no project access or partnership implied."
-},
-{
-  "pointer": "src/assets/solar-energy.webp.asset.json",
-  "current_url": "/__l5e/assets-v1/4beea00c-7065-467c-a33c-c24e86c280d1/solar-energy.webp",
-  "original_source": "https://www.pexels.com/photo/aerial-view-of-a-solar-farm-16659262/",
-  "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification; no endorsement implied. Separate property and trademark rights not independently verified.",
-  "source_record": "Anonim Zero | Real industry photograph, resized and WebP encoded; shared colour treatment. Illustrative only, no project access or partnership implied."
-},
-{
-  "pointer": "src/assets/hospitality.webp.asset.json",
-  "current_url": "/__l5e/assets-v1/afa29503-a8f8-4b46-8f3f-d76b1005080f/hospitality.webp",
-  "original_source": "https://www.pexels.com/photo/modern-architectural-design-of-tokyo-hotel-lobby-29870239/",
-  "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification; no endorsement implied. Separate property and trademark rights not independently verified.",
-  "source_record": "Szymon Shields | Real industry photograph, resized and WebP encoded; shared colour treatment. Illustrative only, no project access or partnership implied."
-},
-{
-  "pointer": "src/assets/port-infrastructure.webp.asset.json",
-  "current_url": "/__l5e/assets-v1/d4a3ee1e-530d-4520-9d58-f6cfd0e0d84b/port-infrastructure.webp",
-  "original_source": "https://www.pexels.com/photo/vibrant-maritime-scene-in-singapore-s-grand-harbour-37421841/",
-  "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification; no endorsement implied. Separate property and trademark rights not independently verified.",
-  "source_record": "Morten H. Hansen | Real industry photograph, resized and WebP encoded; shared colour treatment. Illustrative only, no project access or partnership implied."
-},
-{
-  "pointer": "src/assets/national-gallery-singapore.webp.asset.json",
-  "current_url": "/__l5e/assets-v1/d3db8e57-b228-4ec7-99e5-b79f9b914bb2/national-gallery-singapore.webp",
-  "original_source": "https://www.pexels.com/photo/national-gallery-singapore-neoclassical-architecture-37730427/",
-  "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification; no endorsement implied. Separate property and trademark rights not independently verified.",
-  "source_record": "Kee Mee | National Gallery Singapore neoclassical architecture | Resized, WebP encoded and shared colour treatment. No gallery affiliation or endorsement implied."
-},
-{
-  "pointer": "src/assets/bali-home-view.webp.asset.json",
-  "current_url": "/__l5e/assets-v1/07765ec9-5feb-4f75-aa60-deb966890a1a/bali-home-view.webp",
-  "original_source": "https://www.pexels.com/photo/luxury-villa-pool-at-sunset-in-bali-indonesia-34790496/",
-  "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification; no endorsement implied. Separate property and trademark rights not independently verified.",
-  "source_record": "kevin yung | Real photograph, resized and WebP encoded with shared colour treatment. No property or gallery partnership, ownership or access implied."
-},
-{
-  "pointer": "src/assets/national-gallery-atrium.webp.asset.json",
-  "current_url": "/__l5e/assets-v1/27bf7c24-0ef7-4d73-853f-727a5eb4e226/national-gallery-atrium.webp",
-  "original_source": "https://www.pexels.com/photo/interior-of-national-gallery-singapore-with-glass-roof-31950344/",
-  "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification; no endorsement implied. Separate property and trademark rights not independently verified.",
-  "source_record": "sephylmism | Real photograph, resized and WebP encoded with shared colour treatment. No property or gallery partnership, ownership or access implied."
-},
-{
-  "pointer": "src/assets/luxury-car.webp.asset.json",
-  "current_url": "/__l5e/assets-v1/5eed2239-a3c7-4338-aaf7-6915acfc8261/luxury-car.webp",
-  "original_source": "https://www.pexels.com/photo/luxury-silver-car-parked-on-urban-street-29813834/",
-  "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification; no endorsement implied. Separate property, artwork and trademark rights not independently verified.",
-  "source_record": "Pham Huynh Tuan Vy | Real photograph, resized and WebP encoded with shared colour treatment. No brand partnership or access entitlement implied."
-},
-{
-  "pointer": "src/assets/vienna-library.webp.asset.json",
-  "current_url": "/__l5e/assets-v1/82d74a58-99ee-4fdc-9837-9d2b667d7331/vienna-library.webp",
-  "original_source": "https://www.pexels.com/photo/grand-interior-of-austrian-national-library-36206985/",
-  "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification; no endorsement implied. Separate property, artwork and trademark rights not independently verified.",
-  "source_record": "Griselda Belba | Real photograph, resized and WebP encoded with shared colour treatment. No brand partnership or access entitlement implied."
-},
-{
-  "pointer": "src/assets/hangzhou-library.webp.asset.json",
-  "current_url": "/__l5e/assets-v1/0d3e6546-8fda-406c-9202-0bd9fb49ac3d/hangzhou-library.webp",
-  "original_source": "https://www.pexels.com/photo/cozy-library-corner-with-circular-window-in-hangzhou-36931918/",
-  "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification; no endorsement implied. Separate property, artwork and trademark rights not independently verified.",
-  "source_record": "Bruna Santos | Real photograph, resized and WebP encoded with shared colour treatment. No brand partnership or access entitlement implied."
-}
-,
-{
-  "pointer": "src/assets/medical-cold-chain.webp.asset.json",
-  "original_source": "https://commons.wikimedia.org/wiki/File:Vaccine_storage_(2021).jpg",
-  "licence": "Public domain — U.S. Navy work, verified through Wikimedia Commons image metadata; attribution not required. No government, personnel or manufacturer endorsement implied.",
-  "source_record": "U.S. Navy photograph by Mass Communication Specialist 3rd Class Trey Fowler | Healthcare worker unloading vaccines into a medical freezer at U.S. Naval Hospital Naples. Resized and WebP encoded; shared colour treatment. Illustrative industry imagery, not a Lexhy service or facility."
-},
+  {
+    "pointer": "src/assets/tea-ceremony-pots.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/e1d634f3-ef27-4cca-9813-183e7a6b02bf/tea-ceremony-pots.webp",
+    "original_source": "https://www.pexels.com/photo/traditional-chinese-tea-ceremony-setup-37411382/",
+    "licence": "Pexels License \u2014 free website and commercial use; retain restrictions and check separate rights",
+    "source_record": "Li Chunyu | Traditional Chinese Tea Ceremony Setup | https://www.pexels.com/photo/traditional-chinese-tea-ceremony-setup-37411382/ | https://www.pexels.com/license/"
+  },
+  {
+    "pointer": "src/assets/singapore-grand-prix.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/47299e13-bd7d-44bb-a7b1-c52e7841f8ea/singapore-grand-prix.webp",
+    "original_source": "https://www.pexels.com/photo/formula-1-race-car-on-singapore-track-41005154/",
+    "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification; no endorsement implied. Separate event, trademark and property rights not independently verified.",
+    "source_record": "Max Zhang | Real photograph of Singapore Grand Prix, resized and WebP encoded. Unlabelled shared-interest imagery; no Formula 1, team or sponsor affiliation and no event-access entitlement."
+  },
+  {
+    "pointer": "src/assets/australian-open.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/ed88ce55-f0bd-4f7c-9e5f-0f823ef7bf99/australian-open.webp",
+    "original_source": "https://commons.wikimedia.org/wiki/File:Rod_Laver_Arena_Melbourne_Park_Australian_Open_2023_quarter_final.jpg",
+    "licence": "CC BY-SA 4.0 \u2014 https://creativecommons.org/licenses/by-sa/4.0/ \u2014 commercial reuse with attribution and share-alike. Adapted photograph released under CC BY-SA 4.0.",
+    "source_record": "Gracchus250 | Australian Open 2023 quarter-final at Rod Laver Arena, Melbourne | Resized, WebP encoded and colour-treated. Footer attribution. No tournament affiliation, player endorsement or event-access entitlement. Separate event/property/trademark rights not independently verified."
+  },
+  {
+    "pointer": "src/assets/data-centre.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/2138a2e7-f5e4-413a-a856-1004eb75b3dc/data-centre.webp",
+    "original_source": "https://www.pexels.com/photo/data-center-server-racks-with-active-equipment-37730212/",
+    "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification; no endorsement implied. Separate property and trademark rights not independently verified.",
+    "source_record": "panumas nikhomkhai | Real industry photograph, resized and WebP encoded; shared colour treatment. Illustrative only, no project access or partnership implied."
+  },
+  {
+    "pointer": "src/assets/solar-energy.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/4beea00c-7065-467c-a33c-c24e86c280d1/solar-energy.webp",
+    "original_source": "https://www.pexels.com/photo/aerial-view-of-a-solar-farm-16659262/",
+    "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification; no endorsement implied. Separate property and trademark rights not independently verified.",
+    "source_record": "Anonim Zero | Real industry photograph, resized and WebP encoded; shared colour treatment. Illustrative only, no project access or partnership implied."
+  },
+  {
+    "pointer": "src/assets/hospitality.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/afa29503-a8f8-4b46-8f3f-d76b1005080f/hospitality.webp",
+    "original_source": "https://www.pexels.com/photo/modern-architectural-design-of-tokyo-hotel-lobby-29870239/",
+    "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification; no endorsement implied. Separate property and trademark rights not independently verified.",
+    "source_record": "Szymon Shields | Real industry photograph, resized and WebP encoded; shared colour treatment. Illustrative only, no project access or partnership implied."
+  },
+  {
+    "pointer": "src/assets/port-infrastructure.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/d4a3ee1e-530d-4520-9d58-f6cfd0e0d84b/port-infrastructure.webp",
+    "original_source": "https://www.pexels.com/photo/vibrant-maritime-scene-in-singapore-s-grand-harbour-37421841/",
+    "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification; no endorsement implied. Separate property and trademark rights not independently verified.",
+    "source_record": "Morten H. Hansen | Real industry photograph, resized and WebP encoded; shared colour treatment. Illustrative only, no project access or partnership implied."
+  },
+  {
+    "pointer": "src/assets/national-gallery-singapore.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/d3db8e57-b228-4ec7-99e5-b79f9b914bb2/national-gallery-singapore.webp",
+    "original_source": "https://www.pexels.com/photo/national-gallery-singapore-neoclassical-architecture-37730427/",
+    "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification; no endorsement implied. Separate property and trademark rights not independently verified.",
+    "source_record": "Kee Mee | National Gallery Singapore neoclassical architecture | Resized, WebP encoded and shared colour treatment. No gallery affiliation or endorsement implied."
+  },
+  {
+    "pointer": "src/assets/bali-home-view.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/07765ec9-5feb-4f75-aa60-deb966890a1a/bali-home-view.webp",
+    "original_source": "https://www.pexels.com/photo/luxury-villa-pool-at-sunset-in-bali-indonesia-34790496/",
+    "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification; no endorsement implied. Separate property and trademark rights not independently verified.",
+    "source_record": "kevin yung | Real photograph, resized and WebP encoded with shared colour treatment. No property or gallery partnership, ownership or access implied."
+  },
+  {
+    "pointer": "src/assets/national-gallery-atrium.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/27bf7c24-0ef7-4d73-853f-727a5eb4e226/national-gallery-atrium.webp",
+    "original_source": "https://www.pexels.com/photo/interior-of-national-gallery-singapore-with-glass-roof-31950344/",
+    "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification; no endorsement implied. Separate property and trademark rights not independently verified.",
+    "source_record": "sephylmism | Real photograph, resized and WebP encoded with shared colour treatment. No property or gallery partnership, ownership or access implied."
+  },
+  {
+    "pointer": "src/assets/luxury-car.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/5eed2239-a3c7-4338-aaf7-6915acfc8261/luxury-car.webp",
+    "original_source": "https://www.pexels.com/photo/luxury-silver-car-parked-on-urban-street-29813834/",
+    "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification; no endorsement implied. Separate property, artwork and trademark rights not independently verified.",
+    "source_record": "Pham Huynh Tuan Vy | Real photograph, resized and WebP encoded with shared colour treatment. No brand partnership or access entitlement implied."
+  },
+  {
+    "pointer": "src/assets/vienna-library.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/82d74a58-99ee-4fdc-9837-9d2b667d7331/vienna-library.webp",
+    "original_source": "https://www.pexels.com/photo/grand-interior-of-austrian-national-library-36206985/",
+    "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification; no endorsement implied. Separate property, artwork and trademark rights not independently verified.",
+    "source_record": "Griselda Belba | Real photograph, resized and WebP encoded with shared colour treatment. No brand partnership or access entitlement implied."
+  },
+  {
+    "pointer": "src/assets/hangzhou-library.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/0d3e6546-8fda-406c-9202-0bd9fb49ac3d/hangzhou-library.webp",
+    "original_source": "https://www.pexels.com/photo/cozy-library-corner-with-circular-window-in-hangzhou-36931918/",
+    "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification; no endorsement implied. Separate property, artwork and trademark rights not independently verified.",
+    "source_record": "Bruna Santos | Real photograph, resized and WebP encoded with shared colour treatment. No brand partnership or access entitlement implied."
+  },
+  {
+    "pointer": "src/assets/medical-cold-chain.webp.asset.json",
+    "original_source": "https://commons.wikimedia.org/wiki/File:Vaccine_storage_(2021).jpg",
+    "licence": "Public domain \u2014 U.S. Navy work, verified through Wikimedia Commons image metadata; attribution not required. No government, personnel or manufacturer endorsement implied.",
+    "source_record": "U.S. Navy photograph by Mass Communication Specialist 3rd Class Trey Fowler | Healthcare worker unloading vaccines into a medical freezer at U.S. Naval Hospital Naples. Resized and WebP encoded; shared colour treatment. Illustrative industry imagery, not a Lexhy service or facility."
+  },
   {
     "pointer": "src/assets/tianjin-library.webp.asset.json",
     "current_url": "/__l5e/assets-v1/adfe70a7-f1e7-4a29-9fbc-b4b93b1ba299/tianjin-library.webp",
     "original_source": "https://www.pexels.com/photo/futuristic-library-architecture-with-curved-shelves-39613289/",
-    "licence": "Pexels License — https://www.pexels.com/license/ — free commercial website use and modification; no endorsement or library access implied. Separate property and trademark rights not independently verified.",
+    "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification; no endorsement or library access implied. Separate property and trademark rights not independently verified.",
     "photographer": "mingche lee"
   },
   {
     "pointer": "src/assets/seoul-library.webp.asset.json",
     "current_url": "/__l5e/assets-v1/d0991b2f-b8d3-432c-9a97-f9865626ff7f/seoul-library.webp",
     "original_source": "https://www.pexels.com/photo/starfield-library-in-seoul-19223746/",
-    "licence": "Pexels License — https://www.pexels.com/license/ — free commercial website use and modification; no endorsement or library access implied. Separate property and trademark rights not independently verified.",
+    "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification; no endorsement or library access implied. Separate property and trademark rights not independently verified.",
     "photographer": "Ben Cheung"
   },
   {
     "pointer": "src/assets/north-indian-sharing.webp.asset.json",
     "current_url": "/__l5e/assets-v1/c3d45b52-1624-4ae6-99af-406669522b30/north-indian-sharing.webp",
     "original_source": "https://www.pexels.com/photo/traditional-indian-thali-with-dal-and-naan-33430559/",
-    "licence": "Pexels License — https://www.pexels.com/license/ — free royalty-free commercial website use and modification; no restaurant affiliation or dining entitlement implied.",
+    "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free royalty-free commercial website use and modification; no restaurant affiliation or dining entitlement implied.",
     "photographer": "Anil Sharma",
     "note": "Illustrative North Indian sharing spread, not an advertised set meal for two."
   },
-{
-  "pointer": "src/assets/notebook-detail.webp.asset.json",
-  "current_url": "/__l5e/assets-v1/b816f976-feb0-4bbd-bb5d-792ea45d98bf/notebook-detail.webp",
-  "original_source": "https://www.pexels.com/photo/fountain-pen-on-top-of-open-notebook-273015/",
-  "photographer": "Pixabay",
-  "licence": "Pexels License — https://www.pexels.com/license/ — free commercial website use and modification.",
-  "screening": "Source page and Pexels commercial-use licence checked 1 January 2027. Downloaded photograph visually inspected: no identifiable people, visible logos, named venue, event or artwork. Object/nature detail used illustratively, without endorsement. Not a blanket legal-clearance guarantee.",
-  "adaptation": "Cropped to 900 × 1200, WebP compressed and shared warm muted colour treatment applied."
-},
-{
-  "pointer": "src/assets/solar-panel-detail.webp.asset.json",
-  "current_url": "/__l5e/assets-v1/aa007af8-c5ca-44b5-b80a-e9d8f59f3342/solar-panel-detail.webp",
-  "original_source": "https://www.pexels.com/photo/close-up-of-solar-panels-18523430/",
-  "photographer": "Budget Bizar",
-  "licence": "Pexels License — https://www.pexels.com/license/ — free commercial website use and modification.",
-  "screening": "Source page and Pexels commercial-use licence checked 1 January 2027. Downloaded photograph visually inspected: no identifiable people, visible logos, named venue, event or artwork. Object/nature detail used illustratively, without endorsement. Not a blanket legal-clearance guarantee.",
-  "adaptation": "Cropped to 900 × 1200, WebP compressed and shared warm muted colour treatment applied."
-},
-{
-  "pointer": "src/assets/travel-above-clouds.webp.asset.json",
-  "current_url": "/__l5e/assets-v1/4f9cdc08-9cdc-45eb-a310-e82b367b74be/travel-above-clouds.webp",
-  "original_source": "https://www.pexels.com/photo/view-of-an-airplane-wing-12536160/",
-  "photographer": "Francesco Ungaro",
-  "licence": "Pexels License — https://www.pexels.com/license/ — free commercial website use and modification.",
-  "screening": "Source page and Pexels commercial-use licence checked 1 January 2027. Downloaded photograph visually inspected: no identifiable people, visible logos, named venue, event or artwork. Object/nature detail used illustratively, without endorsement. Not a blanket legal-clearance guarantee.",
-  "adaptation": "Cropped to 900 × 1200, WebP compressed and shared warm muted colour treatment applied."
-},
-{
-  "pointer": "src/assets/golf-ball-detail.webp.asset.json",
-  "current_url": "/__l5e/assets-v1/b7300005-3b26-4e93-8968-d03dfeaeb5fe/golf-ball-detail.webp",
-  "original_source": "https://www.pexels.com/photo/close-up-photo-of-golf-ball-5487300/",
-  "photographer": "Jurie Maree",
-  "licence": "Pexels License — https://www.pexels.com/license/ — free commercial website use and modification.",
-  "screening": "Source page and Pexels commercial-use licence checked 1 January 2027. Downloaded photograph visually inspected: no identifiable people, visible logos, named venue, event or artwork. Object/nature detail used illustratively, without endorsement. Not a blanket legal-clearance guarantee.",
-  "adaptation": "Cropped to 900 × 1200, WebP compressed and shared warm muted colour treatment applied."
-},
-{
-  "pointer": "src/assets/bonsai-curation.webp.asset.json",
-  "current_url": "/__l5e/assets-v1/dbf41a59-c84a-44cf-a106-932ed56498dd/bonsai-curation.webp",
-  "original_source": "https://www.pexels.com/photo/bonsai-tree-in-pot-16365467/",
-  "photographer": "Nguyen Huy",
-  "licence": "Pexels License — free commercial website use; retain restrictions",
-  "licence_url": "https://www.pexels.com/license/",
-  "rights_review": "Source page and Pexels commercial-use guidance checked 2027-01-01. Enlarged photograph and final crop screened: no identifiable people, visible trademarks, event branding or prominent artwork. Generic object details or natural coastline; illustrative use only, no endorsement or access claims. Not blanket legal clearance.",
-  "adaptations": "Cropped to 900 × 1200, compressed as WebP; shared natural-colour site treatment."
-},
-{
-  "pointer": "src/assets/mechanical-precision.webp.asset.json",
-  "current_url": "/__l5e/assets-v1/c5a8a57a-c103-4e12-9f59-299868a826a9/mechanical-precision.webp",
-  "original_source": "https://www.pexels.com/photo/close-up-of-intricate-metal-gears-and-cogs-28390683/",
-  "photographer": "Олександр К",
-  "licence": "Pexels License — free commercial website use; retain restrictions",
-  "licence_url": "https://www.pexels.com/license/",
-  "rights_review": "Source page and Pexels commercial-use guidance checked 2027-01-01. Enlarged photograph and final crop screened: no identifiable people, visible trademarks, event branding or prominent artwork. Generic object details or natural coastline; illustrative use only, no endorsement or access claims. Not blanket legal clearance.",
-  "adaptations": "Cropped to 900 × 1200, compressed as WebP; shared natural-colour site treatment."
-},
-{
-  "pointer": "src/assets/tennis-court-detail.webp.asset.json",
-  "current_url": "/__l5e/assets-v1/7921f5da-a856-4a20-87bf-5d7306cd7624/tennis-court-detail.webp",
-  "original_source": "https://www.pexels.com/photo/tennis-ball-on-court-11929057/",
-  "photographer": "Olga Kobylko",
-  "licence": "Pexels License — free commercial website use; retain restrictions",
-  "licence_url": "https://www.pexels.com/license/",
-  "rights_review": "Source page and Pexels commercial-use guidance checked 2027-01-01. Enlarged photograph and final crop screened: no identifiable people, visible trademarks, event branding or prominent artwork. Generic object details or natural coastline; illustrative use only, no endorsement or access claims. Not blanket legal clearance.",
-  "adaptations": "Cropped to 900 × 1200, compressed as WebP; shared natural-colour site treatment."
-},
-{
-  "pointer": "src/assets/northland-coast.webp.asset.json",
-  "current_url": "/__l5e/assets-v1/c2cfc3d0-891f-45ec-9224-49660ca51762/northland-coast.webp",
-  "original_source": "https://www.pexels.com/photo/aerial-view-of-langs-beach-new-zealand-shoreline-32947334/",
-  "photographer": "Ollie Craig",
-  "licence": "Pexels License — free commercial website use; retain restrictions",
-  "licence_url": "https://www.pexels.com/license/",
-  "rights_review": "Source page and Pexels commercial-use guidance checked 2027-01-01. Enlarged photograph and final crop screened: no identifiable people, visible trademarks, event branding or prominent artwork. Generic object details or natural coastline; illustrative use only, no endorsement or access claims. Not blanket legal clearance.",
-  "adaptations": "Cropped to 900 × 1200, compressed as WebP; shared natural-colour site treatment."
-},
-{
-  "pointer": "src/assets/drafting-precision.webp.asset.json",
-  "current_url": "/__l5e/assets-v1/bf836fe1-828f-4512-b7c3-6f218822a387/drafting-precision.webp",
-  "original_source": "https://www.pexels.com/photo/a-graph-paper-beside-a-ruler-and-compass-5412196/",
-  "photographer": "kaboompics",
-  "licence": "Pexels License — free commercial website use; retain restrictions",
-  "licence_url": "https://www.pexels.com/license/",
-  "rights_review": "Source and licence checked 2027-01-01. Enlarged final crop inspected: no identifiable people, visible trademarks, event branding or prominent artwork. Generic objects or natural scenery used illustratively, without endorsement or access claims. Not blanket legal clearance.",
-  "adaptations": "Cropped to 900 × 1200 and compressed as WebP; shared natural-colour treatment."
-},
-{
-  "pointer": "src/assets/wind-energy-detail.webp.asset.json",
-  "current_url": "/__l5e/assets-v1/c708b824-c6ae-479e-9f39-0143a337aa7b/wind-energy-detail.webp",
-  "original_source": "https://www.pexels.com/photo/aerial-view-of-wind-turbines-16312100/",
-  "photographer": "Radoslaw Sikorski",
-  "licence": "Pexels License — free commercial website use; retain restrictions",
-  "licence_url": "https://www.pexels.com/license/",
-  "rights_review": "Source and licence checked 2027-01-01. Enlarged final crop inspected: no identifiable people, visible trademarks, event branding or prominent artwork. Generic objects or natural scenery used illustratively, without endorsement or access claims. Not blanket legal clearance.",
-  "adaptations": "Cropped to 900 × 1200 and compressed as WebP; shared natural-colour treatment."
-},
-{
-  "pointer": "src/assets/australian-shoreline.webp.asset.json",
-  "current_url": "/__l5e/assets-v1/53d5003d-222c-4cc5-95b7-2ee396bf3da4/australian-shoreline.webp",
-  "original_source": "https://www.pexels.com/photo/an-aerial-shot-of-a-beautiful-shore-10916345/",
-  "photographer": "Danilo Riba",
-  "licence": "Pexels License — free commercial website use; retain restrictions",
-  "licence_url": "https://www.pexels.com/license/",
-  "rights_review": "Source and licence checked 2027-01-01. Enlarged final crop inspected: no identifiable people, visible trademarks, event branding or prominent artwork. Generic objects or natural scenery used illustratively, without endorsement or access claims. Not blanket legal clearance.",
-  "adaptations": "Cropped to 900 × 1200 and compressed as WebP; shared natural-colour treatment."
-},
-{
-  "pointer": "src/assets/private-jet-cabin.webp.asset.json",
-  "current_url": "/__l5e/assets-v1/9645b51b-e532-4480-ae4d-cb64263a76d7/private-jet-cabin.webp",
-  "original_source": "https://www.pexels.com/photo/luxurious-furniture-in-private-jet-14914173/",
-  "photographer": "Katie Cerami",
-  "licence": "Pexels License \u2014 free commercial website use and modification; retain restrictions",
-  "licence_url": "https://www.pexels.com/license/",
-  "rights_review": "Source and Pexels licence checked 2027-01-01. Enlarged photograph and crop screened: no identifiable people, visible trademarks, aircraft/vessel name, event branding or prominent artwork. Unbranded furnishing detail used illustratively, without ownership, access, partnership or endorsement claims. No independent property release supplied; not blanket legal clearance.",
-  "adaptations": "Cropped to 900 \u00d7 1200, compressed as WebP; shared natural-colour grade."
-},
-{
-  "pointer": "src/assets/whitsunday-yacht-deck.webp.asset.json",
-  "current_url": "/__l5e/assets-v1/779b9488-d02b-489c-93c1-8977110531f1/whitsunday-yacht-deck.webp",
-  "original_source": "https://www.pexels.com/photo/luxurious-yacht-deck-overlooking-whitsunday-waters-40548274/",
-  "photographer": "Kate Branch",
-  "licence": "Pexels License \u2014 free commercial website use and modification; retain restrictions",
-  "licence_url": "https://www.pexels.com/license/",
-  "rights_review": "Source and Pexels licence checked 2027-01-01. Enlarged photograph and crop screened: no identifiable people, visible trademarks, aircraft/vessel name, event branding or prominent artwork. Unbranded furnishing detail used illustratively, without ownership, access, partnership or endorsement claims. No independent property release supplied; not blanket legal clearance.",
-  "adaptations": "Cropped to 900 \u00d7 1200, compressed as WebP; shared natural-colour grade."
-}
+  {
+    "pointer": "src/assets/notebook-detail.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/b816f976-feb0-4bbd-bb5d-792ea45d98bf/notebook-detail.webp",
+    "original_source": "https://www.pexels.com/photo/fountain-pen-on-top-of-open-notebook-273015/",
+    "photographer": "Pixabay",
+    "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification.",
+    "screening": "Source page and Pexels commercial-use licence checked 1 January 2027. Downloaded photograph visually inspected: no identifiable people, visible logos, named venue, event or artwork. Object/nature detail used illustratively, without endorsement. Not a blanket legal-clearance guarantee.",
+    "adaptation": "Cropped to 900 \u00d7 1200, WebP compressed and shared warm muted colour treatment applied."
+  },
+  {
+    "pointer": "src/assets/solar-panel-detail.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/aa007af8-c5ca-44b5-b80a-e9d8f59f3342/solar-panel-detail.webp",
+    "original_source": "https://www.pexels.com/photo/close-up-of-solar-panels-18523430/",
+    "photographer": "Budget Bizar",
+    "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification.",
+    "screening": "Source page and Pexels commercial-use licence checked 1 January 2027. Downloaded photograph visually inspected: no identifiable people, visible logos, named venue, event or artwork. Object/nature detail used illustratively, without endorsement. Not a blanket legal-clearance guarantee.",
+    "adaptation": "Cropped to 900 \u00d7 1200, WebP compressed and shared warm muted colour treatment applied."
+  },
+  {
+    "pointer": "src/assets/travel-above-clouds.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/4f9cdc08-9cdc-45eb-a310-e82b367b74be/travel-above-clouds.webp",
+    "original_source": "https://www.pexels.com/photo/view-of-an-airplane-wing-12536160/",
+    "photographer": "Francesco Ungaro",
+    "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification.",
+    "screening": "Source page and Pexels commercial-use licence checked 1 January 2027. Downloaded photograph visually inspected: no identifiable people, visible logos, named venue, event or artwork. Object/nature detail used illustratively, without endorsement. Not a blanket legal-clearance guarantee.",
+    "adaptation": "Cropped to 900 \u00d7 1200, WebP compressed and shared warm muted colour treatment applied."
+  },
+  {
+    "pointer": "src/assets/golf-ball-detail.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/b7300005-3b26-4e93-8968-d03dfeaeb5fe/golf-ball-detail.webp",
+    "original_source": "https://www.pexels.com/photo/close-up-photo-of-golf-ball-5487300/",
+    "photographer": "Jurie Maree",
+    "licence": "Pexels License \u2014 https://www.pexels.com/license/ \u2014 free commercial website use and modification.",
+    "screening": "Source page and Pexels commercial-use licence checked 1 January 2027. Downloaded photograph visually inspected: no identifiable people, visible logos, named venue, event or artwork. Object/nature detail used illustratively, without endorsement. Not a blanket legal-clearance guarantee.",
+    "adaptation": "Cropped to 900 \u00d7 1200, WebP compressed and shared warm muted colour treatment applied."
+  },
+  {
+    "pointer": "src/assets/bonsai-curation.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/dbf41a59-c84a-44cf-a106-932ed56498dd/bonsai-curation.webp",
+    "original_source": "https://www.pexels.com/photo/bonsai-tree-in-pot-16365467/",
+    "photographer": "Nguyen Huy",
+    "licence": "Pexels License \u2014 free commercial website use; retain restrictions",
+    "licence_url": "https://www.pexels.com/license/",
+    "rights_review": "Source page and Pexels commercial-use guidance checked 2027-01-01. Enlarged photograph and final crop screened: no identifiable people, visible trademarks, event branding or prominent artwork. Generic object details or natural coastline; illustrative use only, no endorsement or access claims. Not blanket legal clearance.",
+    "adaptations": "Cropped to 900 \u00d7 1200, compressed as WebP; shared natural-colour site treatment."
+  },
+  {
+    "pointer": "src/assets/mechanical-precision.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/c5a8a57a-c103-4e12-9f59-299868a826a9/mechanical-precision.webp",
+    "original_source": "https://www.pexels.com/photo/close-up-of-intricate-metal-gears-and-cogs-28390683/",
+    "photographer": "\u041e\u043b\u0435\u043a\u0441\u0430\u043d\u0434\u0440 \u041a",
+    "licence": "Pexels License \u2014 free commercial website use; retain restrictions",
+    "licence_url": "https://www.pexels.com/license/",
+    "rights_review": "Source page and Pexels commercial-use guidance checked 2027-01-01. Enlarged photograph and final crop screened: no identifiable people, visible trademarks, event branding or prominent artwork. Generic object details or natural coastline; illustrative use only, no endorsement or access claims. Not blanket legal clearance.",
+    "adaptations": "Cropped to 900 \u00d7 1200, compressed as WebP; shared natural-colour site treatment."
+  },
+  {
+    "pointer": "src/assets/tennis-court-detail.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/7921f5da-a856-4a20-87bf-5d7306cd7624/tennis-court-detail.webp",
+    "original_source": "https://www.pexels.com/photo/tennis-ball-on-court-11929057/",
+    "photographer": "Olga Kobylko",
+    "licence": "Pexels License \u2014 free commercial website use; retain restrictions",
+    "licence_url": "https://www.pexels.com/license/",
+    "rights_review": "Source page and Pexels commercial-use guidance checked 2027-01-01. Enlarged photograph and final crop screened: no identifiable people, visible trademarks, event branding or prominent artwork. Generic object details or natural coastline; illustrative use only, no endorsement or access claims. Not blanket legal clearance.",
+    "adaptations": "Cropped to 900 \u00d7 1200, compressed as WebP; shared natural-colour site treatment."
+  },
+  {
+    "pointer": "src/assets/northland-coast.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/c2cfc3d0-891f-45ec-9224-49660ca51762/northland-coast.webp",
+    "original_source": "https://www.pexels.com/photo/aerial-view-of-langs-beach-new-zealand-shoreline-32947334/",
+    "photographer": "Ollie Craig",
+    "licence": "Pexels License \u2014 free commercial website use; retain restrictions",
+    "licence_url": "https://www.pexels.com/license/",
+    "rights_review": "Source page and Pexels commercial-use guidance checked 2027-01-01. Enlarged photograph and final crop screened: no identifiable people, visible trademarks, event branding or prominent artwork. Generic object details or natural coastline; illustrative use only, no endorsement or access claims. Not blanket legal clearance.",
+    "adaptations": "Cropped to 900 \u00d7 1200, compressed as WebP; shared natural-colour site treatment."
+  },
+  {
+    "pointer": "src/assets/drafting-precision.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/bf836fe1-828f-4512-b7c3-6f218822a387/drafting-precision.webp",
+    "original_source": "https://www.pexels.com/photo/a-graph-paper-beside-a-ruler-and-compass-5412196/",
+    "photographer": "kaboompics",
+    "licence": "Pexels License \u2014 free commercial website use; retain restrictions",
+    "licence_url": "https://www.pexels.com/license/",
+    "rights_review": "Source and licence checked 2027-01-01. Enlarged final crop inspected: no identifiable people, visible trademarks, event branding or prominent artwork. Generic objects or natural scenery used illustratively, without endorsement or access claims. Not blanket legal clearance.",
+    "adaptations": "Cropped to 900 \u00d7 1200 and compressed as WebP; shared natural-colour treatment."
+  },
+  {
+    "pointer": "src/assets/wind-energy-detail.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/c708b824-c6ae-479e-9f39-0143a337aa7b/wind-energy-detail.webp",
+    "original_source": "https://www.pexels.com/photo/aerial-view-of-wind-turbines-16312100/",
+    "photographer": "Radoslaw Sikorski",
+    "licence": "Pexels License \u2014 free commercial website use; retain restrictions",
+    "licence_url": "https://www.pexels.com/license/",
+    "rights_review": "Source and licence checked 2027-01-01. Enlarged final crop inspected: no identifiable people, visible trademarks, event branding or prominent artwork. Generic objects or natural scenery used illustratively, without endorsement or access claims. Not blanket legal clearance.",
+    "adaptations": "Cropped to 900 \u00d7 1200 and compressed as WebP; shared natural-colour treatment."
+  },
+  {
+    "pointer": "src/assets/australian-shoreline.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/53d5003d-222c-4cc5-95b7-2ee396bf3da4/australian-shoreline.webp",
+    "original_source": "https://www.pexels.com/photo/an-aerial-shot-of-a-beautiful-shore-10916345/",
+    "photographer": "Danilo Riba",
+    "licence": "Pexels License \u2014 free commercial website use; retain restrictions",
+    "licence_url": "https://www.pexels.com/license/",
+    "rights_review": "Source and licence checked 2027-01-01. Enlarged final crop inspected: no identifiable people, visible trademarks, event branding or prominent artwork. Generic objects or natural scenery used illustratively, without endorsement or access claims. Not blanket legal clearance.",
+    "adaptations": "Cropped to 900 \u00d7 1200 and compressed as WebP; shared natural-colour treatment."
+  },
+  {
+    "pointer": "src/assets/private-jet-cabin.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/9645b51b-e532-4480-ae4d-cb64263a76d7/private-jet-cabin.webp",
+    "original_source": "https://www.pexels.com/photo/luxurious-furniture-in-private-jet-14914173/",
+    "photographer": "Katie Cerami",
+    "licence": "Pexels License \u2014 free commercial website use and modification; retain restrictions",
+    "licence_url": "https://www.pexels.com/license/",
+    "rights_review": "Source and Pexels licence checked 2027-01-01. Enlarged photograph and crop screened: no identifiable people, visible trademarks, aircraft/vessel name, event branding or prominent artwork. Unbranded furnishing detail used illustratively, without ownership, access, partnership or endorsement claims. No independent property release supplied; not blanket legal clearance.",
+    "adaptations": "Cropped to 900 \u00d7 1200, compressed as WebP; shared natural-colour grade."
+  },
+  {
+    "pointer": "src/assets/whitsunday-yacht-deck.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/779b9488-d02b-489c-93c1-8977110531f1/whitsunday-yacht-deck.webp",
+    "original_source": "https://www.pexels.com/photo/luxurious-yacht-deck-overlooking-whitsunday-waters-40548274/",
+    "photographer": "Kate Branch",
+    "licence": "Pexels License \u2014 free commercial website use and modification; retain restrictions",
+    "licence_url": "https://www.pexels.com/license/",
+    "rights_review": "Source and Pexels licence checked 2027-01-01. Enlarged photograph and crop screened: no identifiable people, visible trademarks, aircraft/vessel name, event branding or prominent artwork. Unbranded furnishing detail used illustratively, without ownership, access, partnership or endorsement claims. No independent property release supplied; not blanket legal clearance.",
+    "adaptations": "Cropped to 900 \u00d7 1200, compressed as WebP; shared natural-colour grade."
+  },
+  {
+    "pointer": "src/assets/founding-invitation.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/6d85f5a5-f208-4d25-a55f-e33ca91858e3/founding-invitation.webp",
+    "original_source": "https://www.pexels.com/photo/envelope-and-paper-sheet-5706021/",
+    "photographer": "kaboompics",
+    "licence": "Pexels License",
+    "rights_review": "Source and Pexels website/commercial-use licence checked; enlarged image screened for identifiable people, visible brands and protected artwork. Illustrative objects, no endorsement or live feature representation. No independent model/property release supplied; not blanket legal clearance."
+  },
+  {
+    "pointer": "src/assets/nearby-mobile.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/88e9636b-3153-4c5a-ae64-754cfbef0c27/nearby-mobile.webp",
+    "original_source": "https://www.pexels.com/photo/a-black-smartphone-with-blank-screen-on-gray-surface-6373187/",
+    "photographer": "KATRIN BOLOVTSOVA",
+    "licence": "Pexels License",
+    "rights_review": "Source and Pexels website/commercial-use licence checked; enlarged image screened for identifiable people, visible brands and protected artwork. Illustrative objects, no endorsement or live feature representation. No independent model/property release supplied; not blanket legal clearance."
+  },
+  {
+    "pointer": "src/assets/lawyer-call-audio.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/e72350cc-f87f-4ecf-83dd-ba8c67c51d5e/lawyer-call-audio.webp",
+    "original_source": "https://www.pexels.com/photo/high-quality-black-earphones-on-white-background-29128040/",
+    "photographer": "Swamy K",
+    "licence": "Pexels License",
+    "rights_review": "Source and Pexels website/commercial-use licence checked; enlarged image screened for identifiable people, visible brands and protected artwork. Illustrative objects, no endorsement or live feature representation. No independent model/property release supplied; not blanket legal clearance."
+  }
 ]
