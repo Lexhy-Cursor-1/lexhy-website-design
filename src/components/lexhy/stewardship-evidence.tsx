@@ -23,6 +23,19 @@ export const stewardshipSources = {
   sfoFunds: "https://www.pwc.com/sg/en/tax/assets/bulletin/202609.pdf",
   transparency: "https://www.oecd.org/en/publications/consolidated-text-of-the-common-reporting-standard-2025_055664b1-en.html",
   reportingDates: "https://www.oecd.org/en/about/news/announcements/2024/10/crypto-asset-reporting-framework-and-amended-common-reporting-standard-oecd-releases-it-format-for-transmitting-information-and-issues-interpretative-guidance.html",
+  faraid: "https://www.muis.gov.sg/get-help/islamic-legacy-planning/faraid/",
+  wasiat: "https://www.muis.gov.sg/get-help/islamic-legacy-planning/wasiat/",
+  certificate: "https://syariahcourt.gov.sg/Inheritance/Overview",
+  muslimLaw: "https://sso.agc.gov.sg/Act/AMLA1966?ProvIds=P17-",
+  takharuj: "https://efaraid.mais.gov.my/takharuj/",
+  hibah: "http://muftiwp.gov.my/ms/artikel/irsyad-hukum/umum/6277-irsyad-hukum-siri-ke-903-adakah-hibah-merupakan-helah-untuk-lari-daripada-faraid",
+  indonesiaGift: "https://marinews.mahkamahagung.go.id/artikel/harmonisasi-khi-fikih-dan-yurisprudensi-0rS",
+  wakaf: "https://www.muis.gov.sg/get-help/islamic-legacy-planning/legacy-giving/",
+  brunei: "https://www.judiciary.gov.bn/probate-and-administration/apply-for-grant-of-letter-of-probate/",
+  disputedWill: "https://www.elitigation.sg/gd/s/2004_SGHC_210",
+  familyProvision: "https://sso.agc.gov.sg/Act/IFPA1966",
+  malaysiaEstate: "https://www.malaysia.gov.my/my/categories/kematian-pusaka/pembahagian-harta-pusaka/perkara-penting-sebelum-pembahagian-pusaka-bagi-orang-islam",
+  indonesiaCourt: "https://www.pa-jakartaselatan.go.id/tugas-dan-fungsi",
 };
 
 const evidence = [
@@ -66,6 +79,27 @@ const evidence = [
   { title: "Cross-border transparency", items: [
     { title: "Amended CRS · wider digital-finance coverage", text: "The OECD consolidated standard includes specified e-money products, central bank digital currencies and indirect crypto-asset investments, alongside strengthened due diligence. It is distinct from CARF and does not establish automatic audit exposure for every trust.", url: stewardshipSources.transparency },
     { title: "2027 · expected first amended-CRS and CARF exchanges", text: "The OECD sets expected first exchanges in 2027; domestic implementation and participation vary. The site does not imply that all jurisdictions already apply identical digital-asset reporting rules.", url: stewardshipSources.reportingDates },
+  ] },
+  { title: "Testamentary freedom, Faraid and court roles", items: [
+    { title: "Singapore · family provision outside Muslim estates", text: "The Inheritance (Family Provision) Act empowers courts to order provision from a net estate for qualifying surviving spouses or children. Section 1 excludes deceased Muslims’ estates. This is one reason not to describe common-law testamentary freedom as unrestricted.", url: stewardshipSources.familyProvision },
+    { title: "Freedom to make a will is not unlimited", text: "The brief’s unrestricted 100% comparison is not used. Singapore AMLA sections 111–112 impose Muslim-law restrictions for Muslims domiciled in Singapore. Other succession regimes may also impose family-provision, capacity, formality and conflict-of-laws constraints; a will is not a universal override.", url: stewardshipSources.muslimLaw },
+    { title: "Faraid · heirs and shares, not a universal ratio", text: "MUIS describes Islamic inheritance rules determining heirs and shares. Entitlements depend on the surviving family and applicable rules; the site does not present a single male/female ratio as the complete system or claim that distribution must fragment an enterprise.", url: stewardshipSources.faraid },
+    { title: "Wasiat · up to one-third in Singapore guidance", text: "MUIS describes a Muslim will directing up to one-third to people or organisations other than Faraid beneficiaries. CPF savings are not covered by a wasiat. Do not extrapolate this guidance to all countries or treat consent exceptions as automatic; obtain jurisdiction-specific advice.", url: stewardshipSources.wasiat },
+    { title: "Singapore · certificate and probate are distinct", text: "The Syariah Court certifies heirs and shares on facts supplied; it does not hear evidence or determine factual disputes. Its inheritance certificate may support an application for probate or letters of administration at the Family Justice Courts. It does not itself appoint the estate administrator.", url: stewardshipSources.certificate },
+    { title: "Malaysia · identify the estate and the relevant authority", text: "Malaysia’s government guide recommends identifying assets, debts, matrimonial-property claims, valid wasiat/hibah and eligible heirs. A Syariah Court faraid certificate may be needed; estate value helps determine the competent authority. Not every estate proceeds through the same High Court route.", url: stewardshipSources.malaysiaEstate },
+    { title: "Indonesia · Religious Court jurisdiction", text: "Jakarta Selatan Religious Court’s official statement lists inheritance, wills, gifts and waqf among matters within its jurisdiction between Muslims under Article 49. The site does not claim that heirs can freely choose Islamic, adat or civil law in every case.", url: stewardshipSources.indonesiaCourt },
+    { title: "Brunei · Muslim will verification", text: "Brunei Judiciary’s probate guidance requires Syariah High Court verification first for a Muslim person’s will, followed by the probate application. This illustrates local procedure, not a single civil/Syariah process shared by the whole region.", url: stewardshipSources.brunei },
+  ] },
+  { title: "Lifetime planning and consensual settlements", items: [
+    { title: "Hibah · lawful gift, not an avoidance guarantee", text: "Malaysia’s Federal Territories Mufti describes hibah as a voluntary lifetime transfer, valid subject to its requirements and proper intent. It warns against unfairly denying heirs’ rights. Completion, title, timing and jurisdiction need review; a declaration alone does not prove an asset has left an estate.", url: stewardshipSources.hibah },
+    { title: "Indonesia · do not import another country’s gift rules", text: "A Supreme Court-hosted explanatory article discusses KHI Article 210’s one-third gift limit and Article 211’s treatment of parental gifts to children in inheritance calculations. This is commentary, not a judgment determining a particular gift’s validity; it refutes blanket claims that every lifetime gift avoids inheritance rules.", url: stewardshipSources.indonesiaGift },
+    { title: "Waqf / wakaf · endowment has its own purpose", text: "MUIS describes planned giving to religious institutions and community wakaf through donations, wasiat or nominations. Waqf is not interchangeable with a private family trust, and neither a trust nor endowment guarantees business control or exemption from succession, tax or creditor rules.", url: stewardshipSources.wakaf },
+    { title: "Takharruj / takharuj · consensual reallocation", text: "Selangor’s Islamic Religious Council explains an heir’s voluntary withdrawal from part or all of a share, with or without compensation, subject to agreement of all heirs involved. It is not a founder’s unilateral instruction or permission to disregard an heir’s entitlement.", url: stewardshipSources.takharuj },
+    { title: "Holding companies, trusts and shareholder agreements", text: "Asset mapping precedes structure selection. These are questions for independent advisers about title, voting control, economic rights, enforceability and funding—not a documented successful-transfer case or a way to make heirs’ rights disappear. No Lexhy legal implementation or guaranteed preservation is claimed.", url: stewardshipSources.families },
+  ] },
+  { title: "Disputes and heritage · documented examples", items: [
+    { title: "Mohamed Ismail bin Ibrahim v Mohammad Taha bin Ibrahim · 2004", text: "Singapore High Court [2004] SGHC 210 considers challenged declarations and bequests in a Muslim will, including nuzriah and fatwa-related issues. It demonstrates that drafting and classification can be contested, not that every Muslim estate is paralysed. No estate-loss amount or duration is inferred.", url: stewardshipSources.disputedWill },
+    { title: "Keiunkan · continuity with changed leadership", text: "The documented heritage account describes 52 generations and outside leadership from 2017. It does not verify a particular Shariah structure, uninterrupted family ownership, a smooth financial transfer or measured operational success. This is heritage context, not a Lexhy case study.", url: stewardshipSources.keiunkan },
   ] },
 ];
 
