@@ -449,7 +449,7 @@ svg {
 .workspace-check small { display: block; font-size: 7px; color: var(--muted-foreground); margin-top: 2px; }
 .workspace-box { width: 13px; height: 13px; border: 1px solid var(--border); border-radius: 3px; display: grid; place-items: center; flex-shrink: 0; }
 .workspace-box.is-done { background: var(--primary); color: var(--card); border-color: var(--primary); }
-.network-profile { position: relative; text-align: center; padding: 24px 12px 42px; border: 1px solid var(--border); border-radius: 10px; background: var(--secondary); transform: rotate(5deg) translateX(6px); }
+.network-profile { position: relative; text-align: center; padding: 12px 10px 38px; border: 1px solid var(--border); border-radius: 10px; background: var(--secondary); transform: rotate(5deg) translateX(6px); }
 .network-initials { display: inline-grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; background: var(--primary); color: var(--card); font-size: 20px; font-family: var(--font-serif); }
 .network-profile > strong { display: block; margin-top: 14px; font-size: 17px; color: var(--foreground); }
 .network-profile > p, .network-match > p { font-size: 9px; color: var(--muted-foreground); margin-top: 8px; }
@@ -460,6 +460,23 @@ svg {
 .network-match { text-align: center; padding: 18px 0; }
 .network-match-people { display: flex; justify-content: center; gap: 12px; margin-bottom: 14px; }
 .network-match > strong { display: block; color: var(--foreground); font-size: 19px; margin-top: 18px; }
+.network-details { margin-top: 10px; text-align: left; color: var(--foreground); }
+.network-details p { display: flex; align-items: center; gap: 4px; font-size: 9px; margin: 5px 0; }
+.network-details > strong { display: block; font-size: 9px; margin-top: 7px; }
+.network-details > small { display: block; font-size: 7px; color: var(--muted-foreground); }
+.network-location-map { position: relative; display: grid; place-items: center; height: 80px; margin-top: 8px; border-radius: 5px; background: var(--primary); color: var(--on-green-label); }
+.network-location-map > svg { margin-bottom: 10px; }
+.network-location-map > small { position: absolute; bottom: 5px; font-size: 6px; color: var(--on-green-body); }
+.network-map-person { position: absolute; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--background); color: var(--primary); font-size: 6px; font-weight: 800; }
+.network-map-person:nth-of-type(1) { left: 43%; top: 22%; }
+.network-map-person:nth-of-type(2) { left: 58%; top: 42%; }
+.network-map-person:nth-of-type(3) { left: 35%; top: 53%; }
+.network-profile .network-initials { width: 38px; height: 38px; font-size: 15px; }
+.network-profile > strong { margin-top: 7px; }
+.network-profile .network-interests { margin-top: 8px; }
+.network-match .network-initials { width: 38px; height: 38px; font-size: 15px; }
+.network-match { padding: 8px 0; }
+.network-match > strong { margin-top: 8px; }
 .mock-row {
   display: flex;
   align-items: center;

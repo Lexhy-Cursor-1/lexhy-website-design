@@ -14,6 +14,27 @@ import {
 } from "lucide-react";
 import { LexhyMark } from "./brand";
 
+const exampleInterests = ["Ski", "Golf", "Private markets", "Predictive markets"];
+
+function NetworkProfileDetails() {
+  return (
+    <div className="network-details">
+      <p><MapPin size={11} /> Location · Singapore</p>
+      <p>Education · MBA, Finance</p>
+      <div className="network-location-map" aria-label="Singapore location map concept · sample connections">
+        <Globe2 size={64} strokeWidth={0.8} aria-hidden="true" />
+        <span className="network-map-person">AC</span>
+        <span className="network-map-person">MT</span>
+        <span className="network-map-person">NL</span>
+        <small>Singapore · opt-in visibility</small>
+      </div>
+      <strong>Connected members</strong>
+      <p>Maya Tan · Noah Lee</p>
+      <small>Fictional education, locations and connections.</small>
+    </div>
+  );
+}
+
 export function PhoneMockup({ step = 0, firm = false }: { step?: number; firm?: boolean }) {
   const titles = firm
     ? ["Your invitation", "Your availability", "Call requests", "A considered call"]
@@ -210,12 +231,12 @@ export function PhoneMockup({ step = 0, firm = false }: { step?: number; firm?: 
           </>
         ) : step === 7 ? (
           <>
-            <p className="phone-copy">Discover a meeting of minds.</p>
+            <p className="phone-copy">Discover members by shared interests.</p>
             <div className="network-profile">
               <span className="network-initials">AC</span>
               <strong>Alex Chen</strong>
-              <p>Singapore · Private markets</p>
-              <div className="network-interests"><span>Golf</span><span>Art</span><span>APAC</span></div>
+              <div className="network-interests">{exampleInterests.map(interest => <span key={interest}>{interest}</span>)}</div>
+              <NetworkProfileDetails />
               <span className="network-swipe-stamp">INTERESTED <ArrowRight size={14} /></span>
             </div>
             <div className="network-swipe-direction">Swipe right <ArrowRight size={24} /></div>
@@ -229,7 +250,8 @@ export function PhoneMockup({ step = 0, firm = false }: { step?: number; firm?: 
               <span className="match-label"><Check size={14} /> MUTUAL INTEREST</span>
               <strong>You and Alex matched.</strong>
               <p>A shared interest.<br />A new conversation.</p>
-              <div className="network-interests"><span>Golf</span><span>Private markets</span></div>
+              <div className="network-interests">{exampleInterests.map(interest => <span key={interest}>{interest}</span>)}</div>
+              <NetworkProfileDetails />
             </div>
             <div className="phone-primary">Start a conversation <MessageCircle size={14} /></div>
             <p className="phone-fine">Both members have shown interest.</p>

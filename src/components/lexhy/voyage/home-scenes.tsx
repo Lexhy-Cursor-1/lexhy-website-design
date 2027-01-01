@@ -375,8 +375,8 @@ export const homeScenes: Scene[] = [
   },
   ...photoPassage("curated-circle-experience", ["Yacht deck", "Shared tradition", "Golf", "Tennis"]),
   ...[
-    { label: "Swipe right", title: "A shared interest.", line: "Swipe right to show interest in connecting.", step: 7 },
-    { label: "Mutual match", title: "A meeting of minds.", line: "A mutual match opens the possibility of a conversation.", step: 8 },
+    { label: "Swipe right", title: "A shared interest.", line: "Discover members by interest. Explore location, education and shared connections. Swipe right to show interest.", step: 7 },
+    { label: "Mutual match", title: "A meeting of minds.", line: "Shared interests. Mutual interest. A conversation can begin when both members choose to connect.", step: 8 },
   ].map(({ label, title, line, step }): Scene => ({
     label,
     place: PLACES.away,

@@ -1,5 +1,7 @@
 # Lexhy current work
 
+- [x] Expand interest-based swipe and match illustrations with Ski, Golf, Private markets, Predictive markets, sample location/education, map and connected members; verified phone and desktop.
+
 - [x] Overlay member and independent network-lawyer locations on the same phone map illustration; verified distinct markers, legends, sample-data notices and phone/desktop fit.
 
 - [x] Replace the rejected isolated phone and earphones with a marble-desk mobile and classic green telephone; verified royalty-free sources, matching frames, nearby loading and credits on phone and desktop.
