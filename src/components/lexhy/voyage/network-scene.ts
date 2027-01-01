@@ -132,8 +132,8 @@ export function createNetworkScene(canvas: HTMLCanvasElement): NetworkScene {
     },
     render(pose, time, dragYaw, dragPitch) {
       const portal = pose.assembly === 0 && pose.connections === 0;
-      const progress = portal ? Math.min(1, Math.max(0, (pose.gate - 0.65) / 0.35)) : 0;
-      const zoom = progress * progress * (3 - 2 * progress);
+      const progress = portal ? Math.min(1, Math.max(0, (pose.gate - 0.72) / 0.28)) : 0;
+      const zoom = progress * progress * progress * (progress * (progress * 6 - 15) + 10);
       const cameraZ = 8.5 - zoom * 12;
       camera.position.set(0, pose.camY, cameraZ);
       camera.lookAt(0, -0.15, Math.min(0, cameraZ - 2));

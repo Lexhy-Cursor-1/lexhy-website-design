@@ -30,21 +30,31 @@ export function doorSliceAt(index: number, opening: number): SlicePose {
   };
 }
 
-/** Eight whole L silhouettes unlock into a deep, rotating geometric aperture. */
+/** Four paired L frames release in sequence, then counter-turn into alignment. */
 export function portalSliceAt(index: number, opening: number): SlicePose {
   const t = Math.min(1, Math.max(0, opening));
-  const leaf = doorSliceAt(index, Math.min(1, t / 0.45));
-  const p = Math.min(1, Math.max(0, (t - 0.32) / 0.34));
-  const blend = p * p * (3 - 2 * p);
-  const angle = index * Math.PI / 4 + (t - 0.32) * 0.7;
+  const layer = Math.floor(index / 2);
+  const side = index % 2 === 0 ? -1 : 1;
+  const base = sliceLayout(index, 0);
+  const leaf = doorSliceAt(index, Math.min(1, t / 0.5));
+  const phase = (start: number, end: number) => {
+    const p = Math.min(1, Math.max(0, (t - start) / (end - start)));
+    return p * p * p * (p * (p * 6 - 15) + 10);
+  };
+  const blend = phase(0.22 + layer * 0.035, 0.48 + layer * 0.055);
+  const align = phase(0.48, 0.72);
+  const direction = layer % 2 === 0 ? 1 : -1;
+  const angle = layer * Math.PI / 4 + direction * Math.PI / 8 * (1 - align);
+  const x = base.x + side * 0.65;
+  const y = base.y + side * 0.18;
   const target: SlicePose = {
-    x: Math.cos(angle) * 1.25,
-    y: Math.sin(angle) * 1.25,
-    z: -index * 0.22,
+    x: x * Math.cos(angle) - y * Math.sin(angle),
+    y: x * Math.sin(angle) + y * Math.cos(angle),
+    z: -layer * 0.48 - (index % 2) * 0.05,
     rx: 0,
     ry: 0,
-    rz: angle - Math.PI / 4,
-    scale: 0.85,
+    rz: angle,
+    scale: 1 - layer * 0.035,
   };
   const mix = (a: number, b: number) => a + (b - a) * blend;
   return {

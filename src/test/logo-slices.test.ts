@@ -8,11 +8,23 @@ describe("Lexhy L slice assemblies", () => {
     for (let i = 0; i < SLICE_COUNT; i++) {
       expect(portalSliceAt(i, 0)).toEqual(sliceLayout(i, 0));
       const p = portalSliceAt(i, 1);
-      expect(Math.hypot(p.x, p.y)).toBeCloseTo(1.25);
-      expect(p.scale).toBeCloseTo(0.85);
+      const base = sliceLayout(i, 0);
+      expect(Math.hypot(p.x, p.y)).toBeCloseTo(Math.hypot(Math.abs(base.x) + 0.65, Math.abs(base.y) + 0.18));
+      expect(p.scale).toBeCloseTo(1 - Math.floor(i / 2) * 0.035);
       for (let t = 0; t <= 1; t += 0.01) {
         expect(Object.values(portalSliceAt(i, t)).every(Number.isFinite)).toBe(true);
       }
+    }
+  });
+  it("aligns mirrored L pairs into four precise nested frames before passage", () => {
+    for (let layer = 0; layer < 4; layer++) {
+      const left = portalSliceAt(layer * 2, 0.72);
+      const right = portalSliceAt(layer * 2 + 1, 0.72);
+      expect(left.x).toBeCloseTo(-right.x);
+      expect(left.y).toBeCloseTo(-right.y);
+      expect(left.rz).toBeCloseTo(layer * Math.PI / 4);
+      expect(right.rz).toBeCloseTo(left.rz);
+      expect(left.scale).toBeCloseTo(right.scale);
     }
   });
   it("opens two complete Lexhy door leaves without fragmenting their layers", () => {
