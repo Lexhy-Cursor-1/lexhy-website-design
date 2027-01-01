@@ -137,6 +137,10 @@ export function SiteFooter() {
                 </p>
               </section>
               <section className="member-detail-group">
+                <h3>Construction and manufacturing</h3>
+                <p className="member-detail-note"><a href="https://www.pexels.com/photo/facade-of-unfinished-concrete-building-at-construction-site-7108782/">Construction framework · Mathias Reding</a>; <a href="https://www.pexels.com/photo/machine-producing-metal-parts-in-factory-17937673/">Manufacturing process · Cọ Sơn Thanh Bình</a>, via Pexels under the <a href="https://www.pexels.com/license/">Pexels License</a>, permitting free commercial website use and modification. Cropped and colour-treated. Displayed crops exclude identifiable people and visible brands. Illustrative businesses of interest, not Lexhy operations, holdings, partnerships or investment offers.</p>
+              </section>
+              <section className="member-detail-group">
                 <h3>Travel above the clouds</h3>
                 <p className="member-detail-note"><a href="https://www.pexels.com/photo/view-of-an-airplane-wing-12536160/">Francesco Ungaro via Pexels</a>,{" "}
                   <a href="https://www.pexels.com/license/">Pexels License</a>. Cropped and colour-treated. Illustrative only; no airline affiliation or travel entitlement implied.

@@ -677,5 +677,25 @@
     "licence_url": "https://www.pexels.com/license/",
     "rights_review": "Source and Pexels commercial-use guidance checked 2027-01-01. Displayed crop visually screened: no identifiable faces, visible brands, named venue or finished artwork. Used as illustrative craftsmanship, generational connection and art-making, not named heritage businesses or a documented wealth transfer. No independent releases supplied; not blanket legal clearance. Key exchange and hammer candidates excluded for visible brand names; document exchange excluded for visible device branding.",
     "adaptations": "Cropped to 900 \u00d7 1200 and WebP compressed; shared warm muted natural-colour treatment."
+  },
+  {
+    "pointer": "src/assets/construction-framework.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/332ad054-639e-4514-b582-b46e8c3861c4/construction-framework.webp",
+    "original_source": "https://www.pexels.com/photo/facade-of-unfinished-concrete-building-at-construction-site-7108782/",
+    "photographer": "Mathias Reding",
+    "licence": "Pexels License — free commercial website use and modification; retain restrictions",
+    "licence_url": "https://www.pexels.com/license/",
+    "rights_review": "Source and licence checked 2027-01-01. Final crop visually screened: no identifiable people, visible brands or finished artwork. Construction crop excludes lower-edge worker and signage. Illustrative business interests, not Lexhy operations, holdings, partnerships or investment offers. No independent property release supplied; not blanket legal clearance.",
+    "adaptations": "Cropped to 900 × 1200, WebP compressed; shared warm muted natural-colour treatment."
+  },
+  {
+    "pointer": "src/assets/manufacturing-process.webp.asset.json",
+    "current_url": "/__l5e/assets-v1/f843b146-8f4c-408c-8bac-d5478087e4fc/manufacturing-process.webp",
+    "original_source": "https://www.pexels.com/photo/machine-producing-metal-parts-in-factory-17937673/",
+    "photographer": "Cọ Sơn Thanh Bình",
+    "licence": "Pexels License — free commercial website use and modification; retain restrictions",
+    "licence_url": "https://www.pexels.com/license/",
+    "rights_review": "Source and licence checked 2027-01-01. Final crop visually screened: no identifiable people, visible brands or finished artwork. Construction crop excludes lower-edge worker and signage. Illustrative business interests, not Lexhy operations, holdings, partnerships or investment offers. No independent property release supplied; not blanket legal clearance.",
+    "adaptations": "Cropped to 900 × 1200, WebP compressed; shared warm muted natural-colour treatment."
   }
 ]

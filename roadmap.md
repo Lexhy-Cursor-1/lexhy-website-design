@@ -1,5 +1,7 @@
 # Lexhy current work
 
+- [x] Add screened construction and manufacturing photographs alongside precision engineering; verified five-photo passage, business-interest copy, matching frames, loading and commercial-use credits on phone and desktop.
+
 - [x] Weave verified wealth-transfer, succession, private-market and heritage context into the opening and three distinct passages; verified source window and phone/desktop fit. Omitted unverified hub-flow and structuring percentages; corrected survey populations and heritage-history nuances.
 
 - [x] Add three screened commercial-use craft, generational-connection and art-making photographs; verified matching frames, loading and credits on phone and desktop. Imagery is illustrative, not documented heritage firms or transfers.

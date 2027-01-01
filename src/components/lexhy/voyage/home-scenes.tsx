@@ -23,6 +23,8 @@ import sharedPlanning from "@/assets/shared-planning.webp.asset.json";
 import heritageCraft from "@/assets/heritage-craft.webp.asset.json";
 import generationalHands from "@/assets/generational-hands.webp.asset.json";
 import artistPalette from "@/assets/artist-palette.webp.asset.json";
+import construction from "@/assets/construction-framework.webp.asset.json";
+import manufacturing from "@/assets/manufacturing-process.webp.asset.json";
 
 import newZealand from "@/assets/milford-heritage.webp.asset.json";
 import { MoreDialogs } from "../more-dialogs";
@@ -34,6 +36,8 @@ import { Index, PictureCard, Statement } from "./parts";
 import { PLACES } from "./timeline";
 
 const worlds = [
+  { title: "Construction", kicker: "", line: "", image: construction.url, alt: "Concrete structural framework of a building under construction", width: 900, height: 1200 },
+  { title: "Manufacturing", kicker: "", line: "", image: manufacturing.url, alt: "Automated machinery processing rows of metal components", width: 900, height: 1200 },
   { title: "Heritage craftsmanship", kicker: "", line: "", image: heritageCraft.url, alt: "Non-identifiable craftsperson's hands working with a traditional wooden plane", width: 900, height: 1200 },
   { title: "Across generations", kicker: "", line: "", image: generationalHands.url, alt: "Close-up of older and younger hands held together, illustrating connection across generations", width: 900, height: 1200 },
   { title: "Art and creation", kicker: "", line: "", image: artistPalette.url, alt: "Artist's paint palette and brushes with natural colour against a dark background", width: 900, height: 1200 },
@@ -352,7 +356,7 @@ export const homeScenes: Scene[] = [
       </div>
     ),
   })),
-  ...photoPassage("industry-interest", ["Solar energy", "Precision", "Wind energy"]),
+  ...photoPassage("industry-interest", ["Construction", "Manufacturing", "Precision", "Solar energy", "Wind energy"]),
   {
     label: "Capital in transition",
     place: PLACES.away,
@@ -363,6 +367,7 @@ export const homeScenes: Scene[] = [
         <p className="voyage-note">BCG · UOB Private Bank · NUS Business School · 2025</p>
         <p className="voyage-aside">Private markets rose from 20.3% of APAC asset and wealth management revenues in 2012 to 55.4% in 2024. PwC projects 59.5%—US$99.8 billion—by 2030.</p>
         <p className="voyage-aside">Across Singapore, Hong Kong and the wider region, opportunity calls for informed judgment, governance and trusted relationships.</p>
+        <p className="voyage-aside">Businesses of interest: construction, manufacturing and precision engineering, alongside energy and infrastructure.</p>
         <StewardshipEvidence />
       </Statement>
     ),
