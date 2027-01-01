@@ -92,3 +92,5 @@
 - [ ] Gallery photo: waiting on a commercially licensed photograph with verified venue/artwork permission; owner has no cleared photo to supply.
 
 - [x] Extend the tax map to 23 APAC jurisdictions with checked published sources; verified on phone and desktop. Live Google rendering needs the owner’s preview check. Sri Lanka, Nepal, Bhutan, Maldives, Timor-Leste, Fiji and other Pacific islands left out: no checked source yet.
+- [x] Make the jurisdictions row swipe left to right on phone: the row now takes its own touches and allows both swipe directions; verified swipe, tap and page scrolling on phone, desktop unchanged, 38 scenes.
+
