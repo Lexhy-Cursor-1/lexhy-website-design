@@ -88,7 +88,7 @@ export function SiteFooter() {
               </section>
               <section className="member-detail-group">
                 <h3>Collaborative workspace</h3>
-                <p className="member-detail-note"><a href="https://www.pexels.com/photo/collaborative-team-meeting-with-casual-notes-32074767/">Muhammad Jawadur Rahman via Pexels</a>, under the <a href="https://www.pexels.com/license/">Pexels License</a>. Cropped and colour-treated. Non-identifiable hands arranging notes, used illustratively; not Lexhy members, an endorsement or a live workspace. The phone timeline and checklist are original illustrative sample screens.</p>
+                <p className="member-detail-note"><a href="https://www.pexels.com/photo/modern-conference-space-with-city-view-in-sydney-36306535/">Modern conference space · Katie Barget</a>, via Pexels under the <a href="https://www.pexels.com/license/">Pexels License</a>. Cropped and colour-treated. The source page records the location as Sydney, New South Wales, Australia. The displayed crop has no identifiable people; distant building signage across the harbour is part of the real cityscape, not a caption or endorsement. Illustrative workplace setting, not a Lexhy office, member gathering or live workspace. The phone timeline and checklist are original illustrative sample screens.</p>
               </section>
               <section className="member-detail-group">
                 <h3>Waitlist, geolocation and calls</h3>

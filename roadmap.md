@@ -1,5 +1,7 @@
 # Lexhy current work
 
+- [x] Replace the collaborative-workspace photograph with a verified APAC workplace image (Sydney conference space, Pexels location field and caption both name Sydney); verified the photo loads centred at full opacity on phone and desktop, the old image no longer loads, and the credits show the new source.
+
 - [x] Enlarge and animate five key numeric highlights; verified count-up final values, mobile/desktop fit and contrast, pause and reduced-motion behaviour.
 
 - [x] Add screened construction and manufacturing photographs alongside precision engineering; verified five-photo passage, business-interest copy, matching frames, loading and commercial-use credits on phone and desktop.
