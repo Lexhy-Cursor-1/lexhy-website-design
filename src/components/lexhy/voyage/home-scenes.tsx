@@ -4,6 +4,8 @@ import { ArrowRight, ArrowUpRight, Check, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import businessConference from "@/assets/business-conference.webp.asset.json";
 import businessLounge from "@/assets/business-lounge-discussion.webp.asset.json";
+import breakingBread from "@/assets/breaking-bread.webp.asset.json";
+import sharedFruit from "@/assets/shared-fruit.webp.asset.json";
 import teaCeremony from "@/assets/shared-tea-ceremony.webp.asset.json";
 import hotelConversation from "@/assets/hotel-conversation.webp.asset.json";
 import engineers from "@/assets/engineering-together.webp.asset.json";
@@ -109,6 +111,24 @@ const worlds = [
     alt: "Two business professionals reviewing a tablet in a warm wood-and-brick lounge",
     width: 2800,
     height: 1867,
+  },
+  {
+    title: "Breaking bread",
+    kicker: "",
+    line: "",
+    image: breakingBread.url,
+    alt: "Close-up of hands gently breaking fresh bread, with no face shown",
+    width: 2400,
+    height: 1600,
+  },
+  {
+    title: "Shared fruit",
+    kicker: "",
+    line: "",
+    image: sharedFruit.url,
+    alt: "Grapes, strawberries and bread on sharing boards beside fine glassware on a marble table",
+    width: 1869,
+    height: 2800,
   },
   {
     title: "Growth",
@@ -588,7 +608,7 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
-  ...photoPassage("curated-circle-experience", ["Shared culture", "Shared tradition", "Shared perspectives"]),
+  ...photoPassage("curated-circle-experience", ["Shared culture", "Breaking bread", "Shared fruit", "Shared tradition", "Shared perspectives"]),
   ...releaseOne.slice(1).map((feature, i): Scene => ({
     label: feature.kicker,
     place: PLACES.under,
