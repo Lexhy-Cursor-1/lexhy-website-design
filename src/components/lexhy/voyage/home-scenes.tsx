@@ -738,17 +738,6 @@ export const homeScenes: Scene[] = [
     ),
   },
   ...photoPassage("curated-circle-experience", ["Shared culture", "Breaking bread", "Kaiseki", "Chinese food", "Shared tradition", "Singapore Grand Prix", "Australian Open", "Pilates studio", "Golf", "Golf together"]),
-  {
-    label: "Shared beginnings",
-    place: PLACES.away,
-    className: "scene-centre scene-long",
-    content: (
-      <Statement kicker="Shared traditions" title="Small hands. New possibilities.">
-        <p className="voyage-line">Zhuazhou. A first birthday, symbolic objects and a family’s hopes for the future.</p>
-        <p className="voyage-note">A Chinese cultural tradition, not a prediction of a child’s career.</p>
-      </Statement>
-    ),
-  },
   ...releaseOne.slice(1).map((feature, i): Scene => ({
     label: feature.kicker,
     place: PLACES.under,
