@@ -75,9 +75,6 @@ export function SiteFooter() {
           <Link to="/how-it-works">How it works</Link>
           <Link to="/law-firms">For law firms</Link>
         </div>
-        <span className="footer-wordmark" aria-hidden="true">
-          LEXHY
-        </span>
         <div className="footer-bottom">
           <p>
             LEXHY is a technology company, not a law firm. General legal and market information

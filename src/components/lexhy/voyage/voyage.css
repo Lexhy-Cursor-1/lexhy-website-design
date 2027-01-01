@@ -628,16 +628,16 @@
 /* Closing invitation */
 .scene-invitation {
   justify-content: flex-start;
-  align-items: flex-start;
+  align-items: center;
   padding-top: calc(var(--header-h) + 9svh);
-  text-align: left;
-  text-shadow: 0 2px 18px var(--stage);
+  text-align: center;
+  text-shadow: none;
 }
 .scene-invitation .voyage-statement {
-  align-items: flex-start;
+  align-items: center;
 }
 .scene-invitation .voyage-actions {
-  justify-content: flex-start;
+  justify-content: center;
 }
 .scene-invitation .voyage-button {
   text-shadow: none;

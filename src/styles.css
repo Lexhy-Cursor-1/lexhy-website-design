@@ -1865,17 +1865,6 @@ svg {
 .site-footer .logo-stitches {
   stroke: var(--stage);
 }
-.footer-wordmark {
-  display: block;
-  margin: 10px 0 14px;
-  font-family: var(--font-sans);
-  font-size: 21vw;
-  font-weight: 800;
-  line-height: 0.9;
-  letter-spacing: -0.02em;
-  text-align: center;
-  color: color-mix(in srgb, var(--stage-brass) 24%, var(--stage));
-}
 .site-footer .brand .lexhy-mark {
   color: var(--stage-brass);
 }

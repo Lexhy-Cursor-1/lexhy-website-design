@@ -183,8 +183,8 @@ export function createNetworkScene(canvas: HTMLCanvasElement): NetworkScene {
       network.position.set(pose.x, pose.y, 0);
       network.scale.setScalar(pose.s);
       emblem.rotation.set(
-        dragPitch + pose.pitch * 0.35,
-        pose.turn + dragYaw,
+        dragPitch * pose.connections + pose.pitch * 0.35,
+        pose.turn + dragYaw * pose.connections,
         0,
       );
       slices.forEach((slice, i) => {
@@ -195,6 +195,8 @@ export function createNetworkScene(canvas: HTMLCanvasElement): NetworkScene {
       });
       canvas.dataset["logoDesign"] = LOGO_DESIGNS[Math.round(pose.assembly)] ?? "mark";
       canvas.dataset["logoSlices"] = String(slices.length);
+      cloud.visible = pose.connections > 0.01;
+      canvas.dataset["connectionsVisible"] = String(cloud.visible);
       cloud.rotation.set(pose.pitch + dragPitch * 0.6, pose.yaw + dragYaw * 0.7, 0);
       pool.position.x = pose.x;
       pool.target.position.set(pose.x, FLOOR, 0);

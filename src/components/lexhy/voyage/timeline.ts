@@ -24,6 +24,8 @@ export type Pose = {
   focus: number;
   /** how visible the node names are */
   labels: number;
+  /** Visibility of the explanatory node cloud; absent from the closing mark. */
+  connections: number;
 };
 
 type Place = Partial<Pose> & Pick<Pose, "x" | "y" | "s">;
@@ -75,8 +77,8 @@ export const PLACES = {
     tall: at(0, -1.38, 0.3, { ground: 0.5 }),
   },
   end: {
-    wide: at(2.6, -1.35, 0.4, { ground: 0, camY: 0.4 }),
-    tall: at(0, -1.45, 0.3, { ground: 0, camY: 0.4 }),
+    wide: at(0, -1.3, 0.65, { ground: 0, camY: 0, assembly: 0, turn: 0, yaw: 0, pitch: 0, gate: 0, labels: 0, connections: 0 }),
+    tall: at(0, -1.85, 0.4, { ground: 0, camY: 0, assembly: 0, turn: 0, yaw: 0, pitch: 0, gate: 0, labels: 0, connections: 0 }),
   },
 } satisfies Record<string, Placement>;
 
@@ -92,6 +94,7 @@ export function buildPoses(places: Placement[], isPortrait: boolean): Pose[] {
     ground: 1,
     focus: -1,
     labels: 0,
+    connections: 1,
     ...(isPortrait ? placement.tall : placement.wide),
   }));
 }
@@ -118,5 +121,6 @@ export function poseAt(poses: Pose[], position: number): Pose {
     ground: mix(from.ground, to.ground),
     focus: t < 0.5 ? from.focus : to.focus,
     labels: mix(from.labels, to.labels),
+    connections: mix(from.connections, to.connections),
   };
 }

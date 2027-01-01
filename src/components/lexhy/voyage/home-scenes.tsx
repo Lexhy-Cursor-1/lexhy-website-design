@@ -12,7 +12,6 @@ import hands from "@/assets/phone-on-desk.webp.asset.json";
 import laptop from "@/assets/laptop-by-window.webp.asset.json";
 import library from "@/assets/historic-library-hall.webp.asset.json";
 import aviation from "@/assets/aviation-runway.webp.asset.json";
-import night from "@/assets/donner-lake-night.webp.asset.json";
 import philanthropy from "@/assets/planting-together.webp.asset.json";
 import retreat from "@/assets/kyoto-heritage.webp.asset.json";
 import borobudur from "@/assets/borobudur-heritage.webp.asset.json";
@@ -716,7 +715,6 @@ export const homeScenes: Scene[] = [
   {
     label: "Invitation",
     place: PLACES.end,
-    photo: { src: night.url, position: "68% center" },
     className: "scene-invitation",
     content: (
       <Statement

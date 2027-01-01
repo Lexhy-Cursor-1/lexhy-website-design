@@ -4,7 +4,6 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import library from "@/assets/historic-library-hall.webp.asset.json";
 import singapore from "@/assets/singapore-marina-bay-night.webp.asset.json";
 import laptop from "@/assets/laptop-by-window.webp.asset.json";
-import night from "@/assets/donner-lake-night.webp.asset.json";
 import type { Scene } from "./journey";
 import { Index, PictureCard, Statement } from "./parts";
 import { PLACES } from "./timeline";
@@ -127,7 +126,6 @@ export const firmScenes: Scene[] = [
   {
     label: "Private introductions",
     place: PLACES.end,
-    photo: { src: night.url, position: "68% center" },
     className: "scene-invitation scene-introductions",
     content: (
       <Statement kicker="Private introductions" title="We are extending a limited number of invitations.">

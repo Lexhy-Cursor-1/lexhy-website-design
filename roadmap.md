@@ -1,5 +1,8 @@
 # Lexhy current work
 
+- [x] Simplify closing scenes to the assembled Lexhy mark and invitation, without nodes, lines or scenery.
+- [x] Remove the oversized repeated footer wordmark and verify phone and desktop endings.
+
 - [x] Remove repeated hotel photographs from the Curated Circle passage and replace the poor-quality conversation image.
 - [x] Verify the distinct business photographs on phone and desktop.
 
