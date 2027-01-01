@@ -11,7 +11,7 @@ import hospitality from "@/assets/hospitality.webp.asset.json";
 import portInfrastructure from "@/assets/port-infrastructure.webp.asset.json";
 import medicalColdChain from "@/assets/medical-cold-chain.webp.asset.json";
 import womanGolf from "@/assets/woman-golf-swing.webp.asset.json";
-import breakingBread from "@/assets/breaking-bread.webp.asset.json";
+import northIndianMeal from "@/assets/north-indian-sharing.webp.asset.json";
 import kaiseki from "@/assets/japanese-kaiseki.webp.asset.json";
 import dimSum from "@/assets/chinese-dim-sum.webp.asset.json";
 import pilatesStudio from "@/assets/luxe-pilates-studio.webp.asset.json";
@@ -203,13 +203,13 @@ const worlds = [
     height: 2100,
   },
   {
-    title: "Breaking bread",
+    title: "North Indian dining",
     kicker: "",
     line: "",
-    image: breakingBread.url,
-    alt: "Close-up of hands gently breaking fresh bread, with no face shown",
-    width: 2400,
-    height: 1600,
+    image: northIndianMeal.url,
+    alt: "North Indian dal and naan served in ornate brass bowls on an engraved platter",
+    width: 2800,
+    height: 2100,
   },
   {
     title: "Kaiseki",
@@ -737,7 +737,7 @@ export const homeScenes: Scene[] = [
       </Statement>
     ),
   },
-  ...photoPassage("curated-circle-experience", ["Shared culture", "Breaking bread", "Kaiseki", "Chinese food", "Shared tradition", "Singapore Grand Prix", "Australian Open", "Pilates studio", "Golf", "Golf together"]),
+  ...photoPassage("curated-circle-experience", ["Shared culture", "North Indian dining", "Kaiseki", "Chinese food", "Shared tradition", "Singapore Grand Prix", "Australian Open", "Pilates studio", "Golf", "Golf together"]),
   ...releaseOne.slice(1).map((feature, i): Scene => ({
     label: feature.kicker,
     place: PLACES.under,

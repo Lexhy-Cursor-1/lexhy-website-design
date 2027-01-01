@@ -1,6 +1,6 @@
 # Lexhy current work
 
-- [ ] Replace the hands-breaking-bread photograph with a posh North Indian meal for two; waiting on the owner’s choice between a licensed sharing spread and an exact two-person set photograph.
+- [x] Replace the hands-breaking-bread photograph with a royalty-free North Indian sharing spread in ornate brass tableware; verify matching frames and colour on phone and desktop.
 
 - [x] Replace aspirational member copy with explicit Release 1 capabilities across the home journey, guide, walkthrough and full feature list; verify phone and desktop and retain Cadence as planned Release 2.
 
